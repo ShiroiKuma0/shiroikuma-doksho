@@ -281,7 +281,9 @@ public class ShareDialog {
                 items.add("① "+AppState.get().nameVerticalMode);
             }
 
-            items.add("③ " + a.getString(R.string.librerax));
+            if (!AppsConfig.IS_DOKSHO) {
+                items.add("③ " + a.getString(R.string.librerax));
+            }
 
             if (dc.isMusicianMode() == false) {
                 items.add("Ⓜ "+AppState.get().nameMusicianMode);
@@ -439,7 +441,7 @@ public class ShareDialog {
                         });
                     }
                 }
-                if (dc != null && which == i++) {
+                if (!AppsConfig.IS_DOKSHO && dc != null && which == i++) {
                     dc.closeWithAnnotationsSaved(new Runnable() {
 
                         @Override public void run() {
