@@ -46,7 +46,10 @@ public class AppsConfig {
      */
     public static final boolean
             IS_FDROID =
-            LibreraBuildConfig.FLAVOR.startsWith("fdroid") || LibreraBuildConfig.FLAVOR.equals("huawei");
+            LibreraBuildConfig.FLAVOR.startsWith("fdroid") || LibreraBuildConfig.FLAVOR.equals("huawei")
+                    || LibreraBuildConfig.FLAVOR.equals("doksho");
+    // shiroikuma-doksho: Google-free like F-Droid, but CBR stays on (libarchive reads it)
+    public static final boolean IS_RAR = !IS_FDROID || LibreraBuildConfig.FLAVOR.equals("doksho");
     // MD5 of ANDROID_ID, which differs per signing key: a debug and a release build of one phone
     // have different IDs. The app logs its own as "DEVICE_ID".
     public static final List<String> testDevices = Arrays.asList(
