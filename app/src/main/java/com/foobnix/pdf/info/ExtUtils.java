@@ -983,6 +983,7 @@ public class ExtUtils {
         final TextView music = (TextView) view.findViewById(R.id.music);
         final TextView librerax = (TextView) view.findViewById(R.id.librerax);
         librerax.setText("③ " + c.getString(R.string.librerax));
+        librerax.setVisibility(AppsConfig.IS_DOKSHO ? View.GONE : View.VISIBLE);
 
         final EditText verticalEdit = (EditText) view.findViewById(R.id.verticalEdit);
         final EditText horizontalEdit = (EditText) view.findViewById(R.id.horizontalEdit);
