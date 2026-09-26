@@ -561,7 +561,14 @@ public class ImageExtractor {
         } else {
 
         }
-        bitmapRef = pageCodec.renderBitmap(width, height, rectF, false);
+        if (isNeedDisableMagicInPDFDjvu) {
+            shiroikuma.doksho.DokshoNight.coverBegin(); // shiroikuma-doksho: a cover keeps its colours at night
+        }
+        try {
+            bitmapRef = pageCodec.renderBitmap(width, height, rectF, false);
+        } finally {
+            shiroikuma.doksho.DokshoNight.coverEnd();
+        }
         if (bitmapRef == null || bitmapRef.getBitmap() == null) {
             // the page could not be drawn: the caller falls back to a cover of its own
             LOG.d("TEST", "page is not drawn" + path);
