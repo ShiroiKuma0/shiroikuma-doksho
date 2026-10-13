@@ -344,7 +344,7 @@ public class HorizontalViewActivity extends AdsFragmentActivity {
         viewPager = (VerticalViewPager) findViewById(R.id.pager2);
         viewPager.setAccessibilityDelegate(new View.AccessibilityDelegate());
 
-        viewPager.setBackgroundColor(MagicHelper.getBgColor());
+        viewPager.setBackgroundColor(shiroikuma.doksho.DokshoPaging.surround());
         viewPager.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             if (r - l != or - ol || b - t != ob - ot) {
                 checkRelayoutLater();
