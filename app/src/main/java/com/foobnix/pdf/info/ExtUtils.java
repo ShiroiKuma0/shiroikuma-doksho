@@ -1174,6 +1174,9 @@ public class ExtUtils {
         }
         LOG.d("showDocumentWithoutDialog2", uri.getPath(), percent, playlist);
 
+        if (AppsConfig.IS_DOKSHO) {
+            shiroikuma.doksho.DokshoPaging.filmOnce(); // shiroikuma-doksho: Scroll mode, once, as the default
+        }
         if (AppSP.get().readingMode == AppState.READING_MODE_BOOK) {
             openHorizontalView(c, uri, percent, playlist, bookmarkText, bookmarkPageText);
             return;
