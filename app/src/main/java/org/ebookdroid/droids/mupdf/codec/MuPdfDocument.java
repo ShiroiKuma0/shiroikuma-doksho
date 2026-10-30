@@ -479,11 +479,13 @@ public class MuPdfDocument extends AbstractCodecDocument {
                 LOG.d("Save Annotations skip isRecycled");
                 return;
             }
-            saveInternal(documentHandle, path);
+            // 白い熊 読書: incremental where possible, else written beside and renamed over —
+            // upstream's saveInternal rewrote the very file the open document reads from.
+            boolean saved = shiroikuma.doksho.annot.DokshoPdf.save(documentHandle, path);
             // Asked again from the document: the book stays open after a save to send it
             isHasChanges = false;
             edited = false;
-            LOG.d("Save Annotations saveInternal 2");
+            LOG.d("Save Annotations saveInternal 2", saved);
         } finally {
             TempHolder.lock.unlock();
         }
