@@ -112,6 +112,15 @@ Keep it a **small, legible layer** so rebases stay cheap:
     `pdf/info/wrapper/DocumentWrapperUI.java` (handles placed beside the selection).
   - `pdf/info/view/DragingPopup.java` — `DokshoPopupFit.fit` sizes scrolling popups to their content
     and keeps them on screen; `DokshoSkin` themes the popup card as a dialog.
+  - Screen leaks in Scroll mode (every closed reader stayed in memory): `org/ebookdroid/ui/viewer/VerticalViewActivity.java`
+    (`onDestroy` runs the controller's `onDestroy` / `afterDestroy`, which nothing called),
+    `org/ebookdroid/core/AbstractViewController.java` (`onDestroy` releases the gesture detector),
+    `com/foobnix/sys/AdvGuestureDetector.java` (`release` — off the event bus),
+    `pdf/info/wrapper/DocumentWrapperUI.java` (`onDestroy` — off the event bus; `onLoadBookFinish`
+    installs `annot.SaveAsPill`, the top bar's Save as between the icons and ✕).
+  - Diagnostics (`shiroikuma/doksho/DokshoDiag.java`, UI page → Diagnostics: screen leaks, a heap dump
+    on the day's first leak, crashes; files in `files/diag`): `LibreraApp.java` (`DokshoDiag.init`,
+    `installCrashHandler` wrapping upstream's handler).
   - `README.md` — ours (upstream edits theirs every release: on a rebase conflict keep ours).
   - `.gitignore` — our block at the end.
 
@@ -123,7 +132,11 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   defaults are pure `#000000` grounds and `#FFFF00` ink / borders. `stamp()` bumps on every change.
 - **`DokshoUiActivity`** — the page, built in code in the **kxkb UI page format**: 36 / 54 / 72 / 90 dp
   indents (heading / sub-heading / row / sub-row), headings bold and underlined only as wide as their
-  text, a 1 px rule and 10 dp between top-level groups, tight 4–5 dp rows. Sections: **Export / Import**
+  text, a 1 px rule and 10 dp between top-level groups, tight 4–5 dp rows; anything you press without a switch or swatch is an outlined pill (`actionRow` — 3 dp
+  frame and bold for the main action of its block, 1.25 dp otherwise, › when it opens another screen, the
+  explanation beneath it). Under the title an **App
+  settings** row opens Librera's Preferences tab (from the main screen it switches there; from a reader a
+  main screen opens over the book, so Back returns to it). Sections: **Export / Import**
   (first — the panel row, whose summary shows the directory in yellow or "not set" in red and the last
   export; then the three automation rows), **Fork behaviour** (master skin switch, reset), **Colours**
   (Screens · Bars & tabs · Dialogs & menus), **Borders & shapes** (Boxes & buttons · Dialogs & menus:
@@ -203,7 +216,7 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   `app/src/doksho/res/values/strings_doksho_ui.xml`.
 
 Upstream files touched by this layer: `LibreraApp.java` (skin register), `model/AppProfile.java`
-(`applyToLibrera` before `TintUtil.init`), `pdf/SlidingTabLayout.java` + `ui2/MainTabs2.java` (long-press on the Settings tab — MainTabs2 re-binds every tab's long-press to the drawer after the bar is built, so the Settings tab is exempted there too; the SlidingTabLayout hook covers the bar rebuilding itself). The page also opens on a long-press of the Preferences cog (`onProfileEdit`, `ui2/fragment/PrefFragment2.java`) and of both hamburgers (`imageMenu1` in `ui2/MainTabs2.java`, `menu2` in `ui2/fragment/SearchFragment2.java`); a tap keeps upstream's action.
+(`applyToLibrera` before `TintUtil.init`), `pdf/SlidingTabLayout.java` + `ui2/MainTabs2.java` (long-press on the Settings tab — MainTabs2 re-binds every tab's long-press to the drawer after the bar is built, so the Settings tab is exempted there too; the SlidingTabLayout hook covers the bar rebuilding itself). The page also opens on a long-press of the Preferences cog (`onProfileEdit`, `ui2/fragment/PrefFragment2.java`) of both hamburgers (`imageMenu1` in `ui2/MainTabs2.java`, `menu2` in `ui2/fragment/SearchFragment2.java`) , of the reader's top-bar cog (`prefTop`, `pdf/info/wrapper/DocumentWrapperUI.java`) and of its bottom ≡ playlist pill (`playListParent`, `pdf/info/view/DialogsPlaylist.java`); a tap keeps upstream's action.
 
 ## Changelog
 
