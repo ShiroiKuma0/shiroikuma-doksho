@@ -1292,6 +1292,11 @@ public class DocumentWrapperUI {
 
         View prefTop = a.findViewById(R.id.prefTop);
         prefTop.setOnClickListener(onPrefTop);
+        // shiroikuma-doksho: a long-press opens the 白い熊 読書 UI page (a tap keeps the reader's preferences)
+        if (AppsConfig.IS_DOKSHO) prefTop.setOnLongClickListener(v -> {
+            shiroikuma.doksho.DokshoUiActivity.open(a);
+            return true;
+        });
 
         fullscreen = (ImageView) a.findViewById(R.id.fullscreen);
 
@@ -2547,6 +2552,10 @@ public class DocumentWrapperUI {
         LOG.d("DocumentWrapperUI", "onDestroy");
         handlerTimer.removeCallbacksAndMessages(null);
         handler.removeCallbacksAndMessages(null);
+        // shiroikuma-doksho: a reader closed any other way than its own close button stayed on the bus
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
 
     }
 
@@ -2562,6 +2571,9 @@ public class DocumentWrapperUI {
         onCloseBook.setVisibility(View.VISIBLE);
         bookLoading = false;
         showTtsControls();
+        if (AppsConfig.IS_DOKSHO) {
+            shiroikuma.doksho.annot.SaveAsPill.install(a, onCloseBook, dc); // 白い熊 読書: Save as in the top bar
+        }
     }
 
     Runnable updateUIRunnable = new Runnable() {

@@ -85,6 +85,7 @@ public class LibreraApp extends Application {
         if (AppsConfig.IS_DOKSHO) {
             shiroikuma.doksho.DokshoSkin.register(this); // shiroikuma-doksho: the app-wide skin
             shiroikuma.doksho.DokshoStorage.register(this); // shiroikuma-doksho: All files access on every open
+            shiroikuma.doksho.DokshoDiag.init(this); // shiroikuma-doksho: UI page → Diagnostics
         }
 
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
@@ -241,6 +242,9 @@ public class LibreraApp extends Application {
                     System.exit(0);
                 }
             });
+        }
+        if (AppsConfig.IS_DOKSHO) {
+            shiroikuma.doksho.DokshoDiag.installCrashHandler(); // shiroikuma-doksho: crashes into Diagnostics first
         }
 
         WorkManager.getInstance(context).cancelUniqueWork(SEARCH_FRAGMENT_WORKER_NAME);
