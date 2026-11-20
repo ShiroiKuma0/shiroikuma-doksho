@@ -76,6 +76,7 @@ public abstract class AbstractViewController extends AbstractComponentController
     float xLong;
     float yLong;
     private List<IGestureDetector> detectors;
+    private AdvGuestureDetector gestures; // shiroikuma-doksho: released in onDestroy
 
     public AbstractViewController(final IActivityController base, final DocumentViewMode mode) {
         super(base, base.getView());
@@ -103,6 +104,7 @@ public abstract class AbstractViewController extends AbstractComponentController
 
     protected List<IGestureDetector> initGestureDetectors(final List<IGestureDetector> list) {
         final AdvGuestureDetector listener = new AdvGuestureDetector(this, base.getListener());
+        gestures = listener;
         list.add(listener.innerDetector);
         list.add(new MultiTouchGestureDetector(listener));
         list.add(new DefaultGestureDetector(base.getContext(), listener));
@@ -151,6 +153,9 @@ public abstract class AbstractViewController extends AbstractComponentController
     @Override
     public final void onDestroy() {
         // isShown = false;
+        if (gestures != null) {
+            gestures.release(); // shiroikuma-doksho
+        }
     }
 
     /**

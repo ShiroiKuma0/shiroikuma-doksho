@@ -6,6 +6,8 @@
     <string name="doksho_ui_link" translatable="false">白い熊 読書 UI</string>
 
     <!-- page sections -->
+    <string name="doksho_ui_app_settings" translatable="false">App settings</string>
+    <string name="doksho_ui_app_settings_sum" translatable="false">The Preferences tab of the main screen.</string>
     <string name="doksho_ui_sec_eximport" translatable="false">Export / Import</string>
     <string name="doksho_ui_sec_behaviour" translatable="false">Fork behaviour</string>
     <string name="doksho_ui_sec_colours" translatable="false">Colours</string>

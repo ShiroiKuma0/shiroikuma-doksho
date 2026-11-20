@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: 白い熊 読書 UI → Diagnostics (shiroikuma.doksho.DokshoDiag). -->
+<resources>
+    <string name="doksho_ui_sec_diag" translatable="false">Diagnostics</string>
+    <string name="doksho_diag_sub_watch" translatable="false">What is recorded</string>
+    <string name="doksho_diag_sub_data" translatable="false">Recorded data</string>
+
+    <string name="doksho_diag_leaks" translatable="false">Screen leaks</string>
+    <string name="doksho_diag_leaks_desc" translatable="false">Ten seconds after a screen closes, checks that its memory was freed. A screen something still holds is written down, with the time and how many closed screens are still alive.</string>
+    <string name="doksho_diag_heap" translatable="false">Heap dump on a leak</string>
+    <string name="doksho_diag_heap_desc" translatable="false">On the day’s first leak, writes the app’s whole memory to a .hprof file (50–150 MB, at most one a day), which shows exactly what holds the screen. The app pauses for a few seconds while it is written.</string>
+    <string name="doksho_diag_crashes" translatable="false">Crashes</string>
+    <string name="doksho_diag_crashes_desc" translatable="false">Every crash is written with its stack trace, the screen it happened on and the book that was open.</string>
+
+    <string name="doksho_diag_stored" translatable="false">Stored</string>
+    <string name="doksho_diag_stored_counting" translatable="false">Counting…</string>
+    <string name="doksho_diag_stored_none" translatable="false">Nothing recorded.</string>
+    <string name="doksho_diag_stored_line" translatable="false">%1$d files, %2$s, %3$s – %4$s</string>
+    <string name="doksho_diag_keep" translatable="false">Keep for</string>
+    <string name="doksho_diag_keep_all" translatable="false">all</string>
+    <string name="doksho_diag_keep_days" translatable="false">%d days</string>
+    <string name="doksho_diag_export" translatable="false">Export</string>
+    <string name="doksho_diag_export_desc" translatable="false">Copies every file into a new dated subdirectory of a directory you pick.</string>
+    <string name="doksho_diag_export_done" translatable="false">Exported to %s.</string>
+    <string name="doksho_diag_export_failed" translatable="false">Export failed: %s</string>
+    <string name="doksho_diag_export_not_writable" translatable="false">That directory cannot be written to.</string>
+    <string name="doksho_diag_share" translatable="false">Share</string>
+    <string name="doksho_diag_share_desc" translatable="false">Hands every file to another app.</string>
+    <string name="doksho_diag_nothing" translatable="false">There is nothing recorded.</string>
+    <string name="doksho_diag_purge" translatable="false">Purge</string>
+    <string name="doksho_diag_purge_desc" translatable="false">Deletes every recorded file.</string>
+    <string name="doksho_diag_purge_title" translatable="false">Delete every diagnostic file?</string>
+    <string name="doksho_diag_purge_body" translatable="false">%1$d files, %2$s, will be deleted forever:\n\n%3$s</string>
+    <string name="doksho_diag_purge_yes" translatable="false">Delete forever</string>
+    <string name="doksho_diag_purged" translatable="false">Deleted %d files.</string>
+    <string name="doksho_diag_dir" translatable="false">Files are in %s</string>
+
+    <string name="doksho_diag_channel" translatable="false">Diagnostics</string>
+    <string name="doksho_diag_recording" translatable="false">Diagnostics are recording</string>
+    <string name="doksho_diag_mark" translatable="false">Mark</string>
+    <string name="doksho_diag_marked" translatable="false">Mark #%d</string>
+    <string name="doksho_diag_all_off" translatable="false">Turn all off</string>
+</resources>

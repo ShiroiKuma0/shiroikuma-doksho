@@ -50,6 +50,11 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- The Diagnostics notification's Mark and Turn all off (DokshoDiag). -->
+        <receiver
+            android:name="shiroikuma.doksho.DokshoDiagReceiver"
+            android:exported="false" />
+
         <!-- Capability discovery, readable without waking the app (integers — read with getInt). -->
         <meta-data android:name="shiroikuma.automation.contract" android:value="2" />
         <meta-data android:name="shiroikuma.automation.format" android:value="1" />

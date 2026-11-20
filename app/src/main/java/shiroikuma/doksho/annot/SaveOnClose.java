@@ -59,6 +59,8 @@ public final class SaveOnClose {
     private final Handler ui = new Handler(Looper.getMainLooper());
     /** The edits are already in the book file (written there before a write-back failed). */
     private boolean inBook;
+    /** Started from the reader's Save as pill: the book stays open, there is no close to run. */
+    private boolean stay;
 
     private SaveOnClose(Activity a, File book, DecodeServiceBase ds, Runnable close) {
         this.a = a;
@@ -75,6 +77,18 @@ public final class SaveOnClose {
         if (AppState.get().isSaveAnnotatationsAutomatically) s.save();
         else s.dialog();
         return true;
+    }
+
+    /**
+     * The reader's Save as pill: a copy of the book, with whatever edits it has, written where 白い熊
+     * picks; the book stays open. Mostly for a PDF another app sent, which lives only in Librera's
+     * copy until it is saved somewhere.
+     */
+    public static void saveAsNow(@NonNull Activity a, @NonNull File book, @Nullable DecodeService ds) {
+        if (!(ds instanceof DecodeServiceBase)) return;
+        SaveOnClose s = new SaveOnClose(a, book, (DecodeServiceBase) ds, () -> { });
+        s.stay = true;
+        s.saveAs();
     }
 
     private String where() {
@@ -212,8 +226,8 @@ public final class SaveOnClose {
                     a.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                             .putString(LAST_DIR, target.getParentFile().getAbsolutePath()).apply();
                 }
-                if (inBook) {
-                    // the copy already carried the edits
+                if (inBook || !ds.hasAnnotationChanges()) {
+                    // the copy already carried the edits, or there were none
                     progress.dismiss();
                     DokshoViews.toast(a, a.getString(R.string.doksho_save_done, target.getAbsolutePath()));
                     close.run();
@@ -276,6 +290,6 @@ public final class SaveOnClose {
 
     /** A failure: say so, then ask again (the edits are still in the open book). */
     private void failed(String msg) {
-        DokshoViews.showInfo(a, a.getString(R.string.doksho_save_title), msg, true, this::dialog);
+        DokshoViews.showInfo(a, a.getString(R.string.doksho_save_title), msg, true, stay ? this::saveAs : this::dialog);
     }
 }
