@@ -9,6 +9,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
@@ -34,8 +35,10 @@ import androidx.documentfile.provider.DocumentFile;
 
 import com.foobnix.model.AppProfile;
 import com.foobnix.pdf.info.R;
+import com.foobnix.pdf.info.wrapper.UITab;
 import com.foobnix.ui2.MainTabs2;
 
+import java.io.File;
 import java.util.Locale;
 
 import shiroikuma.doksho.automation.AutomationAuth;
@@ -59,6 +62,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     private static final int REQ_DIR = 41;
     private static final int REQ_IMPORT = 42;
     private static final int REQ_FONT = 43;
+    private static final int REQ_DIAG_EXPORT = 44;
 
     private static final int IND_HEAD = 36;
     private static final int IND_SUB = 54;
@@ -73,9 +77,13 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     /** The font slot an import is for (family key), so the imported font is chosen right away. */
     private String pendingFontKey;
 
+    /** Opened from the main screen (its Preferences tab is one Back away) rather than from a reader. */
+    private static final String EXTRA_FROM_MAIN = "doksho_from_main";
+
     public static void open(@NonNull Context context) {
         Intent i = new Intent(context, DokshoUiActivity.class);
         if (!(context instanceof Activity)) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        i.putExtra(EXTRA_FROM_MAIN, context instanceof MainTabs2);
         context.startActivity(i);
     }
 
@@ -121,6 +129,12 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     protected void onResume() {
         super.onResume();
         rebuild(); // the export status is re-queried on every open
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (isFinishing()) DokshoDiag.cleanupLater(this);
     }
 
     @Override
@@ -176,6 +190,8 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         TextView title = body(Doksho.NAME + " UI", DokshoUi.i(DokshoUi.HEAD_FONT_SIZE) + 4, ink(), true, true);
         title.setPadding(dp(IND_HEAD), dp(14), dp(16), dp(4));
         page.addView(title);
+        actionRow(IND_HEAD, getString(R.string.doksho_ui_app_settings), getString(R.string.doksho_ui_app_settings_sum),
+                true, true, v -> openAppSettings());
 
         sectionExportImport();
         sectionBehaviour();
@@ -183,16 +199,36 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         sectionShapes();
         sectionFonts();
         sectionReading();
+        sectionDiagnostics();
         sectionAbout();
 
         scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    /**
+     * Librera's own preferences: the main screen's Preferences tab. From the main screen it is brought back
+     * and switched to that tab; from a reader a main screen opens over it, so Back returns to the book
+     * (bringing the existing one back would clear the reader off the stack, unsaved edits and all).
+     */
+    private void openAppSettings() {
+        int tab = UITab.getCurrentTabIndex(UITab.PrefFragment);
+        if (getIntent().getBooleanExtra(EXTRA_FROM_MAIN, false)) {
+            MainTabs2.startActivity(this, tab);
+            finish();
+            return;
+        }
+        Intent i = new Intent(this, MainTabs2.class);
+        i.putExtra(MainTabs2.EXTRA_SHOW_TABS, true); // no "open the last book"
+        i.putExtra(MainTabs2.EXTRA_PAGE_NUMBER, tab);
+        startActivity(i);
     }
 
     // ---- 1. Export / Import ----------------------------------------------------------------------
 
     private void sectionExportImport() {
         heading(getString(R.string.doksho_ui_sec_eximport), true);
-        View row = itemRow(IND_L1, getString(R.string.doksho_eim_entry), eximportSummary(null), null, v -> panel.show());
+        View row = actionRow(IND_L1, getString(R.string.doksho_eim_entry), eximportSummary(null), true, true,
+                v -> panel.show());
         if (ShiroikumaExport.exportDir(this) != null) {
             // The last-export lookup lists the directory: off the main thread, filled in when known.
             final TextView summary = (TextView) ((LinearLayout) ((LinearLayout) row).getChildAt(0)).getChildAt(1);
@@ -290,7 +326,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         });
         itemRow(IND_L1, getString(R.string.doksho_ui_skin), getString(R.string.doksho_ui_skin_desc), skin,
                 v -> skin.toggle());
-        itemRow(IND_L1, getString(R.string.doksho_ui_reset), getString(R.string.doksho_ui_reset_desc), null,
+        actionRow(IND_L1, getString(R.string.doksho_ui_reset), getString(R.string.doksho_ui_reset_desc), false, false,
                 v -> DokshoViews.showConfirm(this, getString(R.string.doksho_ui_reset),
                         getString(R.string.doksho_ui_reset_confirm), getString(R.string.doksho_ui_reset_action), () -> {
                             DokshoUi.reset();
@@ -377,7 +413,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         styleHeadSample(headPv[0]);
         preview(headPv[0]);
 
-        itemRow(IND_L1, getString(R.string.doksho_font_import_row), getString(R.string.doksho_font_import_desc), null,
+        actionRow(IND_L1, getString(R.string.doksho_font_import_row), getString(R.string.doksho_font_import_desc), false, true,
                 v -> importFont(null));
     }
 
@@ -454,6 +490,162 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         iv.setPadding(dp(1), dp(1), dp(1), dp(1));
     }
 
+    // ---- Diagnostics ---------------------------------------------------------------------------------
+
+    private void sectionDiagnostics() {
+        heading(getString(R.string.doksho_ui_sec_diag), false);
+        sub(getString(R.string.doksho_diag_sub_watch));
+        for (final DokshoDiag.Kind k : DokshoDiag.Kind.values()) {
+            final boolean child = k == DokshoDiag.Kind.HEAP;
+            Switch sw = toggle(DokshoDiag.isOn(k), on -> {
+                if (on) askNotifications();
+                DokshoDiag.set(this, k, on);
+                if (k == DokshoDiag.Kind.LEAKS && !on && DokshoDiag.isOn(DokshoDiag.Kind.HEAP)) {
+                    DokshoDiag.set(this, DokshoDiag.Kind.HEAP, false);
+                }
+                rebuild();
+            });
+            if (child && !DokshoDiag.isOn(DokshoDiag.Kind.LEAKS)) sw.setEnabled(false);
+            itemRow(child ? IND_L2 : IND_L1, getString(k.titleRes), getString(k.descRes), sw,
+                    v -> { if (sw.isEnabled()) sw.toggle(); });
+        }
+
+        sub(getString(R.string.doksho_diag_sub_data));
+        File dir = DokshoDiag.dir(this);
+        View stored = itemRow(IND_L1, getString(R.string.doksho_diag_stored),
+                getString(R.string.doksho_diag_stored_counting), null, null);
+        final TextView storedText = (TextView) ((LinearLayout) ((LinearLayout) stored).getChildAt(0)).getChildAt(1);
+        final Context app = getApplicationContext();
+        final String where = dir == null ? "" : "\n" + getString(R.string.doksho_diag_dir, dir.getAbsolutePath());
+        new Thread(() -> {
+            DokshoDiag.Summary sum = DokshoDiag.summarize(app);
+            final String line = sum.files == 0 ? getString(R.string.doksho_diag_stored_none)
+                    : getString(R.string.doksho_diag_stored_line, sum.files, DokshoDiag.humanSize(sum.bytes),
+                    sum.firstDay, sum.lastDay);
+            runOnUiThread(() -> {
+                if (!isFinishing() && storedText.isAttachedToWindow()) storedText.setText(line + where);
+            });
+        }, "doksho-diag-stored").start();
+
+        diagKeepSlider();
+
+        actionRow(IND_L1, getString(R.string.doksho_diag_export), getString(R.string.doksho_diag_export_desc), false, true, v -> {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+            i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
+                    "com.android.externalstorage.documents", "primary:tmp"));
+            startActivityForResult(i, REQ_DIAG_EXPORT);
+        });
+        actionRow(IND_L1, getString(R.string.doksho_diag_share), getString(R.string.doksho_diag_share_desc), false, true, v -> {
+            Intent share = DokshoDiag.shareIntent(this);
+            if (share == null) DokshoViews.toast(this, getString(R.string.doksho_diag_nothing));
+            else startActivity(share);
+        });
+        actionRow(IND_L1, getString(R.string.doksho_diag_purge), getString(R.string.doksho_diag_purge_desc), false, false,
+                v -> confirmPurge());
+    }
+
+    private void askNotifications() {
+        if (android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 0);
+        }
+    }
+
+    /** Keep for N days: 0 = all (the default); clean-up runs on leaving the page and at start. */
+    private void diagKeepSlider() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(IND_L1), dp(4), dp(16), dp(4));
+        row.setTag(DokshoViews.NO_SKIN);
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.addView(body(getString(R.string.doksho_diag_keep), 16, ink(), false, false),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView value = body(keepLabel(DokshoDiag.getKeepDays(this)), 15, ink(), false, false);
+        value.setGravity(Gravity.END);
+        top.addView(value, new LinearLayout.LayoutParams(dp(90), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(top);
+        SeekBar bar = new SeekBar(this);
+        bar.setTag(DokshoViews.NO_SKIN);
+        bar.setMax(90);
+        bar.setProgress(DokshoDiag.getKeepDays(this));
+        ColorPickerDialog.tint(bar, accent());
+        bar.setPadding(dp(8), dp(2), dp(8), dp(2));
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                DokshoDiag.setKeepDays(DokshoUiActivity.this, progress);
+                value.setText(keepLabel(progress));
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        row.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(row);
+    }
+
+    private String keepLabel(int days) {
+        return days <= 0 ? getString(R.string.doksho_diag_keep_all) : getString(R.string.doksho_diag_keep_days, days);
+    }
+
+    /** The warning states how many files, how big, and which days and hours of each kind go. */
+    private void confirmPurge() {
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            final DokshoDiag.Summary sum = DokshoDiag.summarize(app);
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                if (sum.files == 0) {
+                    DokshoViews.toast(this, getString(R.string.doksho_diag_nothing));
+                    return;
+                }
+                java.text.SimpleDateFormat hm = new java.text.SimpleDateFormat("HH:mm", Locale.US);
+                StringBuilder detail = new StringBuilder();
+                for (java.util.Map.Entry<String, long[]> k : sum.kinds.entrySet()) {
+                    detail.append(k.getKey()).append(": ").append((int) k.getValue()[0]).append(" files, ")
+                            .append(DokshoDiag.humanSize(k.getValue()[1])).append('\n');
+                    java.util.TreeMap<String, long[]> perDay = sum.days.get(k.getKey());
+                    if (perDay == null) continue;
+                    for (java.util.Map.Entry<String, long[]> d : perDay.entrySet()) {
+                        detail.append("    ").append(d.getKey()).append("  ")
+                                .append(hm.format(new java.util.Date(d.getValue()[0]))).append('–')
+                                .append(hm.format(new java.util.Date(d.getValue()[1]))).append('\n');
+                    }
+                }
+                DokshoViews.showConfirm(this, getString(R.string.doksho_diag_purge_title),
+                        getString(R.string.doksho_diag_purge_body, sum.files, DokshoDiag.humanSize(sum.bytes),
+                                detail.toString().trim()),
+                        getString(R.string.doksho_diag_purge_yes), () -> {
+                            int n = DokshoDiag.purge(this);
+                            DokshoViews.toast(this, getString(R.string.doksho_diag_purged, n));
+                            rebuild();
+                        });
+            });
+        }, "doksho-diag-purge").start();
+    }
+
+    private void exportDiag(@NonNull final Uri tree) {
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            String msg;
+            try {
+                msg = getString(R.string.doksho_diag_export_done, DokshoDiag.export(app, tree));
+            } catch (Exception e) {
+                msg = getString(R.string.doksho_diag_export_failed, String.valueOf(e.getMessage()));
+            }
+            final String m = msg;
+            runOnUiThread(() -> DokshoViews.toast(this, m));
+        }, "doksho-diag-export").start();
+    }
+
     // ---- 7. About -----------------------------------------------------------------------------------
 
     private void sectionAbout() {
@@ -464,7 +656,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         } catch (Exception ignored) {
             // shown without a version
         }
-        itemRow(IND_L1, Doksho.NAME + " " + version, Doksho.GITHUB, null,
+        actionRow(IND_L1, Doksho.NAME + " " + version, Doksho.GITHUB, false, true,
                 v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Doksho.GITHUB))));
     }
 
@@ -549,6 +741,56 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
             lp.leftMargin = dp(10);
             row.addView(widget, lp);
         }
+        page.addView(row);
+        return row;
+    }
+
+    /**
+     * Something to press: an outlined pill (never filled) — thick frame and bold for the main action of its
+     * block, thin otherwise — with › when it opens another screen, the explanation beneath it. Same child
+     * path as {@link #itemRow}: child 0 holds the pill, then the summary.
+     */
+    private View actionRow(int indentDp, CharSequence title, @Nullable CharSequence summary, boolean main,
+                           boolean opens, @NonNull View.OnClickListener onClick) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(indentDp), dp(6), dp(16), dp(6));
+        row.setTag(DokshoViews.NO_SKIN);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout pill = new LinearLayout(this);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPadding(dp(18), dp(9), dp(16), dp(9));
+        pill.setTag(DokshoViews.NO_SKIN);
+        android.graphics.drawable.GradientDrawable frame = new android.graphics.drawable.GradientDrawable();
+        frame.setColor(Color.TRANSPARENT);
+        frame.setStroke(Math.max(1, Math.round((main ? 3f : 1.25f) * getResources().getDisplayMetrics().density)), ink());
+        frame.setCornerRadius(dp(50));
+        pill.setBackground(new android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf((ink() & 0x00FFFFFF) | 0x33000000), frame, null));
+        pill.setClickable(true);
+        pill.setOnClickListener(onClick);
+        pill.addView(body(title, 16, ink(), false, main),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (opens) {
+            TextView chevron = body("\u203A", 22, ink(), false, main);
+            chevron.setIncludeFontPadding(false);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = dp(10);
+            pill.addView(chevron, lp);
+        }
+        texts.addView(pill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (summary != null && summary.length() > 0) {
+            TextView sum = body(summary, 13, ink2(), false, false);
+            sum.setPadding(dp(18), dp(3), 0, 0);
+            texts.addView(sum);
+        }
+        row.addView(texts, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
         page.addView(row);
         return row;
     }
@@ -824,7 +1066,9 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         Uri uri = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
-        if (requestCode == REQ_DIR) {
+        if (requestCode == REQ_DIAG_EXPORT) {
+            if (uri != null) exportDiag(uri);
+        } else if (requestCode == REQ_DIR) {
             panel.onDirPicked(uri);
             rebuild();
         } else if (requestCode == REQ_IMPORT) {

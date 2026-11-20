@@ -63,6 +63,13 @@ public class AdvGuestureDetector extends SimpleOnGestureListener implements IMul
         EventBus.getDefault().register(this);
     }
 
+    /** shiroikuma-doksho: off the event bus, which otherwise keeps every closed reader alive. */
+    public void release() {
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
+    }
+
     public void updateBorders() {
         clickUtils.initMusician();
     }

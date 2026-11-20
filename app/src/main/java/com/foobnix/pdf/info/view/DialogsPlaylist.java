@@ -869,6 +869,11 @@ public class DialogsPlaylist {
                 updateVisible.run();
             }
         });
+        // shiroikuma-doksho: a long-press opens the 白い熊 読書 UI page (a tap keeps showing / hiding the row)
+        if (AppsConfig.IS_DOKSHO) playListParent.setOnLongClickListener(v -> {
+            shiroikuma.doksho.DokshoUiActivity.open(a);
+            return true;
+        });
 
         //a.getIntent().putExtra(DocumentController.EXTRA_PLAYLIST,dc.getString(R.string.recent));
 
