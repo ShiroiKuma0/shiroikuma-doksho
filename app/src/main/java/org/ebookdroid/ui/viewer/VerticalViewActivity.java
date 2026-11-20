@@ -334,6 +334,10 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
         if (handler != null) {
             handler.removeCallbacksAndMessages(null);
         }
+        // shiroikuma-doksho: the controller's teardown was never called, and the toolbar and the
+        // gesture detector stayed on the event bus — every closed reader leaked its whole screen
+        getController().onDestroy();
+        getController().afterDestroy(isFinishing());
 
     }
 
