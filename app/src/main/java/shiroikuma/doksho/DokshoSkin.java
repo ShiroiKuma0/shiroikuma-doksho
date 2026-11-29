@@ -209,6 +209,7 @@ public final class DokshoSkin {
 
         if (v instanceof TextView) text((TextView) v, m, kind, bar);
         if (v instanceof ImageView) icon((ImageView) v, kind, bar);
+        if (android.os.Build.VERSION.SDK_INT >= 30) tooltip(v);
         if (v instanceof android.widget.Switch) {
             // black-yellow skill: the outlined switch — a 2 dp outline with a solid dot, never filled
             Object done = v.getTag(R.id.doksho_skin_pill);
@@ -239,6 +240,28 @@ public final class DokshoSkin {
     }
 
     /** A draggable popup's card: the dialog ground, the dialog border and corners. */
+    /**
+     * The platform's long-press tooltip takes its frame from theme attributes no code can reach (black-yellow
+     * skill: "replace it"): its text moves to a popup of ours, in the toast roles. A view with a long-press
+     * action of its own keeps that action and shows no hint.
+     */
+    @androidx.annotation.RequiresApi(30)
+    static void tooltip(View v) {
+        CharSequence tip = v.getTooltipText();
+        if (tip == null || tip.length() == 0) return;
+        v.setTooltipText(null);
+        if (v.getTag(R.id.doksho_skin_tip) == null && v.hasOnLongClickListeners()) return;
+        boolean first = v.getTag(R.id.doksho_skin_tip) == null;
+        v.setTag(R.id.doksho_skin_tip, tip);
+        if (!first) return;
+        v.setOnLongClickListener(x -> {
+            Object t = x.getTag(R.id.doksho_skin_tip);
+            if (!(t instanceof CharSequence)) return false;
+            DokshoViews.tip(x, (CharSequence) t);
+            return true;
+        });
+    }
+
     private static void popupCard(androidx.cardview.widget.CardView card) {
         Integer stamped = (Integer) card.getTag(R.id.doksho_skin_box);
         if (stamped != null && stamped == DokshoUi.stamp()) return;

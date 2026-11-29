@@ -132,6 +132,14 @@ Keep it a **small, legible layer** so rebases stay cheap:
     `grep -rl '^import android.widget.PopupMenu;' app/src/main/java/com app/src/main/java/org` must
     print nothing: a new upstream file is switched the same way.
   - `ui2/fragment/PrefFragment2.java` — `showUpdateNotice` returns for `IS_DOKSHO` (no “move to LibreraX”).
+  - `ui2/fragment/PrefFragment2.java` — `WWW_CHANGELOG` (the Changelog row, upstream 10.2) → our releases.
+  - `ui2/fragment/PrefFragment2.java` — the Language button (`appLang`) opens `DokshoLanguage.show` for
+    `IS_DOKSHO`: one picker, one stored value (`AppState.appLang`).
+  - `model/AppState.java` — `isBookPageCurl` defaults to off for `doksho` (白い熊 2026-11-29): upstream's
+    page-curl effect stays available under *Page effect*, edge paging is the default.
+  - `pdf/info/view/MyPopupMenu.java` — upstream 10.2's rows with choices / a slider on them go through
+    `DokshoMenus.decorateChoices` / `decorateSeek` / `seekTint` (outlined chips, thick frame on the chosen
+    one); a label row is decorated as a title.
   - `README.md` — ours (upstream edits theirs every release: on a rebase conflict keep ours).
   - `.gitignore` — our block at the end.
 
@@ -153,6 +161,15 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   (Screens · Bars & tabs · Dialogs & menus), **Borders & shapes** (Boxes & buttons · Dialogs & menus:
   width 0–8 dp, corners 0–40 dp), **Fonts** (Interface text · Page headings: font, weight 100–900,
   size), **About**. Every group ends in a live **Preview**; the page repaints itself in the new values.
+- **`DokshoLanguage`** — **App language**, the first section and the first chip of the page (black-yellow
+  skill, the dialog of 2026-11-27): 日本語 and English pinned as two pills, a framed scrolling box with
+  “System default” and the rest by their own names, flag / country / tag on every row. It stores Librera's
+  own `AppState.appLang`; the list (`LANGS`: code, country, flag) is written once there — all of Librera's
+  languages are above four fifths, one row per language (`iw` is `he`), both Chinese scripts. Flags:
+  `shiroikuma/gen-flags.py` → `app/src/doksho/res/drawable-nodpi/doksho_flag_*.png` (Noto Color Emoji),
+  referenced by resource id. `DokshoLanguage.wrap` gives our own activities the chosen language.
+- **Long-press hints** — `DokshoSkin.tooltip` (Android 11+) moves a view's platform tooltip text to
+  `DokshoViews.tip`, a panel in the toast roles; a view with a long-press action of its own shows none.
 - **`ColorPickerDialog`** — kxkb's picker: one-click swatches of the colours chosen before (newest
   first, topped up with the house colours), a preview labelled `#AARRGGBB`, A/R/G/B sliders; live,
   Cancel reverts, OK remembers. **`FontPickerDialog`** + **`DokshoFonts`** — every font drawn in its own
@@ -239,7 +256,7 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
     popup: a menu with an icon is a column of pills, one without is a pure choice list with a ✓.
   - **The UI page** (`DokshoUiActivity`): `SECS` is the section registry — key, title, icon, section
     colour — read by both the heading and its chip (`DokshoSectionIndex`); in the default order no two
-    neighbours share a colour. Sections follow the surfaces: Export / Import, Foundation, Text,
+    neighbours share a colour. Sections follow the surfaces: App language (first), Export / Import, Foundation, Text,
     Buttons & boxes, Bars, Dialogs, Switches & marks, Menus, Reading, Toasts, This page, Diagnostics,
     About, Maintenance (*Reset section order*, *Reset all colours*, reset everything). Row icons are the
     label's start drawable (`labelIcon`); ↺ on a colour row resets that role.

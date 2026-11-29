@@ -10,6 +10,7 @@ S = [
  ("doksho_ui_app_settings_sum", "The Preferences tab of the main screen.", "メイン画面の「設定」タブを開きます。"),
 
  ("#", "top-level sections", None),
+ ("doksho_ui_sec_language", "App language", "アプリの言語"),
  ("doksho_ui_sec_eximport", "Export / Import", "エクスポート / インポート"),
  ("doksho_ui_sec_foundation", "Foundation", "基本"),
  ("doksho_ui_sec_text", "Text", "文字"),
@@ -23,6 +24,11 @@ S = [
  ("doksho_ui_sec_page", "This page", "このページ"),
  ("doksho_ui_sec_about", "About", "このアプリについて"),
  ("doksho_ui_sec_maint", "Maintenance", "初期化"),
+
+ ("#", "App language", None),
+ ("doksho_ui_lang_row", "Language: %1$s", "言語: %1$s"),
+ ("doksho_ui_lang_sum", "For this app only. It changes at once; the system's language stays as it is.", "このアプリだけの設定です。すぐに切り替わり、システムの言語は変わりません。"),
+ ("doksho_ui_lang_system", "System default", "システムの既定"),
 
  ("#", "sub-headings", None),
  ("doksho_ui_sub_fields", "Text fields", "入力欄"),

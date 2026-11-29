@@ -7,6 +7,7 @@
     <string name="doksho_ui_app_settings_sum">メイン画面の「設定」タブを開きます。</string>
 
     <!-- top-level sections -->
+    <string name="doksho_ui_sec_language">アプリの言語</string>
     <string name="doksho_ui_sec_eximport">エクスポート / インポート</string>
     <string name="doksho_ui_sec_foundation">基本</string>
     <string name="doksho_ui_sec_text">文字</string>
@@ -20,6 +21,11 @@
     <string name="doksho_ui_sec_page">このページ</string>
     <string name="doksho_ui_sec_about">このアプリについて</string>
     <string name="doksho_ui_sec_maint">初期化</string>
+
+    <!-- App language -->
+    <string name="doksho_ui_lang_row">言語: %1$s</string>
+    <string name="doksho_ui_lang_sum">このアプリだけの設定です。すぐに切り替わり、システムの言語は変わりません。</string>
+    <string name="doksho_ui_lang_system">システムの既定</string>
 
     <!-- sub-headings -->
     <string name="doksho_ui_sub_fields">入力欄</string>
