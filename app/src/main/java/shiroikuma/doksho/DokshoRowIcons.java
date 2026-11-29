@@ -75,6 +75,10 @@ public final class DokshoRowIcons {
         put(R.id.libraryLicenses, R.drawable.glyphicons_636_circle_info, view);
         put(R.id.openWeb, R.drawable.glyphicons_417_globe, view);
         put(R.id.openWiki, R.drawable.glyphicons_417_globe, view);
+        // upstream 10.2
+        put(R.id.openChangelog, R.drawable.glyphicons_55_clock, view);
+        put(R.id.pageEffect, R.drawable.glyphicons_589_book_open, view);
+        put(R.id.restoreCatalogs, R.drawable.glyphicons_82_refresh, connect);
     }
 
     private DokshoRowIcons() {
@@ -96,7 +100,7 @@ public final class DokshoRowIcons {
         Drawable start = cur[0];
         if (start == null) {
             int size = DokshoTheme.labelIconSize(t);
-            start = DokshoTheme.tinted(t.getContext(), e.icon, e.role.color(), size);
+            start = DokshoTheme.firstLine(DokshoTheme.tinted(t.getContext(), e.icon, e.role.color(), size), t);
             if (start == null) return;
             t.setCompoundDrawablePadding(size / 2);
             t.setCompoundDrawablesRelative(start, cur[1], cur[2], cur[3]);

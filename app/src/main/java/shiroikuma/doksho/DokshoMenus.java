@@ -273,6 +273,7 @@ public final class DokshoMenus {
             int m = dp(c, 2);
             chip.setBackground(new InsetDrawable(DokshoTheme.pill(c, taken ? frame : DokshoUi.i(DokshoUi.C_MENU_DIVIDER), taken), m, m, m, m));
             chip.setTag(DokshoViews.NO_SKIN);
+            if (android.os.Build.VERSION.SDK_INT >= 30) DokshoSkin.tooltip(chip); // the walker skips this row
         }
     }
 
