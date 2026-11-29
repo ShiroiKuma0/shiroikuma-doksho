@@ -103,7 +103,7 @@ public final class SaveOnClose {
         final AlertDialog d = DokshoViews.boxDialog(a, box, true);
         LinearLayout buttons = DokshoViews.buttonRow(a);
         buttons.setGravity(Gravity.CENTER_VERTICAL);
-        buttons.addView(DokshoViews.pill(a, a.getString(R.string.doksho_save_discard), v -> {
+        buttons.addView(DokshoViews.deletePill(a, a.getString(R.string.doksho_save_discard), v -> {
             d.dismiss();
             close.run();
         }));
@@ -114,7 +114,7 @@ public final class SaveOnClose {
         }));
         View gap = new View(a);
         buttons.addView(gap, new LinearLayout.LayoutParams(DokshoViews.dp(a, 10), 0));
-        buttons.addView(DokshoViews.pill(a, a.getString(R.string.doksho_save), v -> {
+        buttons.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_save), false, v -> {
             d.dismiss();
             save();
         }));

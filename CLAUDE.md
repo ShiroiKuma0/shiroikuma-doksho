@@ -36,7 +36,7 @@ start from what upstream already has: `PageSearcher` reports every hit, `DrawVie
 | applicationId | `shiroikuma.doksho` | `shiroikuma/fork.gradle` → flavour `doksho` |
 | App label | `白い熊 読書` | `shiroikuma/fork.gradle` → `manifestPlaceholders.appName` |
 | Our settings page | **`白い熊 読書 UI`** — every configurable item of the fork; opened by a **long-press on the Settings tab** of the main screen | `shiroikuma/doksho/DokshoUiActivity.java` (see *The UI page* below) |
-| Flavour | `doksho` — Google-free (upstream's `app/src/noGms/java` stubs), MuPDF only (no PDFium / foliate-js engine choice — `Engines.IS_ENGINE_CHOICE` is false for us, confirmed by 白い熊 2026-10-30; PDFium itself is dropped from the runtime classpath in `fork.gradle`, so its `.so` files never ship), CBR through libarchive, `vmSafeMode=false`, arm64-v8a only | `shiroikuma/fork.gradle` |
+| Flavour | `doksho` — Google-free (upstream's `app/src/noGms/java` stubs), MuPDF only (no PDFium / foliate-js engine choice — `Engines.IS_ENGINE_CHOICE` is false for us and `AppState.getPdfEngine()` / `getEpubEngine()` answer MuPDF whatever is stored — upstream 10.1 made PDFium the default and offers the choice in every MuPDF flavour; confirmed by 白い熊 2026-10-30 and again 2026-11-23; PDFium itself, `pdfiumandroid` and `pdfiumandroid-core`, is dropped from the runtime classpath in `fork.gradle`, so its `.so` files never ship), CBR through libarchive, `vmSafeMode=false`, arm64-v8a only | `shiroikuma/fork.gradle` |
 | `LibreraBuildConfig.FLAVOR` | `"doksho"` → `AppsConfig.IS_FDROID` true (Google-free paths), `AppsConfig.IS_RAR` true | `app/src/doksho/java/com/foobnix/LibreraBuildConfig.java`, `AppsConfig.java` |
 | Launcher icon | Librera PRO's book traced as yellow line-art on black, 読 in place of Librera's "L" swash (confirmed by 白い熊 2026-09-25) | source `shiroikuma/icon/doksho-icon.svg` ← `trace-icon.py`; resources ← `gen-icons.py` into `app/src/doksho/res` |
 | App data | the app's own directory (`/sdcard/Android/data/shiroikuma.doksho/files`), **never** `/sdcard/Librera` or `Download/Librera` (白い熊 2026-09-25); default profile `白い熊 読書` | `AppProfile.DATA_DIR` / `DATA_NAME`, `AppSP.getRootDir` |
@@ -121,6 +121,17 @@ Keep it a **small, legible layer** so rebases stay cheap:
   - Diagnostics (`shiroikuma/doksho/DokshoDiag.java`, UI page → Diagnostics: screen leaks, a heap dump
     on the day's first leak, crashes; files in `files/diag`): `LibreraApp.java` (`DokshoDiag.init`,
     `installCrashHandler` wrapping upstream's handler).
+  - MuPDF only: `pdf/info/Engines.java` (`IS_ENGINE_CHOICE` false for `doksho`), `model/AppState.java`
+    (`getPdfEngine` / `getEpubEngine` answer MuPDF when there is no choice).
+  - Black-yellow menus: `pdf/info/view/MyPopupMenu.java` (`DokshoMenus.decorate` / `fitOffset` /
+    `afterShow`), and **one import line** in each file that used `android.widget.PopupMenu` —
+    `import shiroikuma.doksho.menu.PopupMenu;` in `pdf/info/PdfEngineMenu.java`, `EpubEngineMenu.java`,
+    `AnnotationsSaveMenu.java`, `pdf/info/view/HypenPanelHelper.java`, `DragingDialogs.java`,
+    `pdf/info/wrapper/PopupHelper.java`, `pdf/search/menu/MenuBuilderM.java`,
+    `ui2/fragment/BookmarksFragment2.java`, `PrefFragment2.java`, `OpdsFragment2.java`. After a sync,
+    `grep -rl '^import android.widget.PopupMenu;' app/src/main/java/com app/src/main/java/org` must
+    print nothing: a new upstream file is switched the same way.
+  - `ui2/fragment/PrefFragment2.java` — `showUpdateNotice` returns for `IS_DOKSHO` (no “move to LibreraX”).
   - `README.md` — ours (upstream edits theirs every release: on a rebase conflict keep ours).
   - `.gitignore` — our block at the end.
 
@@ -210,7 +221,37 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   `DokshoFileDialog`, starting in the original's directory). Hooks: `DocumentWrapperUI` (`editTop2` tap opens the bar, long-press keeps
   upstream's panel), `VerticalModeController.getActivityController`, `DecodeServiceBase`
   (`runEdit`, `editPage`, `reopenPages`), `MuPdfDocument.saveAnnotations` → `DokshoPdf.save`.
-- **Progress line** — `ProgressDraw.updateColor` paints in `C_ACCENT` while the skin is on (Book
+- **The black-yellow theme** (global `black-yellow-theme` skill, applied in full at 10.1.14+002):
+  - **`DokshoUi`** is the one role table: 63 colour roles, each a `Setting`; an item role
+    (`C_BTN_FRAME`, `C_MENU_TEXT`, `C_PAGE_NOTE`, …) carries a derived default (`of(parent)` / `mix`)
+    and follows it until set — `isSet`, `unset`, `defaultOf`, `resetColours`. The two primaries and the
+    colours that carry meaning are written once, at the top of that file. A new widget gets a new role
+    there and a row on the page in the section of its item (`roles(...)` + `ROLE_TITLES`).
+  - **`DokshoTheme`** — the shapes: `pill`, `outlinedSwitch` (the dot centred with a layer inset,
+    never an `InsetDrawable`), menu icon roles `Role`, the seven section colours `Sec`,
+    `labelIconSize` (1.25 × the label, floor 18 dp) and `tinted`.
+  - **`DokshoSkin`** maps what the walker meets onto item roles: buttons (pills; red when the label
+    deletes), dialog buttons, links, icons, text fields, check boxes / radio buttons (selection marks),
+    sliders; **`DokshoRowIcons`** gives the buttons of Librera's Preferences page their icon and role
+    colour from a table keyed by view id (an id upstream removes fails the compile — drop its line).
+  - **`DokshoMenus`** styles `MyPopupMenu` rows and AlertDialog action lists (icon, role and › from a
+    table keyed by Librera's label strings); **`menu/PopupMenu`** is the drop-in for the platform
+    popup: a menu with an icon is a column of pills, one without is a pure choice list with a ✓.
+  - **The UI page** (`DokshoUiActivity`): `SECS` is the section registry — key, title, icon, section
+    colour — read by both the heading and its chip (`DokshoSectionIndex`); in the default order no two
+    neighbours share a colour. Sections follow the surfaces: Export / Import, Foundation, Text,
+    Buttons & boxes, Bars, Dialogs, Switches & marks, Menus, Reading, Toasts, This page, Diagnostics,
+    About, Maintenance (*Reset section order*, *Reset all colours*, reset everything). Row icons are the
+    label's start drawable (`labelIcon`); ↺ on a colour row resets that role.
+  - **Japanese**: every fork string is translated. `shiroikuma/gen-ui-strings.py` writes
+    `values/` and `values-ja/strings_doksho_ui.xml` from one table (edit the table, re-run);
+    `strings_doksho_annot.xml` and `strings_doksho_diag.xml` have hand-written `values-ja` twins;
+    `debrand.py` fills the reworded strings upstream's `values-ja` lacks (`JA_FILL`). Before a build is
+    done the key sets must match (untranslatable names and glyph samples excepted).
+  - By decisions carried over from the sister apps: check boxes and radio buttons stay selection marks,
+    glyph-only buttons stay glyphs, pen / text colours of annotations are data. Upstream's screens keep
+    the walker (白い熊, 2026-11-23) — not the resources-loader “mixed way”.
+- **Progress line** — `ProgressDraw.updateColor` paints in `C_PROGRESS` while the skin is on (Book
   mode drew it in Librera's status-bar colour, which the skin never reached).
 - Manifest: `app/src/doksho/AndroidManifest.xml` (merged; upstream's untouched). Strings:
   `app/src/doksho/res/values/strings_doksho_ui.xml`.

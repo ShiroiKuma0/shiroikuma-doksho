@@ -209,18 +209,27 @@ public final class DokshoSkin {
 
         if (v instanceof TextView) text((TextView) v, m, kind, bar);
         if (v instanceof ImageView) icon((ImageView) v, kind, bar);
-        if (v instanceof CompoundButton) {
-            ((CompoundButton) v).setButtonTintList(ColorStateList.valueOf(accent(kind, bar)));
+        if (v instanceof android.widget.Switch) {
+            // black-yellow skill: the outlined switch — a 2 dp outline with a solid dot, never filled
+            Object done = v.getTag(R.id.doksho_skin_pill);
+            if (!(done instanceof Integer) || (Integer) done != DokshoUi.stamp()) {
+                DokshoTheme.outlinedSwitch((android.widget.Switch) v, false);
+                v.setTag(R.id.doksho_skin_pill, DokshoUi.stamp());
+            }
+        } else if (v instanceof CompoundButton) {
+            // check boxes and radio buttons stay selection marks, in their own role
+            ((CompoundButton) v).setButtonTintList(ColorStateList.valueOf(DokshoUi.i(DokshoUi.C_CHECK)));
         }
         if (v instanceof AbsSeekBar) {
-            ColorStateList c = ColorStateList.valueOf(accent(kind, bar));
+            ColorStateList c = ColorStateList.valueOf(bar ? DokshoUi.i(DokshoUi.C_BAR_FG) : DokshoUi.i(DokshoUi.C_SLIDER));
             AbsSeekBar s = (AbsSeekBar) v;
             s.setThumbTintList(c);
             s.setProgressTintList(c);
         } else if (v instanceof ProgressBar) {
             ProgressBar p = (ProgressBar) v;
-            p.setIndeterminateTintList(ColorStateList.valueOf(accent(kind, bar)));
-            p.setProgressTintList(ColorStateList.valueOf(accent(kind, bar)));
+            ColorStateList c = ColorStateList.valueOf(bar ? DokshoUi.i(DokshoUi.C_BAR_FG) : DokshoUi.i(DokshoUi.C_SLIDER));
+            p.setIndeterminateTintList(c);
+            p.setProgressTintList(c);
         }
 
         if (v instanceof ViewGroup) {
@@ -259,13 +268,24 @@ public final class DokshoSkin {
     }
 
     private static int ink2(int kind, boolean bar) {
-        if (bar || kind != KIND_ACTIVITY) return (ink(kind, bar) & 0x00FFFFFF) | 0xC8000000;
-        return DokshoUi.i(DokshoUi.C_TEXT2);
+        if (bar) return (ink(kind, true) & 0x00FFFFFF) | 0xC8000000;
+        return DokshoUi.i(kind == KIND_ACTIVITY ? DokshoUi.C_TEXT2 : DokshoUi.C_DLG_TEXT2);
     }
 
     private static int accent(int kind, boolean bar) {
         if (bar) return DokshoUi.i(DokshoUi.C_BAR_FG);
         return kind == KIND_ACTIVITY ? DokshoUi.i(DokshoUi.C_ACCENT) : DokshoUi.i(DokshoUi.C_DLG_BORDER);
+    }
+
+    /** Links, marks and other coloured ink. */
+    private static int link(int kind, boolean bar) {
+        if (bar) return DokshoUi.i(DokshoUi.C_BAR_FG);
+        return kind == KIND_ACTIVITY ? DokshoUi.i(DokshoUi.C_LINK) : DokshoUi.i(DokshoUi.C_DLG_BORDER);
+    }
+
+    private static int iconInk(int kind, boolean bar) {
+        if (bar) return DokshoUi.i(DokshoUi.C_BAR_ICON);
+        return DokshoUi.i(kind == KIND_ACTIVITY ? DokshoUi.C_ICON : DokshoUi.C_DLG_ICON);
     }
 
     private static int border(int kind) {
@@ -306,28 +326,39 @@ public final class DokshoSkin {
         if (Color.alpha(o) == 0) {
             want = o; // invisible on purpose
         } else if (!neutral(o)) {
-            want = reddish(o) ? o : accent(kind, bar);
+            want = reddish(o) ? o : link(kind, bar);
         } else {
             want = weak(o) ? ink2(kind, bar) : ink(kind, bar);
         }
+        if (t instanceof EditText && !bar && kind == KIND_ACTIVITY && Color.alpha(o) != 0 && neutral(o)) {
+            want = DokshoUi.i(DokshoUi.C_FIELD_TEXT); // typed text has a role of its own
+        }
+        boolean button = isDialogButton(t) || (t instanceof android.widget.Button && !(t instanceof CompoundButton));
+        if (button && !bar) {
+            // a button's label has a role of its own; red when the button deletes
+            boolean act = kind == KIND_ACTIVITY;
+            boolean red = (t.getId() == android.R.id.button1 || !isDialogButton(t)) && deletes(t.getContext(), t.getText());
+            want = red ? DokshoUi.i(DokshoUi.C_BTN_DELETE) : DokshoUi.i(act ? DokshoUi.C_BTN_TEXT : DokshoUi.C_DLG_BTN_TEXT);
+        }
         if (want != cur) t.setTextColor(want);
         m.textApplied = want;
-        t.setLinkTextColor(accent(kind, bar));
+        t.setLinkTextColor(link(kind, bar));
         if (t instanceof EditText) {
-            t.setHintTextColor(ink2(kind, bar));
-            t.setBackgroundTintList(ColorStateList.valueOf(accent(kind, bar)));
+            t.setHintTextColor(bar ? ink2(kind, true) : kind == KIND_ACTIVITY ? DokshoUi.i(DokshoUi.C_FIELD_HINT) : ink2(kind, false));
+            t.setBackgroundTintList(ColorStateList.valueOf(bar ? accent(kind, true) : DokshoUi.i(DokshoUi.C_FIELD_LINE)));
         }
-        if (kind == KIND_DIALOG && isDialogButton(t)) pill(t, kind);
+        if (button) pill(t, kind, bar);
+        if (DokshoMenus.isDialogItem(t)) DokshoMenus.decorateDialogItem(t);
 
         // compound icons (the tab bar's are compound drawables)
-        for (Drawable d : t.getCompoundDrawablesRelative()) tint(d, accentOrBarInk(kind, bar));
-        for (Drawable d : t.getCompoundDrawables()) tint(d, accentOrBarInk(kind, bar));
+        if (!bar && DokshoRowIcons.has(t)) {
+            DokshoRowIcons.apply(t); // a Preferences button: its icon, coloured by what the button does
+        } else if (!DokshoMenus.isDialogItem(t)) {
+            for (Drawable d : t.getCompoundDrawablesRelative()) tint(d, iconInk(kind, bar));
+            for (Drawable d : t.getCompoundDrawables()) tint(d, iconInk(kind, bar));
+        }
 
         font(t, m);
-    }
-
-    private static int accentOrBarInk(int kind, boolean bar) {
-        return bar ? DokshoUi.i(DokshoUi.C_BAR_FG) : accent(kind, false);
     }
 
     private static boolean isDialogButton(TextView t) {
@@ -335,20 +366,51 @@ public final class DokshoSkin {
         return id == android.R.id.button1 || id == android.R.id.button2 || id == android.R.id.button3;
     }
 
-    private static void pill(TextView t, int kind) {
-        Object done = t.getTag(R.id.doksho_skin_pill);
-        if (done instanceof Integer && (Integer) done == DokshoUi.stamp()) return;
+    /**
+     * Every button an outlined pill (black-yellow skill): never filled, 1.25 dp and normal weight; the main
+     * button of a dialog ({@code button1}) 3 dp and bold, and red — frame and label — when it deletes. Dialog
+     * buttons sit in a small inset so neighbouring pills do not touch.
+     */
+    private static void pill(TextView t, int kind, boolean bar) {
+        // stamped with the label too: a button whose label changes may start or stop being a deleting one
+        String stamp = DokshoUi.stamp() + "|" + t.getText();
+        if (stamp.equals(t.getTag(R.id.doksho_skin_pill))) return;
         Context c = t.getContext();
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(ground(kind, false));
-        bg.setStroke(Math.max(1, Math.round(DokshoUi.dp(c, 1.5f))), border(kind));
-        bg.setCornerRadius(DokshoUi.dp(c, 50));
-        t.setBackground(new RippleDrawable(ColorStateList.valueOf((ink(kind, false) & 0x00FFFFFF) | 0x33000000), bg, null));
+        boolean dialog = isDialogButton(t);
+        boolean main = t.getId() == android.R.id.button1;
+        boolean act = kind == KIND_ACTIVITY;
+        int plain = bar ? DokshoUi.i(DokshoUi.C_BAR_FG)
+                : DokshoUi.i(main ? (act ? DokshoUi.C_BTN_MAIN : DokshoUi.C_DLG_BTN_MAIN)
+                : (act ? DokshoUi.C_BTN_FRAME : DokshoUi.C_DLG_BTN_FRAME));
+        // red — frame and label — on the confirming button of a dialog that deletes, and on any button so labelled
+        boolean red = !bar && (main || !dialog) && deletes(c, t.getText());
+        int frame = red ? DokshoUi.i(DokshoUi.C_BTN_DELETE) : plain;
+        android.graphics.drawable.Drawable d = DokshoTheme.pill(c, frame, main);
+        if (dialog) {
+            int sx = Math.round(DokshoUi.dp(c, 4)), sy = Math.round(DokshoUi.dp(c, 5));
+            d = new android.graphics.drawable.InsetDrawable(d, sx, sy, sx, sy);
+        }
+        t.setBackground(d);
+        t.setStateListAnimator(null);
         t.setAllCaps(false);
-        int h = Math.round(DokshoUi.dp(c, 16));
-        int v = Math.round(DokshoUi.dp(c, 6));
+        t.setTypeface(t.getTypeface(), main ? Typeface.BOLD : Typeface.NORMAL);
+        int h = Math.round(DokshoUi.dp(c, dialog ? 20 : 16));
+        int v = Math.round(DokshoUi.dp(c, dialog ? 11 : 6));
         t.setPadding(h, v, h, v);
-        t.setTag(R.id.doksho_skin_pill, DokshoUi.stamp());
+        t.setMinHeight(0);
+        t.setMinimumHeight(0);
+        t.setTag(R.id.doksho_skin_pill, stamp);
+    }
+
+    /** A dialog's main button that deletes: its label is one of Librera's deleting verbs. */
+    private static boolean deletes(Context c, CharSequence label) {
+        if (label == null) return false;
+        String l = label.toString().trim().toLowerCase(java.util.Locale.ROOT);
+        int[] verbs = {R.string.delete, R.string.remove};
+        for (int r : verbs) {
+            if (l.startsWith(c.getString(r).toLowerCase(java.util.Locale.ROOT))) return true;
+        }
+        return l.startsWith("delete") || l.startsWith("remove") || l.startsWith("purge");
     }
 
     private static void font(TextView t, Memo m) {
@@ -388,7 +450,7 @@ public final class DokshoSkin {
         boolean tinted = iv.getImageTintList() != null || iv.getColorFilter() != null;
         if (d instanceof BitmapDrawable && !tinted) return; // a picture — a cover, a page
         if (DokshoViews.NO_SKIN.equals(iv.getTag())) return;
-        int want = accentOrBarInk(kind, bar);
+        int want = iconInk(kind, bar);
         iv.setImageTintList(null);
         iv.setColorFilter(want, PorterDuff.Mode.SRC_IN);
     }

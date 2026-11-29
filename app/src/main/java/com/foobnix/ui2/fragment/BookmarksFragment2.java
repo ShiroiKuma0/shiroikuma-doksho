@@ -12,7 +12,7 @@ import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.PopupMenu;
+import shiroikuma.doksho.menu.PopupMenu; // 白い熊 読書: the black-yellow menu (was android.widget.PopupMenu)
 import android.widget.TextView;
 
 import androidx.core.util.Pair;

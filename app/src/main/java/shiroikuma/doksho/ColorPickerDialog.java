@@ -164,7 +164,7 @@ public final class ColorPickerDialog {
         buttons.setGravity(Gravity.CENTER_VERTICAL);
         buttons.addView(DokshoViews.pill(activity, activity.getString(R.string.doksho_eim_cancel), v -> dialog.dismiss()));
         buttons.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1f));
-        buttons.addView(DokshoViews.pill(activity, activity.getString(R.string.doksho_eim_ok), v -> {
+        buttons.addView(DokshoViews.mainPill(activity, activity.getString(R.string.doksho_eim_ok), false, v -> {
             kept[0] = true;
             int c = Color.argb(argb[0], argb[1], argb[2], argb[3]);
             DokshoUi.rememberColor(c);

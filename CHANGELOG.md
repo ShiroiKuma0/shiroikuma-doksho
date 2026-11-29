@@ -6,6 +6,41 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), each built on a Librera
 Reader release. Librera Reader's own changelog follows unchanged below.
 
+## 白い熊 読書 10.1.14+002 — 2026-11-23
+
+Built on **Librera Reader 10.1.14** (upstream tag `10.1.14`) — every customization of 10.0.19 carried
+over onto the new upstream line.
+
+### The black-yellow look, applied in full
+- **Every menu is a column of pills.** Librera's own popups, the long-press lists in dialogs and the 38 system popup menus: each action a full-width outlined pill with its icon, a › when it opens something, red when it deletes; switches instead of check boxes on rows that toggle; a clear divider between groups; a menu moves up before it scrolls. Lists of pure choices (numbers, languages, fonts) stay plain, with a ✓ on the chosen one.
+- **Icons coloured by what a row does** — heavy green for connect and load, heavy blue for messages, light blue for people, orange for copy / share / export, rose for lock and close, red for delete — also on the buttons of Librera's Preferences page.
+- **Every button is an outlined pill**, never filled: the main action of a dialog 3 dp and bold, the others thin, a deleting one red. Every switch is the outlined pill with a solid dot.
+- **白い熊 読書 UI rebuilt around the surfaces.** Fourteen folding sections — Foundation, Text, Buttons & boxes, Bars, Dialogs, Switches & marks, Menus, Reading, Toasts, This page, Diagnostics, About, Maintenance, with Export / Import first — each with an icon in one of seven colours that says what kind of thing the section is, and a draggable chip of the same icon and colour in the index on top.
+- **Every item has a colour of its own**, set in the section it belongs to — 63 roles in place of 17: button label, frame and main frame, dialog text, notes, frame and buttons, switch on and off, check boxes, sliders, menu label, frame and divider, each menu icon role, toasts, the reading progress line, the selection handles, and every part of the UI page itself. A role follows the colour it is derived from until it is set; ↺ on its row puts it back, and *Reset all colours* is in Maintenance.
+- **Row icons follow the label's size**, on the UI page and in its headings and chips.
+- **Japanese throughout.** Every text the fork adds — the UI page, Export / Import, the PDF tools, Diagnostics — is translated; the app's language setting now gives a page without English lines.
+
+### Since 10.0.19+010
+- **Scroll mode no longer keeps closed books in memory**: every closed reader stayed alive; its controller is now released.
+- **Save as** stands in the reader's top bar, between the icons and ✕.
+- **Diagnostics** section: screen leaks, a heap dump on the day's first leak, crashes — each behind its own switch, with export, share, purge and keep-for-N-days.
+- The UI page also opens from a long-press on the Preferences cog, both hamburgers, the reader's top-bar cog and its playlist pill.
+
+### Fork
+- **Still MuPDF only.** Upstream 10.1 makes PDFium the default PDF engine and offers the engine choice in every build; 白い熊 読書 keeps MuPDF for everything and leaves PDFium out of the APK.
+- **No “move to LibreraX” notice.**
+- Native libraries rebuilt on **MuPDF 1.28.6**.
+
+### Upstream 10.0.22 – 10.1.14
+- Draw figures in a PDF (freehand, line, arrow, rectangle, star, line width); drawing in Book mode; a setting for saving annotations (do not save / ask / save automatically).
+- Musician mode: tap zones can be dragged and resized, button size, zone style, speed bar.
+- Directories chosen through the system picker can be added to the library, with icons in the browser.
+- CHM and LIT books; DOC, DOCX and RTF converted by Librera's own code; TIFF through its own library.
+- PDF, DjVu and TIFF covers are drawn in a separate process, so a broken file cannot hang the library.
+- TTS: fixes, a wave icon while reading, mixing with other apps' sound; internet radio and `.m3u` playlists.
+- MuPDF 1.28.6; fixes for text selection, split pages, RTL, hyphens, e-ink, double tap and fonts.
+- Not in 白い熊 読書: the PDFium and HTML (foliate-js) engines, and with them underline / highlight in EPUB.
+
 ## 白い熊 読書 10.0.19+010 — 2026-10-31
 
 Built on **Librera Reader 10.0.19** (upstream tag `10.0.19`).

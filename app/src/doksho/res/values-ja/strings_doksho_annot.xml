@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: Japanese of the fork's own strings. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,ExtraTranslation">
+    <string name="doksho_annot_form">フォームに入力</string>
+    <string name="doksho_annot_text">テキストボックス</string>
+    <string name="doksho_annot_pen">ペン</string>
+    <string name="doksho_annot_eraser">消しゴム</string>
+    <string name="doksho_annot_undo">元に戻す</string>
+    <string name="doksho_annot_redo">やり直す</string>
+    <string name="doksho_annot_close">PDF ツールを閉じる</string>
+    <string name="doksho_annot_hint">ツールをタップして選びます。もう一度タップすると、読んだりスクロールしたりできます。長押しでそのツールの設定を開きます。どのツールでも、2 本指でスクロールと拡大・縮小ができます。</string>
+    <string name="doksho_annot_scroll_only">PDF ツールはスクロールモードで使えます。先に本をスクロールモードに切り替えてください。</string>
+    <string name="doksho_annot_not_pdf">PDF ツールは PDF ファイルでのみ使えます。</string>
+
+    <string name="doksho_annot_colour">色</string>
+    <string name="doksho_annot_colour_more">その他の色…</string>
+    <string name="doksho_annot_thickness">太さ：%1$s pt</string>
+    <string name="doksho_annot_opacity">不透明度：%1$d %%</string>
+    <string name="doksho_annot_finger">指でも描く（オフ：スタイラスペンだけで描き、指はスクロール）</string>
+    <string name="doksho_annot_eraser_size">サイズ：%1$d dp</string>
+    <string name="doksho_annot_erase_what">消す対象</string>
+    <string name="doksho_annot_erase_ink">ペンの線</string>
+    <string name="doksho_annot_erase_text">テキストボックス</string>
+    <string name="doksho_annot_erase_other">その他の注釈（ハイライト、メモ、図形）</string>
+    <string name="doksho_annot_eraser_note">フォームの入力欄が消されることはありません。スタイラスペンの消しゴム側は、どのツールを選んでいても消せます。</string>
+    <string name="doksho_annot_font">フォント</string>
+    <string name="doksho_annot_font_sans">サンセリフ</string>
+    <string name="doksho_annot_font_serif">セリフ</string>
+    <string name="doksho_annot_font_mono">等幅</string>
+    <string name="doksho_annot_size">サイズ：%1$s pt</string>
+    <string name="doksho_annot_size_auto">サイズ：入力欄に合わせる</string>
+    <string name="doksho_annot_own_style">各入力欄に設定されたフォント、サイズ、色をそのまま使う</string>
+    <string name="doksho_annot_text_font_note">フォントファイルは、テキストボックスで使う文字だけに絞って PDF に埋め込まれます。</string>
+    <string name="doksho_annot_position_unit">pt（ページの左上隅から）</string>
+    <string name="doksho_annot_move_left">左へ移動</string>
+    <string name="doksho_annot_move_up">上へ移動</string>
+    <string name="doksho_annot_move_down">下へ移動</string>
+    <string name="doksho_annot_move_right">右へ移動</string>
+    <string name="doksho_annot_cjk_note">日本語、中国語、韓国語、ギリシャ文字、キリル文字のテキストには、合ったフォントが自動で使われます。</string>
+
+    <string name="doksho_annot_new_text">新しいテキストボックス</string>
+    <string name="doksho_annot_edit_text">テキストボックス</string>
+    <string name="doksho_annot_field">フォームの入力欄</string>
+    <string name="doksho_annot_delete">削除</string>
+    <string name="doksho_annot_no_field">ここにフォームの入力欄はありません。</string>
+    <string name="doksho_annot_read_only">この入力欄は読み取り専用です。</string>
+    <string name="doksho_annot_unsupported">この種類の入力欄には、ここでは入力できません。</string>
+    <string name="doksho_annot_failed">PDF を変更できませんでした。</string>
+    <string name="doksho_annot_max_len">%1$d 文字までです。</string>
+    <string name="doksho_annot_own_style_short">入力欄本来の書式</string>
+    <string name="doksho_annot_font_import">フォントファイルをインポート…</string>
+    <string name="doksho_annot_font_import_failed">「%1$s」をフォントとして読み込めませんでした。</string>
+    <string name="doksho_annot_fonts_builtin">どの PDF ビューアにも内蔵</string>
+    <string name="doksho_annot_fonts_mine">自分のフォント</string>
+    <string name="doksho_annot_fonts_system">Android のフォント</string>
+    <string name="doksho_annot_font_embed_note">フォントファイルは、入力欄で使う文字だけに絞って PDF に埋め込まれます。</string>
+    <string name="doksho_annot_font_missing">このフォントには %1$d 文字分の字形がありません。その文字は空の四角で表示されます。</string>
+
+    <string name="doksho_file_empty">何もありません。</string>
+    <string name="doksho_file_save">保存</string>
+    <string name="doksho_file_bad_name">ファイル名を入力してください。</string>
+
+    <string name="doksho_save_title">変更を保存しますか？</string>
+    <string name="doksho_save_body">「保存」は変更を元のファイルに書き込みます：\n%1$s\n\n「名前を付けて保存…」は元のファイルをそのまま残し、新しいファイルに書き込みます。</string>
+    <string name="doksho_save_from_app">「%1$s」（%2$s から渡されたもの）</string>
+    <string name="doksho_save_other_app">このファイルを開いたアプリ</string>
+    <string name="doksho_save">保存</string>
+    <string name="doksho_save_as">名前を付けて保存…</string>
+    <string name="doksho_save_discard">保存しない</string>
+    <string name="doksho_save_as_title">名前を付けて保存</string>
+    <string name="doksho_save_saving">保存中…</string>
+    <string name="doksho_save_done">保存しました — %1$s</string>
+    <string name="doksho_save_failed">%1$s に保存できませんでした。</string>
+    <string name="doksho_save_read_only">このファイルは %1$s から読み取り専用で渡されたため、上書きできません。保存先を選んでください。</string>
+    <string name="doksho_save_overwrite">%1$s は既に存在します。上書きしますか？</string>
+    <string name="doksho_save_overwrite_yes">上書き</string>
+</resources>
