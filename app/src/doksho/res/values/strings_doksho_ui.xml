@@ -9,6 +9,7 @@
     <string name="doksho_ui_app_settings_sum">The Preferences tab of the main screen.</string>
 
     <!-- top-level sections -->
+    <string name="doksho_ui_sec_language">App language</string>
     <string name="doksho_ui_sec_eximport">Export / Import</string>
     <string name="doksho_ui_sec_foundation">Foundation</string>
     <string name="doksho_ui_sec_text">Text</string>
@@ -22,6 +23,11 @@
     <string name="doksho_ui_sec_page">This page</string>
     <string name="doksho_ui_sec_about">About</string>
     <string name="doksho_ui_sec_maint">Maintenance</string>
+
+    <!-- App language -->
+    <string name="doksho_ui_lang_row">Language: %1$s</string>
+    <string name="doksho_ui_lang_sum">For this app only. It changes at once; the system\'s language stays as it is.</string>
+    <string name="doksho_ui_lang_system">System default</string>
 
     <!-- sub-headings -->
     <string name="doksho_ui_sub_fields">Text fields</string>

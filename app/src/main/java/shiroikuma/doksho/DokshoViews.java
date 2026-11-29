@@ -253,7 +253,44 @@ public final class DokshoViews {
 
     /** The house toast: bordered pill of dialog ink on the dialog ground. */
     public static void toast(@NonNull Context context, @NonNull CharSequence msg) {
-        TextView tv = text(context, msg, 15, DokshoUi.i(DokshoUi.C_TOAST_TEXT), false);
+        Toast t = new Toast(context.getApplicationContext());
+        //noinspection deprecation
+        t.setView(toastView(context, msg, 15));
+        t.setDuration(Toast.LENGTH_SHORT);
+        t.show();
+    }
+
+    /** The hint of a long-pressed view (in place of the platform's tooltip): a small panel in the toast roles, beside it. */
+    public static void tip(@NonNull final View anchor, @NonNull CharSequence msg) {
+        try {
+            Context c = anchor.getContext();
+            TextView tv = toastView(c, msg, 13);
+            final android.widget.PopupWindow p = new android.widget.PopupWindow(tv,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.setTouchable(false);
+            p.setFocusable(false);
+            tv.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            int[] at = new int[2];
+            anchor.getLocationOnScreen(at);
+            int screen = c.getResources().getDisplayMetrics().widthPixels;
+            int x = at[0] + anchor.getWidth() / 2 - tv.getMeasuredWidth() / 2;
+            x = Math.max(dp(c, 4), Math.min(x, screen - tv.getMeasuredWidth() - dp(c, 4)));
+            int y = at[1] - tv.getMeasuredHeight() - dp(c, 6);
+            if (y < dp(c, 28)) y = at[1] + anchor.getHeight() + dp(c, 6);
+            p.showAtLocation(anchor, android.view.Gravity.NO_GRAVITY, x, y);
+            anchor.postDelayed(() -> {
+                try {
+                    p.dismiss();
+                } catch (Exception ignored) {
+                }
+            }, 1800);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static TextView toastView(@NonNull Context context, @NonNull CharSequence msg, int sizeSp) {
+        TextView tv = text(context, msg, sizeSp, DokshoUi.i(DokshoUi.C_TOAST_TEXT), false);
+        tv.setTag(NO_SKIN);
         int h = dp(context, 20);
         int v = dp(context, 12);
         tv.setPadding(h, v, h, v);
@@ -262,10 +299,6 @@ public final class DokshoViews {
         bg.setStroke(Math.max(1, dp(context, 2)), DokshoUi.i(DokshoUi.C_TOAST_FRAME));
         bg.setCornerRadius(dp(context, 18));
         tv.setBackground(bg);
-        Toast t = new Toast(context.getApplicationContext());
-        //noinspection deprecation
-        t.setView(tv);
-        t.setDuration(Toast.LENGTH_SHORT);
-        t.show();
+        return tv;
     }
 }
