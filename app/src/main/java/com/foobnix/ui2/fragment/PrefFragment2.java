@@ -1103,6 +1103,11 @@ public class PrefFragment2 extends UIFragment {
 
                                                  @Override public void onClick(View v) {
 
+                                                     if (AppsConfig.IS_DOKSHO) {
+                                                         // 白い熊 読書: the one language picker, as on the UI page
+                                                         shiroikuma.doksho.DokshoLanguage.show(getActivity(), () -> onTheme());
+                                                         return;
+                                                     }
                                                      final PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
 
                                                      List<String> langs = new ArrayList<>();

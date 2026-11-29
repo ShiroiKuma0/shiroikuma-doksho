@@ -6,4 +6,5 @@
     <item name="doksho_skin_memo" type="id" />
     <item name="doksho_skin_pill" type="id" />
     <item name="doksho_skin_box" type="id" />
+    <item name="doksho_skin_tip" type="id" />
 </resources>

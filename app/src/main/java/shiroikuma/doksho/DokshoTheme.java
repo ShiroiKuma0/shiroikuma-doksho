@@ -97,6 +97,32 @@ public final class DokshoTheme {
         return d;
     }
 
+    /**
+     * The icon of a label, standing on the label's FIRST line: a start drawable is centred on the whole
+     * label, so beside a label that wraps it would drift down, away from the words it belongs to.
+     */
+    @androidx.annotation.Nullable
+    public static Drawable firstLine(@androidx.annotation.Nullable Drawable icon, @NonNull final android.widget.TextView label) {
+        if (icon == null) return null;
+        android.graphics.drawable.DrawableWrapper w = new android.graphics.drawable.DrawableWrapper(icon) {
+            @Override
+            public void draw(@NonNull android.graphics.Canvas canvas) {
+                android.text.Layout l = label.getLayout();
+                float dy = 0;
+                if (l != null && l.getLineCount() > 1) {
+                    int content = label.getHeight() - label.getCompoundPaddingTop() - label.getCompoundPaddingBottom();
+                    dy = (l.getLineBottom(0) - l.getLineTop(0) - content) / 2f;
+                }
+                canvas.save();
+                canvas.translate(0, dy);
+                super.draw(canvas);
+                canvas.restore();
+            }
+        };
+        w.setBounds(icon.getBounds());
+        return w;
+    }
+
     /** An outlined pill, transparent inside, with a ripple of its frame colour. */
     @NonNull
     public static Drawable pill(@NonNull Context c, int frame, boolean main) {

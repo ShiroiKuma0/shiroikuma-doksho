@@ -794,7 +794,8 @@ public class AppState {
     @IgnoreHashCode public boolean isScrollAnimation = true;
     // Pages turned in the paged view as in a paper book: folded over by the corner. The default
     // effect (across the page); not on e-ink, nor with accessibility, as the slide is not
-    @IgnoreHashCode public boolean isBookPageCurl = true;
+    // 白い熊 読書: off by default (白い熊 2026-11-29) — the page keeps to the screen and turns by the edge pull
+    @IgnoreHashCode public boolean isBookPageCurl = !AppsConfig.IS_DOKSHO;
     @IgnoreHashCode public boolean isEnableVerticalSwipe = true;
     @IgnoreHashCode public boolean isEnableHorizontalSwipe = true;
     @IgnoreHashCode public boolean isSwipeGestureReverse = false;
