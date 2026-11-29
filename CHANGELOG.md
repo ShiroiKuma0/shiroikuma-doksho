@@ -6,6 +6,40 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), each built on a Librera
 Reader release. Librera Reader's own changelog follows unchanged below.
 
+## 白い熊 読書 10.2.22+002 — 2026-11-29
+
+Built on **Librera Reader 10.2.22** (upstream tag `10.2.22`).
+
+- **App language** is the first section of 白い熊 読書 UI and the first chip of its index. Its one row opens the language picker: 日本語 and English as two pills on top that never scroll, under them a framed list with “System default” and the other languages by their own names — each with its flag, its country and its tag, the current one in the thick pill. The Language button of the Preferences page opens the same picker; both set the one setting.
+- **白い熊 読書 UI follows the app's language**, not only the system's.
+- **Long-press hints in the theme.** The system's tooltip, which upstream 10.2 uses on the new menu choices, is replaced by a small framed panel in the toast colours.
+- **Row icons stand on the first line** of a label that wraps.
+- Icons for the new Preferences buttons of 10.2 (Changelog, Page effect, Restore default catalogs).
+
+## 白い熊 読書 10.2.22+001 — 2026-11-29
+
+Built on **Librera Reader 10.2.22** (upstream tag `10.2.22`) — every customization of 10.1.14 carried
+over onto the new upstream line.
+
+### Fork
+- **The new menu rows wear the black-yellow look.** Upstream's reader menus now carry choices and sliders on the row itself (page layout, rotation, scrolling distance, page effect): each choice is an outlined chip, the chosen one with the thick frame, never filled; the slider takes the slider colour.
+- **The book-page turn is off by default.** Upstream's new page-curl effect stays available under *Page effect*; 白い熊 読書 keeps the page on the screen and turns it by the edge pull unless you choose otherwise.
+- **The Changelog link** at the bottom of Preferences opens 白い熊 読書's releases.
+- Still MuPDF only, Google-free, no LibreraX notices. Native libraries rebuilt (MuPDF 1.28.6 with upstream's patched text search).
+
+### Upstream 10.2.2 – 10.2.22
+- Page effect in Book mode: none, a simple slide, or a book page folded over by its corner — each sideways or up and down. Faster paged mode and better zoom in it.
+- Reader menus redesigned: several settings change in one menu without reopening it.
+- Smoother Scroll mode: two-finger zoom and scroll follow the fingers frame by frame and zoom around the point between them; DjVu pages no longer freeze the screen while they render; high zoom stays smooth.
+- PDF text can be selected and searched on a page the book opened on zoomed in.
+- New option: open books on page 1 instead of where you left off.
+- The library is processed in several threads, shows its progress in per cent and carries on after the app was stopped.
+- Record a book read aloud to MP3, a file per page; an optional short pause after a paragraph. The “Pause on incoming calls” option is gone: reading always pauses for a call.
+- The Network tab is now **OPDS**: new free catalogs, a login kept per catalog, search through OpenSearch, and a server's bare address is enough to add its catalog.
+- Musician's mode: a round button goes to page 1.
+- Radio: the station and the music file are remembered for each book.
+- Fixes for books in ZIP archives, the opener and full screen.
+
 ## 白い熊 読書 10.1.14+002 — 2026-11-23
 
 Built on **Librera Reader 10.1.14** (upstream tag `10.1.14`) — every customization of 10.0.19 carried

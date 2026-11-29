@@ -110,6 +110,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
      * a colour, and rose is used once.
      */
     private static final Sec[] SECS = {
+            new Sec("language", R.string.doksho_ui_sec_language, R.drawable.glyphicons_417_globe, DokshoTheme.Sec.WORDS),
             new Sec("eximport", R.string.doksho_ui_sec_eximport, R.drawable.glyphicons_487_exchange, DokshoTheme.Sec.REACH),
             new Sec("foundation", R.string.doksho_ui_sec_foundation, R.drawable.glyphicons_92_contrast, DokshoTheme.Sec.BASE),
             new Sec("text", R.string.doksho_ui_sec_text, R.drawable.glyphicons_101_text, DokshoTheme.Sec.WORDS),
@@ -220,6 +221,11 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         parent.addView(holder, 0, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(DokshoLanguage.wrap(base)); // the page in the app's language
     }
 
     @Override
@@ -366,7 +372,10 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     private List<String> sectionOrder() {
         List<String> known = Arrays.asList(SECTIONS);
         List<String> out = new ArrayList<>();
-        for (String k : DokshoUi.s(DokshoUi.PAGE_ORDER).split(",")) {
+        String stored = DokshoUi.s(DokshoUi.PAGE_ORDER);
+        // "App language" is first also in an order stored before the section existed: nothing dragged it yet
+        if (!stored.isEmpty() && !Arrays.asList(stored.split(",")).contains("language")) out.add("language");
+        for (String k : stored.split(",")) {
             if (known.contains(k) && !out.contains(k)) out.add(k);
         }
         for (String k : SECTIONS) {
@@ -416,6 +425,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
 
     private void buildSection(String key) {
         switch (key) {
+            case "language": sectionLanguage(); break;
             case "eximport": sectionExportImport(); break;
             case "foundation": sectionFoundation(); break;
             case "text": sectionText(); break;
@@ -449,6 +459,19 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         i.putExtra(MainTabs2.EXTRA_SHOW_TABS, true); // no "open the last book"
         i.putExtra(MainTabs2.EXTRA_PAGE_NUMBER, tab);
         startActivity(i);
+    }
+
+    // ---- 0. App language ------------------------------------------------------------------------
+
+    /** The app's language: one row that opens the picker. Librera's own setting, so its Preferences button shows the same. */
+    private void sectionLanguage() {
+        actionRow(IND_L1, R.drawable.glyphicons_417_globe, DokshoTheme.Role.VIEW,
+                getString(R.string.doksho_ui_lang_row, DokshoLanguage.currentLabel(this)),
+                getString(R.string.doksho_ui_lang_sum), true, true,
+                v -> DokshoLanguage.show(this, () -> {
+                    libreraDirty = true; // the main screen is rebuilt in the new language on leaving
+                    recreate();
+                }));
     }
 
     // ---- 1. Export / Import ----------------------------------------------------------------------
@@ -1141,7 +1164,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         int size = DokshoTheme.labelIconSize(label);
         int gap = size / 2;
         label.setCompoundDrawablePadding(gap);
-        label.setCompoundDrawablesRelative(DokshoTheme.tinted(this, iconRes, color, size), null, null, null);
+        label.setCompoundDrawablesRelative(DokshoTheme.firstLine(DokshoTheme.tinted(this, iconRes, color, size), label), null, null, null);
         label.setGravity(Gravity.CENTER_VERTICAL);
         return size + gap;
     }
