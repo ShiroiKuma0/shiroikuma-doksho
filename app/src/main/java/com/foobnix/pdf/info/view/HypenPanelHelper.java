@@ -2,7 +2,7 @@ package com.foobnix.pdf.info.view;
 
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.PopupMenu;
+import shiroikuma.doksho.menu.PopupMenu; // 白い熊 読書: the black-yellow menu (was android.widget.PopupMenu)
 import android.widget.TextView;
 
 import com.foobnix.android.utils.LOG;

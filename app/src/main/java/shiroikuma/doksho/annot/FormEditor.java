@@ -181,7 +181,7 @@ final class FormEditor {
         row.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_cancel), v -> dialog[0].dismiss()));
         View gap = new View(a);
         row.addView(gap, new LinearLayout.LayoutParams(dp(8), 0));
-        row.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_ok), v -> {
+        row.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_eim_ok), false, v -> {
             dialog[0].dismiss();
             if (!own) {
                 DokshoUi.set(DokshoUi.ANNOT_FORM_FONT_FILE, path == null ? "" : path);
