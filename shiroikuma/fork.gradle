@@ -106,6 +106,7 @@ android {
 configurations.configureEach { c ->
     if (c.name.startsWith("doksho") && c.name.endsWith("RuntimeClasspath")) {
         c.exclude group: 'io.legere', module: 'pdfiumandroid'
+        c.exclude group: 'io.legere', module: 'pdfiumandroid-core'
     }
 }
 

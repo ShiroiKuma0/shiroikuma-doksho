@@ -312,9 +312,9 @@ public final class AnnotTools implements AnnotLayer.Actions {
         SeekBar bar = new SeekBar(a);
         bar.setMax(max - min);
         bar.setProgress(Math.max(0, Math.min(max - min, value - min)));
-        bar.setProgressTintList(ColorStateList.valueOf(DokshoViews.ink()));
-        bar.setThumbTintList(ColorStateList.valueOf(DokshoViews.ink()));
-        bar.setProgressBackgroundTintList(ColorStateList.valueOf(DokshoViews.ink()));
+        bar.setProgressTintList(ColorStateList.valueOf(DokshoUi.i(DokshoUi.C_SLIDER)));
+        bar.setThumbTintList(ColorStateList.valueOf(DokshoUi.i(DokshoUi.C_SLIDER)));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(DokshoUi.i(DokshoUi.C_SLIDER)));
         bar.setTag(DokshoViews.NO_SKIN);
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -480,7 +480,7 @@ public final class AnnotTools implements AnnotLayer.Actions {
         eraseBox(box, R.string.doksho_annot_erase_ink, DokshoUi.ANNOT_ERASE_INK);
         eraseBox(box, R.string.doksho_annot_erase_text, DokshoUi.ANNOT_ERASE_TEXT);
         eraseBox(box, R.string.doksho_annot_erase_other, DokshoUi.ANNOT_ERASE_OTHER);
-        TextView note = DokshoViews.text(a, a.getString(R.string.doksho_annot_eraser_note), 13, DokshoUi.i(DokshoUi.C_TEXT2), false);
+        TextView note = DokshoViews.text(a, a.getString(R.string.doksho_annot_eraser_note), 13, DokshoUi.i(DokshoUi.C_DLG_TEXT2), false);
         note.setPadding(0, dp(6), 0, 0);
         box.addView(note);
     }
@@ -520,7 +520,7 @@ public final class AnnotTools implements AnnotLayer.Actions {
         label(box, a.getString(R.string.doksho_annot_colour));
         box.addView(swatches(DokshoUi.i(colorKey), c -> DokshoUi.set(colorKey, c)));
         TextView note = DokshoViews.text(a, a.getString(auto ? R.string.doksho_annot_cjk_note : R.string.doksho_annot_text_font_note),
-                13, DokshoUi.i(DokshoUi.C_TEXT2), false);
+                13, DokshoUi.i(DokshoUi.C_DLG_TEXT2), false);
         note.setPadding(0, dp(8), 0, 0);
         box.addView(note);
     }

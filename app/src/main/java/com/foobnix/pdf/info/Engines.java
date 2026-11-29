@@ -38,7 +38,9 @@ public final class Engines {
      * (PDFium, foliate-js) beside it. A WebView flavour has only the JS engines, so there is nothing to
      * choose: the settings are not shown and a stored choice is not read.
      */
-    public static final boolean IS_ENGINE_CHOICE = IS_MUPDF;
+    public static final boolean IS_ENGINE_CHOICE = IS_MUPDF
+            // 白い熊 読書: MuPDF only — PDFium is not in the APK and foliate-js is not offered.
+            && !"doksho".equals(LibreraBuildConfig.FLAVOR);
 
     /** MuPDF and its JNI, {@code lib<this>.so}, in the flavours built with it. */
     public static final String MUPDF_LIBRARY = "mupdf";

@@ -535,6 +535,9 @@ public class AppState {
         if (!Engines.IS_MUPDF) {
             return PDF_ENGINE_PDFIUM;
         }
+        if (!Engines.IS_ENGINE_CHOICE) {
+            return PDF_ENGINE_MUPDF; // 白い熊 読書: MuPDF only, whatever the stored setting says
+        }
         final int[] test = Engines.TEST_ENGINES.get();
         if (test != null && test[0] >= 0) {
             return test[0];
@@ -549,6 +552,9 @@ public class AppState {
     public int getEpubEngine() {
         if (!Engines.IS_MUPDF) {
             return EPUB_ENGINE_FOLIATE;
+        }
+        if (!Engines.IS_ENGINE_CHOICE) {
+            return EPUB_ENGINE_MUPDF; // 白い熊 読書: MuPDF only
         }
         final int[] test = Engines.TEST_ENGINES.get();
         if (test != null && test[1] >= 0) {
