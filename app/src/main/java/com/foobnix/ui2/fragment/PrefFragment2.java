@@ -50,7 +50,7 @@ import android.widget.ImageView;
 import android.text.TextUtils;
 import android.graphics.drawable.GradientDrawable;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
+import shiroikuma.doksho.menu.PopupMenu; // 白い熊 読書: the black-yellow menu (was android.widget.PopupMenu)
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -3051,7 +3051,7 @@ public class PrefFragment2 extends UIFragment {
 
     /** "Please update to ... Librera Reader or LibreraX", each name a link to where it is got. */
     private void showUpdateNotice(TextView notice) {
-        if (notice == null || CURRENT_FLAVORS.contains(AppsConfig.FLAVOR)) {
+        if (notice == null || AppsConfig.IS_DOKSHO || CURRENT_FLAVORS.contains(AppsConfig.FLAVOR)) { // 白い熊 読書: no “move to LibreraX”
             return;
         }
         final String librera = getString(R.string.librera_reader);

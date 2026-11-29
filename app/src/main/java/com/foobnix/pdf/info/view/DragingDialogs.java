@@ -65,7 +65,7 @@ import android.widget.ImageView;
 import android.widget.ImageView.ScaleType;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.PopupMenu;
+import shiroikuma.doksho.menu.PopupMenu; // 白い熊 読書: the black-yellow menu (was android.widget.PopupMenu)
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.SeekBar.OnSeekBarChangeListener;

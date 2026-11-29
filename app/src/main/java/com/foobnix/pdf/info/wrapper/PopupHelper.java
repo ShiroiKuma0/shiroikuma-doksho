@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.MenuItem;
 import android.view.MenuItem.OnMenuItemClickListener;
 import android.widget.ImageView;
-import android.widget.PopupMenu;
+import shiroikuma.doksho.menu.PopupMenu; // 白い熊 読書: the black-yellow menu (was android.widget.PopupMenu)
 
 import com.foobnix.android.utils.TxtUtils;
 import com.foobnix.model.AppState;
