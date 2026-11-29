@@ -13,7 +13,7 @@ black-yellow skin, category Export / Import, and headless backup automation — 
 
 Installs **side-by-side** with Librera, Librera PRO and Librera F-Droid (app id `shiroikuma.doksho`).
 
-**📥 Latest release: [`10.0.19+010`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
+**📥 Latest release: [`10.2.22+002`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
 
 </div>
 
@@ -64,18 +64,24 @@ pans sideways instead of flipping.
 
 ## 🎛️ 白い熊 読書 UI — one page for the whole look
 
-Long-press the Preferences cog or either hamburger and the fork's own settings page opens: colours
-of screens, bars, dialogs and menus; border widths and corner roundness down to zero; interface and
-heading fonts — including your own imported .ttf / .otf — each shown in its own glyphs. Every group
-ends in a live preview, and the colour picker remembers the colours you chose before.
+Long-press the Preferences cog or either hamburger and the fork's own settings page opens: folding
+sections with a draggable index of chips on top, each with its own coloured icon. Every item of the
+app has a colour of its own there — 63 roles, from a button's frame to a menu's divider — next to
+border widths and corner roundness down to zero, and interface and heading fonts, including your own
+imported .ttf / .otf, each shown in its own glyphs. The first section is **App language**: 日本語 and
+English on top, every other language with its flag below. The whole page is in Japanese when the
+app is.
 
 ---
 
 ## 🖤 The whole app in black and yellow
 
 Library, settings, reader bars, all of Librera's dialogs and popup menus are repainted from that
-page: pure black grounds, yellow text, icons and borders by default. Book covers, page images and
-meaningful colours are left exactly as they are.
+page: pure black grounds, yellow text and borders by default. Every button is an outlined pill,
+never filled; every switch an outline with a solid dot; every menu a column of pills whose icons
+are coloured by what the row does — green to load, orange to share, red to delete. Even the
+long-press hints wear the theme. Book covers, page images and meaningful colours are left exactly
+as they are.
 
 ---
 
@@ -102,7 +108,7 @@ it, so any book on the phone — including ones handed over by a file manager �
 A fork of [Librera Reader](https://github.com/foobnix/LibreraReader) by Ivan Ivanenko (app id
 `shiroikuma.doksho`, so it coexists with the official builds). Every reading feature — PDF, EPUB,
 MOBI/AZW, DjVu, FB2, CBZ/CBR, DOC/DOCX, RTF, OPDS, dictionaries, text-to-speech — is Librera's;
-this fork adds to them. Current base: Librera Reader **10.0.19**. The code remains under the GNU GPL v3.0.
+this fork adds to them. Current base: Librera Reader **10.2.22**. The code remains under the GNU GPL v3.0.
 
 ## Building
 
