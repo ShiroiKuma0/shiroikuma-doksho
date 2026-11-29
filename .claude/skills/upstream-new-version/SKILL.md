@@ -118,6 +118,8 @@ file we patch, port our change onto the new structure.
 
 - **`app/build.gradle`**: our only line is `apply from: "$rootDir/shiroikuma/fork.gradle"` right
   before `android {`. Keep upstream's new `FDroidVersionNumber` / `FDroidCodeNumber` literals exactly.
+- **In a rebase “ours” is upstream and “theirs” is our commit.** To keep our `README.md` take
+  `git checkout --theirs README.md` — `--ours` silently puts upstream's file back (2026-11-23).
 - **`README.md`**: ours replaces upstream's, and upstream edits theirs every release (the Android
   versions table) — a conflict here is expected: keep ours.
 - **`CHANGELOG.md`**: our block sits above everything upstream has, so upstream's insertions merge
@@ -170,6 +172,11 @@ new upstream code × 10000 + 1 is higher than any code of the old line, and `bui
 | Night duotone hooks | `DokshoNight.active()` checks in `MagicHelper` (4), `MuPdfPage.render`, `RawBitmap.invert`, cover exemption in `ImageExtractor.proccessOtherPage` — if upstream reworks the night / "magic" pipeline, re-place them | those files |
 | Export sources | the `AppProfile.APP_*_JSON` names and `AppTemp` prefs the export carries | `backup/ShiroikumaExport.java` |
 | Automation surface | receiver / provider / service / meta-data | `app/src/doksho/AndroidManifest.xml` |
+| MuPDF only | `IS_ENGINE_CHOICE` false for `doksho`; `getPdfEngine` / `getEpubEngine` return MuPDF when there is no choice; both `pdfiumandroid` artefacts excluded | `pdf/info/Engines.java`, `model/AppState.java`, `shiroikuma/fork.gradle` |
+| Black-yellow menus | `DokshoMenus.decorate` in `MyPopupMenu`; no file imports `android.widget.PopupMenu` (`grep -rl '^import android.widget.PopupMenu;' app/src/main/java/com app/src/main/java/org` prints nothing — switch a new one to `shiroikuma.doksho.menu.PopupMenu`) | `pdf/info/view/MyPopupMenu.java`, ten import lines |
+| Preferences icons | every id in the table still exists (a removed one fails the compile) | `shiroikuma/doksho/DokshoRowIcons.java` |
+| LibreraX notices | `showUpdateNotice` returns for `IS_DOKSHO`; `LibreraX.MIGRATE_NOTICE_ENABLED` still false or gated | `ui2/fragment/PrefFragment2.java`, `librerax/LibreraX.java` |
+| Japanese | key sets of `values/strings_doksho*.xml` and `values-ja/` match; `debrand.py` printed no new untranslated rewording (extend `JA_FILL`) | `app/src/doksho/res`, `shiroikuma/gen-ui-strings.py`, `shiroikuma/debrand.py` |
 | Feature patches | every shipped customization (keep this table growing as they land) | their files |
 
 Regression greps — each must print nothing (a rebase will not flag a new upstream flavour or stub gap):

@@ -97,7 +97,7 @@ public final class DokshoViews {
         cb.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         cb.setTypeface(DokshoFonts.at(context, DokshoUi.s(DokshoUi.FONT_FAMILY),
                 bold ? 700 : DokshoUi.i(DokshoUi.FONT_WEIGHT), false));
-        cb.setButtonTintList(ColorStateList.valueOf(ink()));
+        cb.setButtonTintList(ColorStateList.valueOf(DokshoUi.i(DokshoUi.C_CHECK)));
         cb.setPadding(dp(context, 8) + indentPx, dp(context, 7), 0, dp(context, 7));
         cb.setTag(NO_SKIN);
         return cb;
@@ -110,25 +110,54 @@ public final class DokshoViews {
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(context, 1)));
         lp.topMargin = dp(context, topGapDp);
         v.setLayoutParams(lp);
-        v.setBackgroundColor(border());
-        v.setAlpha(0.4f);
+        v.setBackgroundColor(DokshoUi.i(DokshoUi.C_MENU_DIVIDER));
         v.setTag(NO_SKIN);
         return v;
     }
 
-    /** The house pill: ground fill, 1.5dp border stroke, fully round, ripple, no all-caps. */
+    /** A regular pill: outlined, never filled, 1.25 dp, normal weight. */
     @NonNull
     public static Button pill(@NonNull Context context, @NonNull String label, @Nullable View.OnClickListener onClick) {
+        return pill(context, label, false, false, onClick);
+    }
+
+    /** The main pill of its block: 3 dp and bold; {@code deletes} lends the delete red to frame and label. */
+    @NonNull
+    public static Button mainPill(@NonNull Context context, @NonNull String label, boolean deletes,
+                                  @Nullable View.OnClickListener onClick) {
+        return pill(context, label, true, deletes, onClick);
+    }
+
+    /** A regular pill that deletes or discards: the delete red on frame and label, still unfilled. */
+    @NonNull
+    public static Button deletePill(@NonNull Context context, @NonNull String label, @Nullable View.OnClickListener onClick) {
+        return pill(context, label, false, true, onClick);
+    }
+
+    /** Whether a button's label says it deletes (so its pill is red). */
+    public static boolean deletes(@NonNull Context context, @Nullable CharSequence label) {
+        if (label == null) return false;
+        String l = label.toString().trim().toLowerCase(java.util.Locale.ROOT);
+        int[] verbs = {R.string.delete, R.string.remove, R.string.doksho_diag_purge_yes, R.string.doksho_ui_reset_action,
+                R.string.doksho_ui_reset_colours_action};
+        for (int r : verbs) {
+            if (l.startsWith(context.getString(r).toLowerCase(java.util.Locale.ROOT))) return true;
+        }
+        return l.startsWith("delete") || l.startsWith("remove") || l.startsWith("purge");
+    }
+
+    @NonNull
+    private static Button pill(@NonNull Context context, @NonNull String label, boolean main, boolean deletes,
+                               @Nullable View.OnClickListener onClick) {
         Button b = new Button(context);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextColor(ink());
-        b.setTypeface(DokshoFonts.at(context, DokshoUi.s(DokshoUi.FONT_FAMILY), DokshoUi.i(DokshoUi.FONT_WEIGHT), false));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(ground());
-        bg.setStroke(Math.max(1, Math.round(1.5f * context.getResources().getDisplayMetrics().density)), border());
-        bg.setCornerRadius(dp(context, 50));
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf((ink() & 0x00FFFFFF) | 0x33000000), bg, null));
+        int frame = deletes ? DokshoUi.i(DokshoUi.C_BTN_DELETE)
+                : DokshoUi.i(main ? DokshoUi.C_DLG_BTN_MAIN : DokshoUi.C_DLG_BTN_FRAME);
+        b.setTextColor(deletes ? frame : DokshoUi.i(DokshoUi.C_DLG_BTN_TEXT));
+        b.setTypeface(DokshoFonts.at(context, DokshoUi.s(DokshoUi.FONT_FAMILY),
+                main ? Math.max(700, DokshoUi.i(DokshoUi.FONT_WEIGHT)) : DokshoUi.i(DokshoUi.FONT_WEIGHT), false));
+        b.setBackground(DokshoTheme.pill(context, frame, main));
         b.setStateListAnimator(null);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
@@ -194,7 +223,7 @@ public final class DokshoViews {
         LinearLayout box = infoBox(activity, title, body);
         final AlertDialog dialog = boxDialog(activity, box, cancelable);
         LinearLayout buttons = buttonRow(activity);
-        buttons.addView(pill(activity, activity.getString(R.string.doksho_eim_ok), v -> {
+        buttons.addView(mainPill(activity, activity.getString(R.string.doksho_eim_ok), false, v -> {
             dialog.dismiss();
             if (onOk != null) onOk.run();
         }));
@@ -213,7 +242,7 @@ public final class DokshoViews {
         buttons.addView(pill(activity, activity.getString(R.string.doksho_eim_cancel), v -> dialog.dismiss()));
         View spacer = new View(activity);
         buttons.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
-        buttons.addView(pill(activity, actionLabel, v -> {
+        buttons.addView(mainPill(activity, actionLabel, deletes(activity, actionLabel), v -> {
             dialog.dismiss();
             onConfirm.run();
         }));
@@ -224,13 +253,13 @@ public final class DokshoViews {
 
     /** The house toast: bordered pill of dialog ink on the dialog ground. */
     public static void toast(@NonNull Context context, @NonNull CharSequence msg) {
-        TextView tv = text(context, msg, 15, ink(), false);
+        TextView tv = text(context, msg, 15, DokshoUi.i(DokshoUi.C_TOAST_TEXT), false);
         int h = dp(context, 20);
         int v = dp(context, 12);
         tv.setPadding(h, v, h, v);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(ground());
-        bg.setStroke(Math.max(1, dp(context, 2)), border());
+        bg.setColor(DokshoUi.i(DokshoUi.C_TOAST_BG));
+        bg.setStroke(Math.max(1, dp(context, 2)), DokshoUi.i(DokshoUi.C_TOAST_FRAME));
         bg.setCornerRadius(dp(context, 18));
         tv.setBackground(bg);
         Toast t = new Toast(context.getApplicationContext());

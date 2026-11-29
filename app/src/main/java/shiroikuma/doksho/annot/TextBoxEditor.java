@@ -307,7 +307,7 @@ final class TextBoxEditor {
         row.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1f));
         row.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_cancel), v -> dialog[0].dismiss()));
         row.addView(new View(a), new LinearLayout.LayoutParams(dp(8), 0));
-        row.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_ok), v -> {
+        row.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_eim_ok), false, v -> {
             dialog[0].dismiss();
             DokshoUi.set(DokshoUi.ANNOT_TEXT_FONT_FILE, path == null ? "" : path);
             DokshoUi.set(DokshoUi.ANNOT_TEXT_FONT, builtin);
@@ -327,7 +327,7 @@ final class TextBoxEditor {
         unit.setPadding(dp(10), 0, 0, 0);
         pos.addView(unit, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (existing) {
-            pos.addView(DokshoViews.pill(a, a.getString(R.string.doksho_annot_delete), v -> {
+            pos.addView(DokshoViews.deletePill(a, a.getString(R.string.doksho_annot_delete), v -> {
                 dialog[0].dismiss();
                 done.delete();
             }));

@@ -28,6 +28,12 @@ OUT = os.path.join(ROOT, "app/src/doksho/res")
 NAME = "白い熊 読書"
 OUT_FILE = "strings_doksho.xml"
 
+# Our Japanese for reworded strings upstream has not translated (see main()).
+JA_FILL = {
+    "pro_pdf_description_ads_free": "広告なしの 白い熊 読書",
+    "close_book_and_application": "白い熊 読書 を終了",
+}
+
 STRING = re.compile(r'(<string\b[^>]*>)(.*?)(</string>)', re.S)
 # "Librera" as a word (not "LibreraX"), plus the Arabic transliteration one locale uses.
 BRAND = re.compile(r'Librera(?!X)|ليبريرا')
@@ -60,6 +66,18 @@ def main():
             f.write("\n".join(out) + "\n")
         total += len(out)
         files += 1
+    # Japanese for the strings we reword that upstream's values-ja does not carry: without these the
+    # Japanese locale would fall back to our English wording. Only keys still missing are added.
+    ja = os.path.join(OUT, "values-ja", OUT_FILE)
+    default = os.path.join(OUT, "values", OUT_FILE)
+    if os.path.exists(ja) and os.path.exists(default):
+        have = open(ja, encoding="utf-8").read()
+        ours = open(default, encoding="utf-8").read()
+        with open(ja, "a", encoding="utf-8") as f:
+            for key, value in JA_FILL.items():
+                if f'name="{key}"' in ours and f'name="{key}"' not in have:
+                    f.write(f'    <string name="{key}">{value}</string>\n')
+                    total += 1
     for dest in glob.glob(os.path.join(OUT, "values*", OUT_FILE)):
         with open(dest, "a", encoding="utf-8") as f:
             f.write("</resources>\n")

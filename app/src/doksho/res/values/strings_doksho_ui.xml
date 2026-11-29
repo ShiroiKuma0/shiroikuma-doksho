@@ -1,142 +1,227 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- shiroikuma-doksho: the 白い熊 読書 UI page, its Export / Import panel and the 保存復元 automation.
-     Not translated: the page is the fork's own, in the house's English + Japanese. -->
-<resources>
+     English here, Japanese in values-ja; a string marked untranslatable is a name or a glyph sample. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
+    <!-- the page -->
     <string name="doksho_ui_link" translatable="false">白い熊 読書 UI</string>
+    <string name="doksho_ui_app_settings">App settings</string>
+    <string name="doksho_ui_app_settings_sum">The Preferences tab of the main screen.</string>
 
-    <!-- page sections -->
-    <string name="doksho_ui_app_settings" translatable="false">App settings</string>
-    <string name="doksho_ui_app_settings_sum" translatable="false">The Preferences tab of the main screen.</string>
-    <string name="doksho_ui_sec_eximport" translatable="false">Export / Import</string>
-    <string name="doksho_ui_sec_behaviour" translatable="false">Fork behaviour</string>
-    <string name="doksho_ui_sec_colours" translatable="false">Colours</string>
-    <string name="doksho_ui_sec_shapes" translatable="false">Borders &amp; shapes</string>
-    <string name="doksho_ui_sec_fonts" translatable="false">Fonts</string>
-    <string name="doksho_ui_sec_about" translatable="false">About</string>
+    <!-- top-level sections -->
+    <string name="doksho_ui_sec_eximport">Export / Import</string>
+    <string name="doksho_ui_sec_foundation">Foundation</string>
+    <string name="doksho_ui_sec_text">Text</string>
+    <string name="doksho_ui_sec_buttons">Buttons &amp; boxes</string>
+    <string name="doksho_ui_sec_bars">Bars</string>
+    <string name="doksho_ui_sec_dialogs">Dialogs</string>
+    <string name="doksho_ui_sec_switches">Switches &amp; marks</string>
+    <string name="doksho_ui_sec_menus">Menus</string>
+    <string name="doksho_ui_sec_reading">Reading</string>
+    <string name="doksho_ui_sec_toasts">Toasts</string>
+    <string name="doksho_ui_sec_page">This page</string>
+    <string name="doksho_ui_sec_about">About</string>
+    <string name="doksho_ui_sec_maint">Maintenance</string>
 
-    <string name="doksho_ui_sub_general" translatable="false">Screens</string>
-    <string name="doksho_ui_sub_bars" translatable="false">Bars &amp; tabs</string>
-    <string name="doksho_ui_sub_dialogs" translatable="false">Dialogs &amp; menus</string>
-    <string name="doksho_ui_sub_boxes" translatable="false">Boxes &amp; buttons</string>
-    <string name="doksho_ui_sub_ui_text" translatable="false">Interface text</string>
-    <string name="doksho_ui_sub_headings" translatable="false">Page headings</string>
+    <!-- sub-headings -->
+    <string name="doksho_ui_sub_fields">Text fields</string>
+    <string name="doksho_ui_sub_boxes">Boxes</string>
+    <string name="doksho_ui_sub_ui_text">Interface text</string>
+    <string name="doksho_ui_sub_headings">Page headings</string>
+    <string name="doksho_ui_sub_dlg_buttons">Dialog buttons</string>
+    <string name="doksho_ui_sub_dlg_shape">Frame and corners</string>
+    <string name="doksho_ui_sub_marks">Check boxes, radio buttons and sliders</string>
+    <string name="doksho_ui_sub_menu_icons">Icons, by what the row does</string>
+    <string name="doksho_ui_sub_sec_icons">Section icons of this page</string>
 
-    <!-- behaviour -->
-    <string name="doksho_ui_skin" translatable="false">白い熊 colours everywhere</string>
-    <string name="doksho_ui_skin_desc" translatable="false">Paint the whole app — library, settings, reader bars, dialogs, menus — in the colours, borders and fonts set on this page. Off: Librera\'s own look.</string>
-    <string name="doksho_ui_reset" translatable="false">Reset to the house defaults</string>
-    <string name="doksho_ui_reset_desc" translatable="false">Black ground, yellow ink and borders — every setting on this page.</string>
-    <string name="doksho_ui_reset_confirm" translatable="false">Every colour, border, corner and font on this page goes back to the black-yellow defaults. Imported fonts and remembered colours are kept.</string>
-    <string name="doksho_ui_reset_action" translatable="false">Reset</string>
+    <!-- foundation -->
+    <string name="doksho_ui_skin">白い熊 colours everywhere</string>
+    <string name="doksho_ui_skin_desc">Paint the whole app — library, settings, reader bars, dialogs, menus — in the colours, borders and fonts set on this page. Off: Librera\'s own look.</string>
+    <string name="doksho_ui_c_bg">Background</string>
+    <string name="doksho_ui_c_text">Text</string>
+    <string name="doksho_ui_c_text2">Dim gold (notes, explanations)</string>
+    <string name="doksho_ui_c_accent">Accent</string>
+    <string name="doksho_ui_c_warn">Warning</string>
 
-    <!-- colours -->
-    <string name="doksho_ui_c_bg" translatable="false">Background</string>
-    <string name="doksho_ui_c_text" translatable="false">Text</string>
-    <string name="doksho_ui_c_text2" translatable="false">Secondary text</string>
-    <string name="doksho_ui_c_accent" translatable="false">Accent (icons · controls · links)</string>
-    <string name="doksho_ui_c_box_border" translatable="false">Border (boxes · buttons)</string>
-    <string name="doksho_ui_c_bar_bg" translatable="false">Bar background</string>
-    <string name="doksho_ui_c_bar_fg" translatable="false">Bar text &amp; icons</string>
-    <string name="doksho_ui_c_dlg_bg" translatable="false">Dialog background</string>
-    <string name="doksho_ui_c_dlg_text" translatable="false">Dialog text</string>
-    <string name="doksho_ui_c_dlg_border" translatable="false">Dialog border</string>
+    <!-- text -->
+    <string name="doksho_ui_c_link">Links and marks</string>
+    <string name="doksho_ui_c_icon">Icons</string>
+    <string name="doksho_ui_c_field_text">Typed text</string>
+    <string name="doksho_ui_c_field_hint">Hint</string>
+    <string name="doksho_ui_c_field_line">Underline</string>
 
-    <!-- shapes -->
-    <string name="doksho_ui_border_w" translatable="false">Border width</string>
-    <string name="doksho_ui_radius" translatable="false">Corner roundness</string>
+    <!-- buttons & boxes -->
+    <string name="doksho_ui_c_btn_text">Button label</string>
+    <string name="doksho_ui_c_btn_frame">Button frame</string>
+    <string name="doksho_ui_c_btn_main">Main button frame</string>
+    <string name="doksho_ui_c_btn_delete">Button that deletes</string>
+    <string name="doksho_ui_c_box_border">Box frame</string>
+    <string name="doksho_ui_border_w">Border width</string>
+    <string name="doksho_ui_radius">Corner roundness</string>
+
+    <!-- bars -->
+    <string name="doksho_ui_c_bar_bg">Bar background</string>
+    <string name="doksho_ui_c_bar_fg">Bar text</string>
+    <string name="doksho_ui_c_bar_icon">Bar icons</string>
+    <string name="doksho_ui_c_progress">Reading progress line</string>
+
+    <!-- dialogs -->
+    <string name="doksho_ui_c_dlg_bg">Dialog background</string>
+    <string name="doksho_ui_c_dlg_text">Dialog text</string>
+    <string name="doksho_ui_c_dlg_text2">Dialog notes</string>
+    <string name="doksho_ui_c_dlg_border">Dialog frame</string>
+    <string name="doksho_ui_c_dlg_icon">Dialog icons</string>
+    <string name="doksho_ui_c_dlg_btn_text">Button label</string>
+    <string name="doksho_ui_c_dlg_btn_frame">Button frame</string>
+    <string name="doksho_ui_c_dlg_btn_main">Main button frame</string>
+
+    <!-- switches & marks -->
+    <string name="doksho_ui_c_switch_on">Switch on</string>
+    <string name="doksho_ui_c_switch_off">Switch off</string>
+    <string name="doksho_ui_c_check">Check boxes and radio buttons</string>
+    <string name="doksho_ui_c_slider">Sliders and progress bars</string>
+
+    <!-- menus -->
+    <string name="doksho_ui_c_menu_text">Row label</string>
+    <string name="doksho_ui_c_menu_frame">Row frame</string>
+    <string name="doksho_ui_c_menu_divider">Group divider</string>
+    <string name="doksho_ui_c_role_view">Icon: view, open, settings</string>
+    <string name="doksho_ui_c_role_connect">Icon: connect, load, synchronise</string>
+    <string name="doksho_ui_c_role_message">Icon: message, mark</string>
+    <string name="doksho_ui_c_role_contact">Icon: person, profile</string>
+    <string name="doksho_ui_c_role_share">Icon: copy, share, export</string>
+    <string name="doksho_ui_c_role_block">Icon: block, lock, close</string>
+    <string name="doksho_ui_c_role_delete">Icon: delete, remove</string>
+
+    <!-- toasts -->
+    <string name="doksho_ui_c_toast_bg">Toast background</string>
+    <string name="doksho_ui_c_toast_text">Toast text</string>
+    <string name="doksho_ui_c_toast_frame">Toast frame</string>
+    <string name="doksho_ui_toast_sample">Show a sample</string>
+    <string name="doksho_ui_toast_note">The short notes this fork shows itself. Librera\'s own are drawn by the system.</string>
+    <string name="doksho_ui_toast_text">This is how a toast looks.</string>
+
+    <!-- this page -->
+    <string name="doksho_ui_c_page_title">Page title</string>
+    <string name="doksho_ui_c_page_heading">Headings</string>
+    <string name="doksho_ui_c_page_label">Row labels</string>
+    <string name="doksho_ui_c_page_note">Explanations</string>
+    <string name="doksho_ui_c_page_rule">Left rule</string>
+    <string name="doksho_ui_c_page_divider">Section divider</string>
+    <string name="doksho_ui_c_chip_frame">Index chip frame</string>
+    <string name="doksho_ui_c_chip_text">Index chip label</string>
+    <string name="doksho_ui_c_sec_base">The base: the app and its settings</string>
+    <string name="doksho_ui_c_sec_controls">Controls: what you operate</string>
+    <string name="doksho_ui_c_sec_words">Words, written and read</string>
+    <string name="doksho_ui_c_sec_frame">The frame and its boxes</string>
+    <string name="doksho_ui_c_sec_reach">The app reaches out: asks, offers, hands over</string>
+    <string name="doksho_ui_c_sec_warning">Warning: resets, wipes, diagnostics</string>
+    <string name="doksho_ui_c_sec_flash">A brief flash</string>
+    <string name="doksho_ui_role_reset">Back to the default</string>
 
     <!-- fonts -->
-    <string name="doksho_ui_font_family" translatable="false">Font</string>
-    <string name="doksho_ui_font_weight" translatable="false">Weight</string>
-    <string name="doksho_ui_font_size" translatable="false">Size</string>
-    <string name="doksho_ui_font_head_size" translatable="false">Size</string>
+    <string name="doksho_ui_font_family">Font</string>
+    <string name="doksho_ui_font_weight">Weight</string>
+    <string name="doksho_ui_font_size">Size</string>
+    <string name="doksho_ui_font_head_size">Size</string>
     <string name="doksho_ui_head_sample" translatable="false">Colours · 見出し</string>
-    <string name="doksho_font_system" translatable="false">System default</string>
+    <string name="doksho_font_system">System default</string>
     <string name="doksho_font_sample" translatable="false">AaIiMmOoQqWw 012 白い熊読書 áÁčČďĎ</string>
-    <string name="doksho_font_import" translatable="false">Import font…</string>
-    <string name="doksho_font_import_row" translatable="false">Import a font…</string>
-    <string name="doksho_font_import_desc" translatable="false">A .ttf / .otf / .ttc from anywhere — copied into the app, then offered in every font picker.</string>
-    <string name="doksho_font_imported" translatable="false">Imported: %1$s</string>
-    <string name="doksho_font_import_fail_title" translatable="false">Font import failed</string>
+    <string name="doksho_font_import">Import font…</string>
+    <string name="doksho_font_import_row">Import a font…</string>
+    <string name="doksho_font_import_desc">A .ttf / .otf / .ttc from anywhere — copied into the app, then offered in every font picker.</string>
+    <string name="doksho_font_imported">Imported: %1$s</string>
+    <string name="doksho_font_import_fail_title">Font import failed</string>
 
     <!-- previews -->
-    <string name="doksho_ui_preview" translatable="false">Preview</string>
+    <string name="doksho_ui_preview">Preview</string>
     <string name="doksho_ui_pv_title" translatable="false">吾輩は猫である</string>
     <string name="doksho_ui_pv_secondary" translatable="false">夏目漱石 · EPUB · 42 %</string>
-    <string name="doksho_ui_pv_link" translatable="false">Open book</string>
-    <string name="doksho_ui_pv_bar" translatable="false">Library</string>
-    <string name="doksho_ui_pv_box" translatable="false">A box</string>
-    <string name="doksho_ui_pv_pill" translatable="false">A button</string>
-    <string name="doksho_ui_pv_dialog_title" translatable="false">A dialog</string>
-    <string name="doksho_ui_pv_dialog_body" translatable="false">Its text, its border, its corners.</string>
+    <string name="doksho_ui_pv_link">Open book</string>
+    <string name="doksho_ui_pv_bar">Library</string>
+    <string name="doksho_ui_pv_box">A box</string>
+    <string name="doksho_ui_pv_pill">A button</string>
+    <string name="doksho_ui_pv_dialog_title">A dialog</string>
+    <string name="doksho_ui_pv_dialog_body">Its text, its border, its corners.</string>
 
     <!-- reading -->
-    <string name="doksho_ui_sec_reading" translatable="false">Reading</string>
-    <string name="doksho_ui_sub_page" translatable="false">Page</string>
-    <string name="doksho_ui_c_page_surround" translatable="false">Around the page</string>
-    <string name="doksho_ui_edge_paging" translatable="false">Book mode: scroll to the page\'s edges</string>
-    <string name="doksho_ui_edge_paging_desc" translatable="false">The page never leaves the screen. Zoomed in, a sideways swipe pans the page instead of flipping; up / down scrolls it, and pulling on past its top or bottom edge turns to the previous / next page.</string>
-    <string name="doksho_ui_scroll_edges" translatable="false">Scroll mode: stop at the page\'s edges</string>
-    <string name="doksho_ui_scroll_edges_desc" translatable="false">The pages roll by as one continuous film. Zoomed in, a sideways swipe pans only as far as the page\'s left / right edge; zoomed out, the page stays centred.</string>
-    <string name="doksho_ui_sub_night" translatable="false">Night mode</string>
-    <string name="doksho_ui_c_night_text" translatable="false">Night ink (what black print becomes)</string>
-    <string name="doksho_ui_c_night_bg" translatable="false">Night paper (what white paper becomes)</string>
-    <string name="doksho_ui_night_strength" translatable="false">Duotone strength</string>
-    <string name="doksho_ui_night_off" translatable="false">off — Librera\'s own</string>
+    <string name="doksho_ui_sub_page">Page</string>
+    <string name="doksho_ui_c_page_surround">Around the page</string>
+    <string name="doksho_ui_c_sel_handle">Selection handles</string>
+    <string name="doksho_ui_edge_paging">Book mode: scroll to the page\'s edges</string>
+    <string name="doksho_ui_edge_paging_desc">The page never leaves the screen. Zoomed in, a sideways swipe pans the page instead of flipping; up / down scrolls it, and pulling on past its top or bottom edge turns to the previous / next page.</string>
+    <string name="doksho_ui_scroll_edges">Scroll mode: stop at the page\'s edges</string>
+    <string name="doksho_ui_scroll_edges_desc">The pages roll by as one continuous film. Zoomed in, a sideways swipe pans only as far as the page\'s left / right edge; zoomed out, the page stays centred.</string>
+    <string name="doksho_ui_sub_night">Night mode</string>
+    <string name="doksho_ui_c_night_text">Night ink (what black print becomes)</string>
+    <string name="doksho_ui_c_night_bg">Night paper (what white paper becomes)</string>
+    <string name="doksho_ui_night_strength">Duotone strength</string>
+    <string name="doksho_ui_night_off">off — Librera\'s own</string>
     <string name="doksho_ui_night_sample" translatable="false">吾輩は猫である Aa 123</string>
 
+    <!-- maintenance -->
+    <string name="doksho_ui_reset_order">Reset section order</string>
+    <string name="doksho_ui_reset_order_desc">Put the sections of this page back in their first order. A long-press on a chip above drags it to a new place.</string>
+    <string name="doksho_ui_reset_colours">Reset all colours</string>
+    <string name="doksho_ui_reset_colours_desc">Every colour on this page back to its default. Borders, corners and fonts stay.</string>
+    <string name="doksho_ui_reset_colours_confirm">Every colour set on this page goes back to its black-yellow default. Remembered colours are kept.</string>
+    <string name="doksho_ui_reset_colours_action">Reset colours</string>
+    <string name="doksho_ui_reset">Reset to the house defaults</string>
+    <string name="doksho_ui_reset_desc">Black ground, yellow ink and borders — every setting on this page.</string>
+    <string name="doksho_ui_reset_confirm">Every colour, border, corner and font on this page goes back to the black-yellow defaults. Imported fonts and remembered colours are kept.</string>
+    <string name="doksho_ui_reset_action">Reset</string>
+
     <!-- Export / Import -->
-    <string name="doksho_eim_entry" translatable="false">Export / Import…</string>
-    <string name="doksho_eim_entry_desc" translatable="false">Back up this page, the reading settings and the library to one .zip, and restore them.</string>
-    <string name="doksho_eim_dir" translatable="false">Export directory</string>
-    <string name="doksho_eim_dir_unset" translatable="false">not set</string>
-    <string name="doksho_eim_title" translatable="false">Export / Import</string>
-    <string name="doksho_eim_desc" translatable="false">Tick what to carry, then export it as a single .zip — or import one and restore just those parts.</string>
-    <string name="doksho_eim_dir_caption" translatable="false">Export directory (tap to choose)</string>
-    <string name="doksho_eim_dir_unset_long" translatable="false">Not set — tap to choose a folder</string>
-    <string name="doksho_eim_warn_nodir" translatable="false">No export directory set.</string>
-    <string name="doksho_eim_warn_none" translatable="false">No export in this directory yet.</string>
-    <string name="doksho_eim_last_checking" translatable="false">Last export: …</string>
-    <string name="doksho_eim_last_line" translatable="false">Last export: %1$s</string>
+    <string name="doksho_eim_entry">Export / Import…</string>
+    <string name="doksho_eim_entry_desc">Back up this page, the reading settings and the library to one .zip, and restore them.</string>
+    <string name="doksho_eim_dir">Export directory</string>
+    <string name="doksho_eim_dir_unset">not set</string>
+    <string name="doksho_eim_title">Export / Import</string>
+    <string name="doksho_eim_desc">Tick what to carry, then export it as a single .zip — or import one and restore just those parts.</string>
+    <string name="doksho_eim_dir_caption">Export directory (tap to choose)</string>
+    <string name="doksho_eim_dir_unset_long">Not set — tap to choose a directory</string>
+    <string name="doksho_eim_warn_nodir">No export directory set.</string>
+    <string name="doksho_eim_warn_none">No export in this directory yet.</string>
+    <string name="doksho_eim_last_checking">Last export: …</string>
+    <string name="doksho_eim_last_line">Last export: %1$s</string>
     <string name="doksho_eim_select_all" translatable="false">全選択</string>
-    <string name="doksho_eim_cat_ui" translatable="false">白い熊 読書 UI (colours · borders · fonts, with the imported fonts)</string>
-    <string name="doksho_eim_cat_settings" translatable="false">Settings (app · reading · dictionaries · text replacements)</string>
-    <string name="doksho_eim_cat_library" translatable="false">Library (bookmarks · progress · recent · favourites · tags · playlists)</string>
-    <string name="doksho_eim_export" translatable="false">Export</string>
-    <string name="doksho_eim_import" translatable="false">Import</string>
-    <string name="doksho_eim_cancel" translatable="false">Cancel</string>
-    <string name="doksho_eim_ok" translatable="false">OK</string>
-    <string name="doksho_eim_none_selected" translatable="false">No categories selected.</string>
-    <string name="doksho_eim_export_done_title" translatable="false">Export finished</string>
-    <string name="doksho_eim_export_done_body" translatable="false">Written to:\n%1$s\n\n%2$s · %3$d categories</string>
-    <string name="doksho_eim_export_fail_title" translatable="false">Export failed</string>
-    <string name="doksho_eim_export_fail" translatable="false">Export failed: %1$s</string>
-    <string name="doksho_eim_import_done_title" translatable="false">Import finished</string>
-    <string name="doksho_eim_import_fail_title" translatable="false">Import failed</string>
-    <string name="doksho_eim_import_fail" translatable="false">Import failed: %1$s</string>
-    <string name="doksho_eim_import_none" translatable="false">Not a 白い熊 読書 backup.</string>
-    <string name="doksho_eim_import_nothing" translatable="false">Nothing to restore.</string>
-    <string name="doksho_eim_ui_result" translatable="false">%1$d settings, %2$d fonts</string>
-    <string name="doksho_eim_files_result" translatable="false">%1$d files, %2$d preferences</string>
-    <string name="doksho_eim_restart_hint" translatable="false">Restart the app to apply everything restored.</string>
-    <string name="doksho_eim_restart_later" translatable="false">Later</string>
-    <string name="doksho_eim_restart_now" translatable="false">Restart now</string>
+    <string name="doksho_eim_cat_ui">白い熊 読書 UI (colours · borders · fonts, with the imported fonts)</string>
+    <string name="doksho_eim_cat_settings">Settings (app · reading · dictionaries · text replacements)</string>
+    <string name="doksho_eim_cat_library">Library (bookmarks · progress · recent · favourites · tags · playlists)</string>
+    <string name="doksho_eim_export">Export</string>
+    <string name="doksho_eim_import">Import</string>
+    <string name="doksho_eim_cancel">Cancel</string>
+    <string name="doksho_eim_ok">OK</string>
+    <string name="doksho_eim_none_selected">No categories selected.</string>
+    <string name="doksho_eim_export_done_title">Export finished</string>
+    <string name="doksho_eim_export_done_body">Written to:\n%1$s\n\n%2$s · %3$d categories</string>
+    <string name="doksho_eim_export_fail_title">Export failed</string>
+    <string name="doksho_eim_export_fail">Export failed: %1$s</string>
+    <string name="doksho_eim_import_done_title">Import finished</string>
+    <string name="doksho_eim_import_fail_title">Import failed</string>
+    <string name="doksho_eim_import_fail">Import failed: %1$s</string>
+    <string name="doksho_eim_import_none">Not a 白い熊 読書 backup.</string>
+    <string name="doksho_eim_import_nothing">Nothing to restore.</string>
+    <string name="doksho_eim_ui_result">%1$d settings, %2$d fonts</string>
+    <string name="doksho_eim_files_result">%1$d files, %2$d preferences</string>
+    <string name="doksho_eim_restart_hint">Restart the app to apply everything restored.</string>
+    <string name="doksho_eim_restart_later">Later</string>
+    <string name="doksho_eim_restart_now">Restart now</string>
 
     <!-- 保存復元 automation (sister-app contract v2) -->
-    <string name="doksho_auto_switch" translatable="false">Automation export</string>
-    <string name="doksho_auto_switch_desc" translatable="false">Let sister apps (白い熊 応用管理 · 白い熊 自由作業盤) run this export headlessly and back the data up. On by default.</string>
-    <string name="doksho_auto_require_token" translatable="false">Use authorization token?</string>
-    <string name="doksho_auto_require_token_desc" translatable="false">Off: any sister app may drive the automation. On: a caller must also present the token below. Either way the data door checks the caller’s package name and signature.</string>
-    <string name="doksho_auto_token" translatable="false">Automation token</string>
-    <string name="doksho_auto_token_desc" translatable="false">Tap to copy the full token · paste it into 自由作業盤「保存復元の設定」</string>
-    <string name="doksho_auto_token_copied" translatable="false">Token copied to the clipboard.</string>
-    <string name="doksho_auto_regenerate" translatable="false">Regenerate</string>
-    <string name="doksho_auto_token_regen_title" translatable="false">Regenerate the token?</string>
-    <string name="doksho_auto_token_regen_msg" translatable="false">The old token stops working at once. Every copy already pasted into 白い熊 自由作業盤 must be updated.</string>
-    <string name="doksho_auto_token_regenerated" translatable="false">New token generated — update the pasted copies.</string>
-    <string name="doksho_auto_notif_channel" translatable="false">Automation data</string>
-    <string name="doksho_auto_notif_export" translatable="false">Writing the backup…</string>
-    <string name="doksho_auto_notif_import" translatable="false">Restoring the backup…</string>
-    <string name="doksho_auto_notif_spooling" translatable="false">Reading the backup…</string>
+    <string name="doksho_auto_switch">Automation export</string>
+    <string name="doksho_auto_switch_desc">Let sister apps (白い熊 応用管理 · 白い熊 自由作業盤) run this export headlessly and back the data up. On by default.</string>
+    <string name="doksho_auto_require_token">Use authorization token?</string>
+    <string name="doksho_auto_require_token_desc">Off: any sister app may drive the automation. On: a caller must also present the token below. Either way the data door checks the caller’s package name and signature.</string>
+    <string name="doksho_auto_token">Automation token</string>
+    <string name="doksho_auto_token_desc">Tap to copy the full token · paste it into 自由作業盤「保存復元の設定」</string>
+    <string name="doksho_auto_token_copied">Token copied to the clipboard.</string>
+    <string name="doksho_auto_regenerate">Regenerate</string>
+    <string name="doksho_auto_token_regen_title">Regenerate the token?</string>
+    <string name="doksho_auto_token_regen_msg">The old token stops working at once. Every copy already pasted into 白い熊 自由作業盤 must be updated.</string>
+    <string name="doksho_auto_token_regenerated">New token generated — update the pasted copies.</string>
+    <string name="doksho_auto_notif_channel">Automation data</string>
+    <string name="doksho_auto_notif_export">Writing the backup…</string>
+    <string name="doksho_auto_notif_import">Restoring the backup…</string>
+    <string name="doksho_auto_notif_spooling">Reading the backup…</string>
 </resources>

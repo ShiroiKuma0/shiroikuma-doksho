@@ -53,7 +53,9 @@ import static shiroikuma.doksho.DokshoViews.text;
  */
 public class ExportImportPanel {
 
-    private static final int WARN = shiroikuma.doksho.DokshoUi.WARN;
+    private static int warn() {
+        return DokshoUi.i(DokshoUi.C_WARN);
+    }
 
     private static int ink() {
         return DokshoViews.ink();
@@ -178,13 +180,13 @@ public class ExportImportPanel {
         box.setPadding(dp(12), dp(10), dp(12), dp(10));
         String label = ShiroikumaExport.dirLabel(mActivity);
         // Red until a folder is chosen: a backup with nowhere to go says so loudly.
-        GradientDrawable bg = DokshoViews.boxBackground(mActivity, label == null ? WARN : DokshoViews.border());
+        GradientDrawable bg = DokshoViews.boxBackground(mActivity, label == null ? warn() : DokshoViews.border());
         box.setBackground(bg);
         box.setOnClickListener(v -> mHost.pickExportDir(ShiroikumaExport.exportDirUri(mActivity)));
 
         box.addView(text(mActivity, mActivity.getString(R.string.doksho_eim_dir_caption), 12, dim(), false));
         box.addView(text(mActivity, label != null ? label : mActivity.getString(R.string.doksho_eim_dir_unset_long),
-                15, label != null ? ink() : WARN, true));
+                15, label != null ? ink() : warn(), true));
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -201,7 +203,7 @@ public class ExportImportPanel {
         mStatusLine = tv;
         if (ShiroikumaExport.exportDir(mActivity) == null) {
             tv.setText(R.string.doksho_eim_warn_nodir);
-            tv.setTextColor(WARN);
+            tv.setTextColor(warn());
             return tv;
         }
         final Context app = mActivity.getApplicationContext();
@@ -220,7 +222,7 @@ public class ExportImportPanel {
             ui(() -> {
                 if (mStatusLine != tv) return; // the panel was rebuilt meanwhile
                 tv.setText(msg);
-                tv.setTextColor(warn ? WARN : ink());
+                tv.setTextColor(warn ? warn() : ink());
                 tv.setAlpha(warn ? 1f : 0.8f);
             });
         }, "shiroikuma-eim-status").start();
@@ -269,7 +271,7 @@ public class ExportImportPanel {
         Button importButton = pill(mActivity, mActivity.getString(R.string.doksho_eim_import), v -> onImportClicked());
         ((LinearLayout.LayoutParams) importButton.getLayoutParams()).rightMargin = dp(8);
         row.addView(importButton);
-        row.addView(pill(mActivity, mActivity.getString(R.string.doksho_eim_export), v -> onExportClicked()));
+        row.addView(DokshoViews.mainPill(mActivity, mActivity.getString(R.string.doksho_eim_export), false, v -> onExportClicked()));
         return row;
     }
 
@@ -381,7 +383,7 @@ public class ExportImportPanel {
         });
         ((LinearLayout.LayoutParams) later.getLayoutParams()).rightMargin = dp(10);
         buttons.addView(later);
-        buttons.addView(pill(mActivity, mActivity.getString(R.string.doksho_eim_restart_now), v -> restartApp()));
+        buttons.addView(DokshoViews.mainPill(mActivity, mActivity.getString(R.string.doksho_eim_restart_now), false, v -> restartApp()));
         box.addView(buttons);
         dialog.show();
         DokshoViews.transparentWindow(dialog);

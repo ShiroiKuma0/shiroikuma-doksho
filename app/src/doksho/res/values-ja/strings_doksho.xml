@@ -8,4 +8,6 @@
     <string name="msg_migration">データを移行するには、[白い熊 読書] ディレクトリを別のデバイスに転送します。</string>
     <string name="msg_sync">Google ドライブまたはサードパーティ アプリを介して [白い熊 読書] フォルダーを他のデバイスと同期します。</string>
     <string name="update_librerax">白い熊 読書 からインポートするには、LibreraX を最新版に更新してください。</string>
+    <string name="pro_pdf_description_ads_free">広告なしの 白い熊 読書</string>
+    <string name="close_book_and_application">白い熊 読書 を終了</string>
 </resources>

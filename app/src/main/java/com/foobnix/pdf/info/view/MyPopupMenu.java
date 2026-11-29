@@ -48,6 +48,7 @@ import com.foobnix.android.utils.LOG;
 import com.foobnix.android.utils.TxtUtils;
 import com.foobnix.model.AppState;
 import com.foobnix.pdf.info.ADS;
+import com.foobnix.pdf.info.AppsConfig;
 import com.foobnix.pdf.info.R;
 import com.foobnix.pdf.info.TintUtil;
 import com.foobnix.pdf.info.model.BookCSS;
@@ -228,7 +229,7 @@ public class MyPopupMenu {
                         extra.removeAllViews();
                         final CustomSeek seek = new CustomSeek(c);
                         seek.init(item.seekMin, item.seekMax, item.seek.value(), "%");
-                        seek.tint(menuIconColor());
+                        seek.tint(AppsConfig.IS_DOKSHO ? shiroikuma.doksho.DokshoMenus.seekTint(menuIconColor()) : menuIconColor());
                         seek.setOnSeekChanged(value -> {
                             item.seek.onValue(value);
                             return false;
@@ -242,6 +243,7 @@ public class MyPopupMenu {
                         layout.setLayoutParams(rowParams);
                     }
                     layout.setPadding(Dips.DP_8, 0, Dips.DP_4, shown ? Dips.DP_4 : 0);
+                    if (AppsConfig.IS_DOKSHO) shiroikuma.doksho.DokshoMenus.decorateSeek(layout, shown);
                     layout.setForeground(null);
                     layout.setOnClickListener(null);
                     layout.setOnLongClickListener(null);
@@ -286,6 +288,23 @@ public class MyPopupMenu {
                     layout.setForeground(null);
                 }
 
+                if (AppsConfig.IS_DOKSHO && hasChoices) {
+                    // shiroikuma-doksho: choices on the row — outlined chips, the taken one with the thick frame
+                    shiroikuma.doksho.DokshoMenus.decorateChoices(layout, choices);
+                } else if (AppsConfig.IS_DOKSHO) {
+                    // shiroikuma-doksho: the black-yellow menu look — pills, role-coloured icons, ›, switches
+                    boolean anyRowIcon = false;
+                    for (Menu other : list) {
+                        if (!other.smallIcon && shiroikuma.doksho.DokshoMenus.iconFor(c, other.stringRes, other.iconRes) != 0) {
+                            anyRowIcon = true;
+                            break;
+                        }
+                    }
+                    shiroikuma.doksho.DokshoMenus.decorate(layout, stringRes, item.smallIcon ? 0 : item.iconRes,
+                            item.isTitle || item.isLabel, TxtUtils.isNotEmpty(item.checkboxString), anyRowIcon,
+                            item.iconRes == R.mipmap.icon_pdf_pro || Boolean.TRUE.equals(item.active),
+                            position == 0);
+                }
                 if (item.isTitle || item.isLabel || hasChoices) {
                     layout.setOnClickListener(null);
                     layout.setOnLongClickListener(null);
@@ -375,12 +394,15 @@ public class MyPopupMenu {
             }
             if(isLong) {
                 p1.setHeight(Dips.screenHeight() / 2 + Dips.dpToPx(80));
+            } else if (AppsConfig.IS_DOKSHO) {
+                shiroikuma.doksho.DokshoMenus.fitOffset(p1, anchor, list.size());
             }
             //p1.setWidth(ListPopupWindow.MATCH_PARENT);
             //p1.setDropDownGravity(Gravity.CENTER);
 
             try {
                 p1.show();
+                if (AppsConfig.IS_DOKSHO) shiroikuma.doksho.DokshoMenus.afterShow(p1);
             }catch (Exception e) {
                 LOG.e(e);
             }

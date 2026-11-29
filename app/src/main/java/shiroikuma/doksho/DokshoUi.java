@@ -27,7 +27,16 @@ public final class DokshoUi {
     public static final int BLACK = 0xFF000000;
     public static final int YELLOW = 0xFFFFFF00;
     public static final int YELLOW_DIM = 0xFFC8C800;
-    public static final int WARN = 0xFFFF5252;
+    /** The colours that carry meaning — written once, here; each is the default of a settable role. */
+    public static final int WARN_DEFAULT = 0xFFFF5252;
+    public static final int GREEN = 0xFF00A550;
+    public static final int BLUE_DEEP = 0xFF0066FF;
+    public static final int BLUE_SKY = 0xFF00B0FF;
+    public static final int ORANGE = 0xFFFF8000;
+    public static final int ROSE = 0xFFFF3D7F;
+    public static final int RED = 0xFFFF0000;
+    public static final int SWITCH_OFF_DEFAULT = 0xFF8C8C00;
+    public static final int HANDLE_DEFAULT = 0xFF1E4BD2;
 
     // ---- keys ------------------------------------------------------------------------------------
 
@@ -46,6 +55,65 @@ public final class DokshoUi {
     public static final String C_DLG_BG = "c_dlg_bg";
     public static final String C_DLG_TEXT = "c_dlg_text";
     public static final String C_DLG_BORDER = "c_dlg_border";
+
+    /** Switches (black-yellow skill): on is the accent, off its own opaque darker yellow. */
+    public static final String C_SWITCH_OFF = "c_switch_off";
+
+    // ---- item roles: each follows the role it is derived from until it is set by itself -----------
+    public static final String C_LINK = "c_link";
+    public static final String C_ICON = "c_icon";
+    public static final String C_FIELD_TEXT = "c_field_text";
+    public static final String C_FIELD_HINT = "c_field_hint";
+    public static final String C_FIELD_LINE = "c_field_line";
+    public static final String C_WARN = "c_warn";
+    public static final String C_BTN_TEXT = "c_btn_text";
+    public static final String C_BTN_FRAME = "c_btn_frame";
+    public static final String C_BTN_MAIN = "c_btn_main";
+    public static final String C_BTN_DELETE = "c_btn_delete";
+    public static final String C_BAR_ICON = "c_bar_icon";
+    public static final String C_PROGRESS = "c_progress";
+    public static final String C_DLG_TEXT2 = "c_dlg_text2";
+    public static final String C_DLG_BTN_TEXT = "c_dlg_btn_text";
+    public static final String C_DLG_BTN_FRAME = "c_dlg_btn_frame";
+    public static final String C_DLG_BTN_MAIN = "c_dlg_btn_main";
+    public static final String C_DLG_ICON = "c_dlg_icon";
+    public static final String C_TOAST_BG = "c_toast_bg";
+    public static final String C_TOAST_TEXT = "c_toast_text";
+    public static final String C_TOAST_FRAME = "c_toast_frame";
+    public static final String C_SWITCH_ON = "c_switch_on";
+    public static final String C_CHECK = "c_check";
+    public static final String C_SLIDER = "c_slider";
+    public static final String C_MENU_TEXT = "c_menu_text";
+    public static final String C_MENU_FRAME = "c_menu_frame";
+    public static final String C_MENU_DIVIDER = "c_menu_divider";
+    public static final String C_ROLE_VIEW = "c_role_view";
+    public static final String C_PAGE_TITLE = "c_page_title";
+    public static final String C_PAGE_HEADING = "c_page_heading";
+    public static final String C_PAGE_LABEL = "c_page_label";
+    public static final String C_PAGE_NOTE = "c_page_note";
+    public static final String C_PAGE_RULE = "c_page_rule";
+    public static final String C_PAGE_DIVIDER = "c_page_divider";
+    public static final String C_CHIP_FRAME = "c_chip_frame";
+    public static final String C_CHIP_TEXT = "c_chip_text";
+    public static final String C_SEC_BASE = "c_sec_base";
+    public static final String C_SEC_CONTROLS = "c_sec_controls";
+    public static final String C_SEC_WORDS = "c_sec_words";
+    public static final String C_SEC_FRAME = "c_sec_frame";
+    public static final String C_SEC_REACH = "c_sec_reach";
+    public static final String C_SEC_WARNING = "c_sec_warning";
+    public static final String C_SEC_FLASH = "c_sec_flash";
+    public static final String C_SEL_HANDLE = "c_sel_handle";
+    /** Icon roles of menus, lists and the UI page — each icon coloured by what its row does. */
+    public static final String C_ROLE_CONNECT = "c_role_connect";
+    public static final String C_ROLE_MESSAGE = "c_role_message";
+    public static final String C_ROLE_CONTACT = "c_role_contact";
+    public static final String C_ROLE_SHARE = "c_role_share";
+    public static final String C_ROLE_BLOCK = "c_role_block";
+    public static final String C_ROLE_DELETE = "c_role_delete";
+
+    /** The UI page's section order and the sections left open (comma lists of section keys). */
+    public static final String PAGE_ORDER = "page_order";
+    public static final String PAGE_OPEN = "page_open";
 
     public static final String BOX_BORDER_W = "box_border_w";   // tenths of a dp
     public static final String BOX_RADIUS = "box_radius";       // dp
@@ -99,6 +167,20 @@ public final class DokshoUi {
 
     private static final List<Setting> ALL = new ArrayList<>();
 
+    /** A default worked out from other roles, so an item follows its parent until it is set by itself. */
+    interface Def {
+        int get();
+    }
+
+    private static Def of(final String parent) {
+        return () -> i(parent);
+    }
+
+    /** {@code f} of the way from the role {@code from} to the role {@code to}, opaque. */
+    private static Def mix(final String from, final String to, final float f) {
+        return () -> DokshoTheme.mix(i(from), i(to), f);
+    }
+
     /** A setting's key, kind and default — the page, reset and export all read this one table. */
     public static final class Setting {
         public final String key;
@@ -107,6 +189,13 @@ public final class DokshoUi {
         public final int defInt;
         public final boolean defBool;
         public final String defString;
+        /** A colour role's default when it is derived from other roles; null for a plain value. */
+        Def def;
+
+        Setting(String key, Def def) {
+            this(key, 0);
+            this.def = def;
+        }
 
         Setting(String key, int def) {
             this.key = key;
@@ -152,6 +241,63 @@ public final class DokshoUi {
         ALL.add(new Setting(C_DLG_TEXT, YELLOW));
         ALL.add(new Setting(C_DLG_BORDER, YELLOW));
 
+        ALL.add(new Setting(C_SWITCH_OFF, SWITCH_OFF_DEFAULT));
+        // menu icon roles — the defaults settled on 2026-11-23 (heavy green, heavy blue, light blue, rose)
+        ALL.add(new Setting(C_ROLE_VIEW, of(C_ACCENT)));
+        ALL.add(new Setting(C_ROLE_CONNECT, GREEN));
+        ALL.add(new Setting(C_ROLE_MESSAGE, BLUE_DEEP));
+        ALL.add(new Setting(C_ROLE_CONTACT, BLUE_SKY));
+        ALL.add(new Setting(C_ROLE_SHARE, ORANGE));
+        ALL.add(new Setting(C_ROLE_BLOCK, ROSE));
+        ALL.add(new Setting(C_ROLE_DELETE, RED));
+
+        ALL.add(new Setting(C_LINK, of(C_ACCENT)));
+        ALL.add(new Setting(C_ICON, of(C_ACCENT)));
+        ALL.add(new Setting(C_FIELD_TEXT, of(C_TEXT)));
+        ALL.add(new Setting(C_FIELD_HINT, of(C_TEXT2)));
+        ALL.add(new Setting(C_FIELD_LINE, of(C_ACCENT)));
+        ALL.add(new Setting(C_WARN, WARN_DEFAULT));
+        ALL.add(new Setting(C_BTN_TEXT, of(C_TEXT)));
+        ALL.add(new Setting(C_BTN_FRAME, of(C_BOX_BORDER)));
+        ALL.add(new Setting(C_BTN_MAIN, of(C_BTN_FRAME)));
+        ALL.add(new Setting(C_BTN_DELETE, of(C_ROLE_DELETE)));
+        ALL.add(new Setting(C_BAR_ICON, of(C_BAR_FG)));
+        ALL.add(new Setting(C_PROGRESS, of(C_ACCENT)));
+        ALL.add(new Setting(C_DLG_TEXT2, mix(C_DLG_BG, C_DLG_TEXT, 0.78f)));
+        ALL.add(new Setting(C_DLG_BTN_TEXT, of(C_DLG_TEXT)));
+        ALL.add(new Setting(C_DLG_BTN_FRAME, of(C_DLG_BORDER)));
+        ALL.add(new Setting(C_DLG_BTN_MAIN, of(C_DLG_BTN_FRAME)));
+        ALL.add(new Setting(C_DLG_ICON, of(C_DLG_BORDER)));
+        ALL.add(new Setting(C_TOAST_BG, of(C_DLG_BG)));
+        ALL.add(new Setting(C_TOAST_TEXT, of(C_DLG_TEXT)));
+        ALL.add(new Setting(C_TOAST_FRAME, of(C_DLG_BORDER)));
+        ALL.add(new Setting(C_SWITCH_ON, of(C_ACCENT)));
+        ALL.add(new Setting(C_CHECK, of(C_ACCENT)));
+        ALL.add(new Setting(C_SLIDER, of(C_ACCENT)));
+        ALL.add(new Setting(C_MENU_TEXT, of(C_DLG_TEXT)));
+        ALL.add(new Setting(C_MENU_FRAME, of(C_DLG_BORDER)));
+        ALL.add(new Setting(C_MENU_DIVIDER, mix(C_DLG_BG, C_ACCENT, 0.7f)));
+        ALL.add(new Setting(C_PAGE_TITLE, of(C_TEXT)));
+        ALL.add(new Setting(C_PAGE_HEADING, of(C_TEXT)));
+        ALL.add(new Setting(C_PAGE_LABEL, of(C_TEXT)));
+        ALL.add(new Setting(C_PAGE_NOTE, of(C_TEXT2)));
+        ALL.add(new Setting(C_PAGE_RULE, of(C_TEXT2)));
+        ALL.add(new Setting(C_PAGE_DIVIDER, mix(C_BG, C_ACCENT, 0.7f)));
+        ALL.add(new Setting(C_CHIP_FRAME, of(C_ACCENT)));
+        ALL.add(new Setting(C_CHIP_TEXT, of(C_ACCENT)));
+        // the seven section-icon colours, each with one meaning
+        ALL.add(new Setting(C_SEC_BASE, of(C_ACCENT)));
+        ALL.add(new Setting(C_SEC_CONTROLS, GREEN));
+        ALL.add(new Setting(C_SEC_WORDS, BLUE_SKY));
+        ALL.add(new Setting(C_SEC_FRAME, BLUE_DEEP));
+        ALL.add(new Setting(C_SEC_REACH, ORANGE));
+        ALL.add(new Setting(C_SEC_WARNING, RED));
+        ALL.add(new Setting(C_SEC_FLASH, ROSE));
+        ALL.add(new Setting(C_SEL_HANDLE, HANDLE_DEFAULT));
+
+        ALL.add(new Setting(PAGE_ORDER, ""));
+        ALL.add(new Setting(PAGE_OPEN, ""));
+
         ALL.add(new Setting(BOX_BORDER_W, 15));
         ALL.add(new Setting(BOX_RADIUS, 12));
         ALL.add(new Setting(DLG_BORDER_W, 20));
@@ -175,7 +321,7 @@ public final class DokshoUi {
         ALL.add(new Setting(FILM_DEFAULT_DONE, false));
 
         ALL.add(new Setting(ANNOT_TOOL, 0));
-        ALL.add(new Setting(ANNOT_PEN_COLOR, 0xFF1E4BD2));
+        ALL.add(new Setting(ANNOT_PEN_COLOR, HANDLE_DEFAULT));
         ALL.add(new Setting(ANNOT_PEN_WIDTH, 15));
         ALL.add(new Setting(ANNOT_PEN_OPACITY, 100));
         ALL.add(new Setting(ANNOT_PEN_FINGER, true));
@@ -215,18 +361,54 @@ public final class DokshoUi {
         return ALL;
     }
 
+    private static final java.util.HashMap<String, Setting> BY_KEY = new java.util.HashMap<>();
+
     private static Setting find(String key) {
-        for (Setting s : ALL) {
-            if (s.key.equals(key)) return s;
+        if (BY_KEY.isEmpty()) {
+            synchronized (BY_KEY) {
+                for (Setting s : ALL) BY_KEY.put(s.key, s);
+            }
         }
-        throw new IllegalArgumentException("unknown setting " + key);
+        Setting s = BY_KEY.get(key);
+        if (s == null) throw new IllegalArgumentException("unknown setting " + key);
+        return s;
     }
 
     // ---- read ------------------------------------------------------------------------------------
 
     public static int i(String key) {
         Setting s = find(key);
+        if (s.def != null) {
+            return sp() != null && sp().contains(key) ? sp().getInt(key, 0) : s.def.get();
+        }
         return sp() == null ? s.defInt : sp().getInt(key, s.defInt);
+    }
+
+    /** The value {@code key} has when nothing is stored for it. */
+    public static int defaultOf(String key) {
+        Setting s = find(key);
+        return s.def != null ? s.def.get() : s.defInt;
+    }
+
+    /** Whether {@code key} was set by hand (a role that is not follows its default). */
+    public static boolean isSet(String key) {
+        return sp() != null && sp().contains(key);
+    }
+
+    /** Back to its default: one setting. */
+    public static void unset(String key) {
+        sp().edit().remove(key).apply();
+        changed();
+    }
+
+    /** Back to their defaults: every colour role, nothing else. */
+    public static void resetColours() {
+        SharedPreferences.Editor e = sp().edit();
+        for (Setting s : ALL) {
+            if (s.key.startsWith("c_")) e.remove(s.key);
+        }
+        e.commit();
+        changed();
     }
 
     public static boolean b(String key) {

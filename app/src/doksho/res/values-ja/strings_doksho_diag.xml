@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: Japanese of the fork's own strings. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,ExtraTranslation">
+    <string name="doksho_ui_sec_diag">診断</string>
+    <string name="doksho_diag_sub_watch">記録する内容</string>
+    <string name="doksho_diag_sub_data">記録したデータ</string>
+
+    <string name="doksho_diag_leaks">画面のメモリリーク</string>
+    <string name="doksho_diag_leaks_desc">画面を閉じてから 10 秒後に、そのメモリが解放されたかを確認します。何かに保持されたままの画面は、時刻と、閉じたのにまだ残っている画面の数とともに記録されます。</string>
+    <string name="doksho_diag_heap">リーク時のヒープダンプ</string>
+    <string name="doksho_diag_heap_desc">その日最初のリークで、アプリのメモリ全体を .hprof ファイルに書き出します（50～150 MB、1 日に 1 つまで）。何が画面を保持しているのかが正確に分かります。書き出しの間、アプリは数秒間止まります。</string>
+    <string name="doksho_diag_crashes">クラッシュ</string>
+    <string name="doksho_diag_crashes_desc">クラッシュのたびに、スタックトレース、発生した画面、開いていた本を記録します。</string>
+
+    <string name="doksho_diag_stored">保存済み</string>
+    <string name="doksho_diag_stored_counting">集計中…</string>
+    <string name="doksho_diag_stored_none">記録はありません。</string>
+    <string name="doksho_diag_stored_line">%1$d 個のファイル、%2$s、%3$s～%4$s</string>
+    <string name="doksho_diag_keep">保存期間</string>
+    <string name="doksho_diag_keep_all">無期限</string>
+    <string name="doksho_diag_keep_days">%d 日間</string>
+    <string name="doksho_diag_export">エクスポート</string>
+    <string name="doksho_diag_export_desc">選んだディレクトリの中に日付入りの新しいサブディレクトリを作り、すべてのファイルをコピーします。</string>
+    <string name="doksho_diag_export_done">%s にエクスポートしました。</string>
+    <string name="doksho_diag_export_failed">エクスポートに失敗しました：%s</string>
+    <string name="doksho_diag_export_not_writable">そのディレクトリには書き込めません。</string>
+    <string name="doksho_diag_share">共有</string>
+    <string name="doksho_diag_share_desc">すべてのファイルを別のアプリに渡します。</string>
+    <string name="doksho_diag_nothing">記録されたものはありません。</string>
+    <string name="doksho_diag_purge">全消去</string>
+    <string name="doksho_diag_purge_desc">記録したファイルをすべて削除します。</string>
+    <string name="doksho_diag_purge_title">診断ファイルをすべて削除しますか？</string>
+    <string name="doksho_diag_purge_body">%1$d 個のファイル（%2$s）が完全に削除されます：\n\n%3$s</string>
+    <string name="doksho_diag_purge_yes">完全に削除</string>
+    <string name="doksho_diag_purged">%d 個のファイルを削除しました。</string>
+    <string name="doksho_diag_dir">ファイルの場所：%s</string>
+
+    <string name="doksho_diag_channel">診断</string>
+    <string name="doksho_diag_recording">診断を記録中</string>
+    <string name="doksho_diag_mark">目印を付ける</string>
+    <string name="doksho_diag_marked">目印 #%d</string>
+    <string name="doksho_diag_all_off">すべてオフにする</string>
+</resources>

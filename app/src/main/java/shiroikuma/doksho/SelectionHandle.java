@@ -19,7 +19,6 @@ import androidx.annotation.Nullable;
  */
 public final class SelectionHandle extends Drawable {
 
-    private static final int FILL = 0xFF1E4BD2;
 
     private final boolean start;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -57,7 +56,7 @@ public final class SelectionHandle extends Drawable {
         float r = Math.min(w, h) * 0.3f;
         float cx = start ? b.right - bar - r * 0.9f : b.left + bar + r * 0.9f;
         float cy = b.top + h / 2f;
-        int[] rings = {0xFF000000, 0xFFFFFFFF, FILL};
+        int[] rings = {0xFF000000, 0xFFFFFFFF, DokshoUi.i(DokshoUi.C_SEL_HANDLE)};
         float[] grow = {2.5f * unit, 1.25f * unit, 0};
         for (int i = 0; i < 3; i++) {
             paint.setColor(rings[i]);

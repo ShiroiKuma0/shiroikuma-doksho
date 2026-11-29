@@ -170,7 +170,7 @@ public final class DokshoFileDialog {
         if (saving) {
             View gap = new View(a);
             buttons.addView(gap, new LinearLayout.LayoutParams(dp(a, 10), 0));
-            buttons.addView(DokshoViews.pill(a, a.getString(R.string.doksho_file_save), v -> {
+            buttons.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_file_save), false, v -> {
                 String n = nameEdit.getText().toString().trim();
                 if (n.isEmpty() || n.contains("/")) {
                     DokshoViews.toast(a, a.getString(R.string.doksho_file_bad_name));
