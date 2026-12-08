@@ -6,6 +6,27 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), each built on a Librera
 Reader release. Librera Reader's own changelog follows unchanged below.
 
+## 白い熊 読書 10.2.31+001 — 2026-12-08
+
+Built on **Librera Reader 10.2.31** (upstream tag `10.2.31`) — every customization of 10.2.22 carried
+over onto the new upstream line.
+
+### Fork
+- **A book sent by another app is still opened as the real file** wherever its path can be found; only a true copy is read from upstream's new temporary directory, and its edits are still saved back into the original it came from. Upstream's “Add this book to Library?” panel is not shown.
+- Native libraries rebuilt with upstream's patches to MuPDF 1.28.6.
+
+### Upstream 10.2.31
+- Books open faster: EPUB and FB2 conversion reworked, hyphenation on several threads.
+- The Library shows books while it is being built: found books appear within a second and fill in with titles and covers as they are read.
+- Before storage access is allowed, the Library no longer lists books it cannot open.
+- A book another app hands over as content is read from a temporary copy that is deleted on close.
+- Hyphenation uses the 2026 TeX patterns for every language; Russian breaks off a leading or trailing «не»; Hindi, Bengali, Gujarati, Kannada, Malayalam, Tamil and Telugu are hyphenated.
+- Page rotation is set in the reader's settings dialog, in Scroll mode too, from a list with a turned page on every row.
+- The reading position is never saved beside another page's percentage, and coming back to an open book finds a position changed on another device.
+- A book whose page-count cache cannot be written still opens.
+- TTS recorder: a failed part no longer replaces a page's earlier recording.
+- The Word replacement button is announced by its own name.
+
 ## 白い熊 読書 10.2.22+002 — 2026-11-29
 
 Built on **Librera Reader 10.2.22** (upstream tag `10.2.22`).
