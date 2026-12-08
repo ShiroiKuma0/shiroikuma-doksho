@@ -10,21 +10,21 @@ highlights) and **writing on the PDF with a stylus** (real ink annotations saved
 start from what upstream already has: `PageSearcher` reports every hit, `DrawView` + MuPDF's
 `addInkAnnotationInternal` write ink.
 
-## Read this first
+## Sync, commit, release
 
-- **`.claude/skills/build-apk/SKILL.md`** — identity, the native + Gradle build, signing, versioning.
-- **`.claude/skills/upstream-new-version/SKILL.md`** — the proceed-gated upstream sync.
+Sync, commit and release are the global skills “up”, “c”, “p” with the sheet
+`~/.claude/skills/up/repos/shiroikuma-doksho.md` (build, version, checks, conflict points).
 
 ## Branch & remote model (same as the sister forks)
 
 | Branch | Role | Update mode |
 | --- | --- | --- |
-| `master` | Mirrors upstream's latest **release tag** (`9.6.25`, …). No fork work here. | reset to each new tag |
+| `master` | Mirrors upstream's latest **release tag** (`10.2.31`, …). No fork work here. | reset to each new tag |
 | `custom` | All our work, rebased onto `master`; the GitHub default branch. | rebased each sync |
 
 - `origin` = `git@github.com:ShiroiKuma0/shiroikuma-doksho.git` (ssh, push here).
 - `upstream` = `https://github.com/foobnix/LibreraReader.git` (https, **fetch only** — push URL `DISABLED`).
-- Upstream tags every release with the bare version (`9.6.17`, `9.6.25` — no `v`). We base on the
+- Upstream tags every release with the bare version (`10.2.31` — no `v`). We base on the
   **latest tag**, never on bleeding `upstream/master` (upstream pushes several commits a day).
 - **Never rename the code namespaces** (`com.foobnix.pdf.info`, `com.foobnix.*`, `org.ebookdroid.*`).
   Only the installed `applicationId` differs. Renaming would make every rebase a mass-conflict.
@@ -42,20 +42,18 @@ start from what upstream already has: `PageSearcher` reports every hit, `DrawVie
 | App data | the app's own directory (`/sdcard/Android/data/shiroikuma.doksho/files`), **never** `/sdcard/Librera` or `Download/Librera` (白い熊 2026-09-25); default profile `白い熊 読書` | `AppProfile.DATA_DIR` / `DATA_NAME`, `AppSP.getRootDir` |
 | Keystore | `~/.android-keystores/shiroikuma-doksho.jks`, alias `doksho` | `keystore.properties` (gitignored) |
 
-## Build (summary — details in `build-apk`)
+## Build (summary — details in the sheet)
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/home/shiroikuma/android-sdk
 shiroikuma/build-mupdf.sh             # native lib → app/src/main/jniLibs/arm64-v8a (once per MuPDF / JNI change)
-./gradlew buildFork < /dev/null       # signed APK → ~/tmp/shiroikuma-doksho_<version>_arm64-v8a.apk, bumps the counter
+./gradlew buildFork < /dev/null       # signed APK → ~/tmp/shiroikuma-doksho_<version>_arm64-v8a.apk, raises the counter and version code
 ```
 
-- **Version:** `versionName = "<upstream release>+<BUILD_NUMBER padded to 3>"` (e.g. `9.6.25+001`),
-  `versionCode = <upstream code> * 10000 + BUILD_NUMBER` (`7338` → `73380001`). The upstream pair is
-  `FDroidVersionNumber` / `FDroidCodeNumber` in `app/build.gradle` — the one that matches the tag.
-  `BUILD_NUMBER` lives in **`shiroikuma/fork.properties`**, is bumped by every `buildFork`, and resets
-  to `1` on each new upstream release. Every build gets a new number; a build is never overwritten.
-- APK: `~/tmp/shiroikuma-doksho_<versionName>_arm64-v8a.apk`; delivered via the global `/after-build`.
+- **Version:** `versionName = "<FDroidVersionNumber>+<BUILD_NUMBER padded to 3>"`; `versionCode` is the
+  plain `FORK_VERSION_CODE`. Both live in **`shiroikuma/fork.properties`** and are raised by every
+  `buildFork`; the counter starts again at `+000` on a new upstream tag, the code is never reset.
+- APK: `~/tmp/shiroikuma-doksho_<versionName>_arm64-v8a.apk`.
 
 ## The fork layer — where our changes live
 
@@ -278,20 +276,14 @@ Upstream files touched by this layer: `LibreraApp.java` (skin register), `model/
 
 ## Changelog
 
-Upstream keeps a `CHANGELOG.md` (often lagging behind its tags; the GitHub release bodies fill the gap).
-**Every release publishes a merged changelog**: our block at the very top (newest first, each entry
-naming the upstream release it is built on), upstream's file untouched beneath it. The upstream notes of
-each synced release are folded in by `upstream-new-version`; `/publish-version` (global) publishes it.
+Ours is `CHANGELOG-shiroikuma.md`; upstream's `CHANGELOG.md` is never touched.
 
 ## Working rules (override harness defaults where noted)
 
 - **No `Co-Authored-By: Claude` / "Generated with Claude" trailer** in commits or PR bodies — end the
   message at the last line of the body. (Global rule, `~/.claude/CLAUDE.md`.)
-- **Never commit or push until 白い熊 says "Push".** "Push" = commit + `git push origin custom` (and
-  `master` after a sync; `--force-with-lease` for `custom` after a rebase).
-- **Build when a change is finished** (global `/after-build` standing authorization) and deliver via
-  `/after-build` — never ask how to transfer. Never `adb install` / `adb uninstall`; 白い熊 installs
-  from `/sdcard/tmp/`. `adb` always unsandboxed.
+- **Build when a change is finished** (global `/after-build` standing authorization). Never
+  `adb install` / `adb uninstall`; 白い熊 installs from `/sdcard/tmp/`. `adb` always unsandboxed.
 - Git, `gh`, Gradle and keystore commands run with the sandbox disabled (writes under `~/git`, `~/.ssh`).
 - Never delete or overwrite a built APK (global rule). `buildFork` refuses to overwrite one.
 - Device: Huawei Mate XT tri-fold — see the global `mate-xt-folded-screen` skill for its geometry quirks.
