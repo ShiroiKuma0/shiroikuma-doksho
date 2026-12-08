@@ -18,7 +18,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.foobnix.android.utils.LOG;
-import com.foobnix.model.AppSP;
 
 import org.json.JSONObject;
 
@@ -29,7 +28,7 @@ import java.net.URI;
  * Where a book opened from another app really is.
  *
  * <p>Librera opens a book it is handed as a real file when it can work out the path, and otherwise
- * copies it into the app's own {@code TempDownloads} — so an edited PDF would be saved into that
+ * copies it into the app's own {@code Opened} directory ({@code TempBook}) — so an edited PDF would be saved into that
  * copy, invisible to everything else. Two fixes, both called from {@code OpenerActivity}:
  * <ul>
  *   <li>{@link #realFile} — more ways to find the real path behind a {@code content://} URI (storage
@@ -194,8 +193,8 @@ public final class DokshoOrigin {
     public static void opened(@NonNull Activity a, @Nullable Uri uri, @NonNull File file) {
         try {
             SharedPreferences.Editor ed = prefs(a).edit();
-            File temp = AppSP.get().getTempDownloadBooks(a.getApplicationContext());
-            boolean copy = file.getAbsolutePath().startsWith(temp.getAbsolutePath() + "/");
+            // upstream 10.2.31: the copy lives in TempBook's directory and goes when the book closes
+            boolean copy = com.foobnix.pdf.info.TempBook.is(file.getAbsolutePath());
             if (!copy || uri == null || !"content".equals(uri.getScheme())) {
                 ed.remove(file.getAbsolutePath()).apply();
                 return;
