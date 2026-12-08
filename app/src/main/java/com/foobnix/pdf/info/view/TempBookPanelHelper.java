@@ -26,6 +26,11 @@ public class TempBookPanelHelper {
         if (panel == null) {
             return;
         }
+        if (AppsConfig.IS_DOKSHO) {
+            // 白い熊 読書: no "Add to Library" offer; a copy's edits go back to its source (SaveOnClose)
+            panel.setVisibility(View.GONE);
+            return;
+        }
         final String path = dc.getCurrentBook() == null ? null : dc.getCurrentBook().getPath();
         panel.setVisibility(TxtUtils.visibleIf(TempBook.isUnsaved(path)));
         if (!TempBook.isUnsaved(path)) {
