@@ -3,11 +3,16 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
-## Unreleased
+## 10.2.31+002 — 2026-12-08
+
+Built on **Librera Reader 10.2.31** (upstream tag `10.2.31`), as 10.2.31+001 — no new upstream changes.
+The app itself is unchanged; this release changes how the fork is numbered and kept.
 
 ### 白い熊 読書
-- Version code is now a plain number of its own (`FORK_VERSION_CODE`), one higher with every build; the build counter starts again at `+000` on every new upstream release.
-- This changelog moved out of upstream's `CHANGELOG.md` into `CHANGELOG-shiroikuma.md`.
+- **Version code of its own.** The version code is now a plain number (`FORK_VERSION_CODE` in `shiroikuma/fork.properties`), one higher with every build and never reset — no longer Librera's code × 10000 + the build counter. This build is `78270002`, so it installs over 10.2.31+001.
+- **Build counter restarts at `+000`** on every new upstream release (was `+001`).
+- **Our changelog has a file of its own**, `CHANGELOG-shiroikuma.md`, one section per release with our changes and upstream's; upstream's `CHANGELOG.md` is back to upstream's text.
+- Sync, commit and release follow the shared rules of all 白い熊 forks; the repository's own build and sync skills are retired.
 
 ## 10.2.31+001 — 2026-12-08
 
