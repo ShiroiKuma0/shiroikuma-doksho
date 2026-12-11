@@ -3,6 +3,30 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## Unreleased
+
+Built on **Librera Reader 10.2.36** (upstream tag `10.2.36`) — every customization of 10.2.31 carried
+over onto the new upstream line.
+
+### 白い熊 読書
+- Rebased onto Librera Reader 10.2.36; upstream's remote-control focus and our Save as pill both run when a book finishes loading, and a pinch in Book mode keeps both upstream's multi-touch guard and our edge pull.
+- Upstream's new WebDAV sync syncs our own data directory; on the server it still uses a directory named `Librera`, the same one a Librera install would use.
+
+### Upstream Librera Reader 10.2.36
+- Search in EPUB books with the HTML+JS engine finds a word that is partly in italics or bold, such as "cata*logue*".
+- Recording the book read aloud can save WAV files again: choose MP3 or WAV in the recording window; MP3 stays the default. A recording can also go into one single file for the whole book.
+- Drawing: widths 1, 2 and 3, each solid or dotted (5 and 8 are gone); dotted rectangles, stars, lines and arrows have solid corners; the line is as thick while you draw it as once it is on the page.
+- With the free pen a tap draws a dot, saved in the PDF like any line; a tap with the other drawing tools no longer shows or hides the panels.
+- Zooming with two fingers in page-by-page mode no longer shows the top and bottom panels when the fingers are lifted.
+- Two-page mode draws both pages correctly again; new two-page icons.
+- Sync with Nextcloud or any WebDAV server, beside Google Drive: books, reading progress, bookmarks, tags and settings; coming back to an open book syncs and turns to the newer position. Google-free builds get the Sync tab with WebDAV only.
+- Android TV: the app can be driven with a remote — focus rings, dialogs that take the focus, a TV launcher entry.
+- A star or tag set while the Library is scanning or refreshing is no longer undone.
+- Library tabs no longer lose a refresh asked for while a list is being read.
+- Importing a legacy JSON backup keeps the book tags, and a part missing from the backup no longer stops the whole import.
+- Book lists and the preferences drawer are left out of Android's content capture: the drawer opens about a second faster.
+- Covers no longer come out blank when an opaque bitmap is reused.
+
 ## 10.2.31+002 — 2026-12-08
 
 Built on **Librera Reader 10.2.31** (upstream tag `10.2.31`), as 10.2.31+001 — no new upstream changes.
