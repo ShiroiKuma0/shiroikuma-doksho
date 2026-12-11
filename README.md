@@ -13,7 +13,7 @@ black-yellow skin, category Export / Import, and headless backup automation — 
 
 Installs **side-by-side** with Librera, Librera PRO and Librera F-Droid (app id `shiroikuma.doksho`).
 
-**📥 Latest release: [`10.2.31+002`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
+**📥 Latest release: [`10.2.36+000`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
 
 </div>
 
@@ -108,7 +108,7 @@ it, so any book on the phone — including ones handed over by a file manager �
 A fork of [Librera Reader](https://github.com/foobnix/LibreraReader) by Ivan Ivanenko (app id
 `shiroikuma.doksho`, so it coexists with the official builds). Every reading feature — PDF, EPUB,
 MOBI/AZW, DjVu, FB2, CBZ/CBR, DOC/DOCX, RTF, OPDS, dictionaries, text-to-speech — is Librera's;
-this fork adds to them. Current base: Librera Reader **10.2.31**. The code remains under the GNU GPL v3.0.
+this fork adds to them. Current base: Librera Reader **10.2.36**. The code remains under the GNU GPL v3.0.
 
 ## Building
 
