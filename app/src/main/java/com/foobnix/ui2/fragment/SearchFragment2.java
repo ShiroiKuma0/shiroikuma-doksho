@@ -359,6 +359,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         // menu, the name of the shelf and its count are drawn in white as on every other
         // theme. The page itself stays black on white.
         styleFilterLineOnTint();
+        if (AppsConfig.IS_DOKSHO) shiroikuma.doksho.filter.LibraryFilters.restyle(getView()); // shiroikuma-doksho: the filter look
 
     }
 
@@ -645,6 +646,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         LocalBroadcastManager.getInstance(getActivity())
                              .registerReceiver(broadcastReceiver, new IntentFilter(BooksService.INTENT_NAME));
 
+        if (AppsConfig.IS_DOKSHO) shiroikuma.doksho.filter.LibraryFilters.install(this, view); // shiroikuma-doksho: the filter look
         return view;
 
     }
@@ -864,6 +866,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
                 // Not allowed to read storage yet: what the library knows of it cannot be opened
                 ExtUtils.removeUnreadable(searchBy);
             }
+            if (AppsConfig.IS_DOKSHO) searchBy = shiroikuma.doksho.filter.LibraryFilters.narrow(searchBy, txt); // shiroikuma-doksho: by format
 
             List<String> result = new ArrayList<String>();
             boolean byGenre = txt.startsWith(SEARCH_IN.GENRE.getDotPrefix());
@@ -1115,6 +1118,7 @@ public class SearchFragment2 extends UIFragment<FileMeta> {
         if (!(scanListing && BooksService.isRunning)) {
             showBookCount();
         }
+        if (AppsConfig.IS_DOKSHO) shiroikuma.doksho.filter.LibraryFilters.shown(this, items); // shiroikuma-doksho: the filter look
 
     }
 
