@@ -3,6 +3,32 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## Unreleased
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`; upstream's version literal in the tree is
+still `10.3.0`, so the build is named `10.3.0+NNN`) — every customization of 10.2.36 carried over.
+
+### 白い熊 読書
+- Rebased onto Librera Reader 10.3.1; upstream's new test-device list and our `doksho` flags (`IS_FDROID`, `IS_DOKSHO`, `IS_RAR`) now stand side by side in `AppsConfig`.
+
+### Upstream Librera Reader 10.3.1
+- Annotations can be edited and shared from the bookmarks and annotations list.
+- Reading aloud: a new voice picker chooses the speech engine, the language and the voice inside the app; the old links to engines in the Play Store are gone.
+- ODT files open again, through a new converter to EPUB that replaces the old OpenDocument library.
+- Book mode: rotated, half and cropped pages are drawn sharper.
+- Book mode: "Ignore touching annotations" is honoured, as in Scroll mode — taps go through drawings and notes, links still work.
+- Draggable dialogs stay clear of the status bar, the navigation bar and a cutout, so their title and close button can always be tapped.
+- The app starts faster on a big library: missing books are found one directory at a time, several at once.
+- A book opened from a storage provider is copied off the main thread to a copy that keeps its path, so the app no longer hangs and progress is kept; a directory handed over by the system picker keeps whatever access it was granted; deleting a directory of books no longer freezes the app.
+- A damaged settings, progress or bookmarks file is copied aside and read as far as it is whole, instead of being treated as empty and overwritten.
+- Removing bookmarks works reliably again.
+- Musician mode is no longer offered in the reading-mode menu.
+- Fixes to EPUB formatting (foliate-js engine), FB2 notes, and footnotes in DOCX and RTF files.
+- The fast-scroll bar of the lists keeps clear of the bars.
+- Fireside Folio added to the built-in OPDS catalogues.
+- The Android TV launcher entry is removed.
+- Every release build runs Android's fatal lint checks; Gradle 9.9.4 and updated libraries.
+
 ## 10.2.36+000 — 2026-12-11
 
 Built on **Librera Reader 10.2.36** (upstream tag `10.2.36`) — every customization of 10.2.31 carried
