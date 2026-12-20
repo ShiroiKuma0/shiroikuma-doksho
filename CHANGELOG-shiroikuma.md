@@ -3,6 +3,16 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## 10.3.1+000 — 2026-12-20
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.0+001 — now also named after it.
+
+### 白い熊 読書
+- **The version is named after the upstream release tag the build is based on** (白い熊, 2026-12-20): `10.3.1+000` instead of `10.3.0+NNN`. The name came from upstream’s `FDroidVersionNumber`, which at tag `10.3.1` still said `10.3.0`, so 白い熊 確得 reported 10.3.1 as an update the fork already had. `shiroikuma/fork.gradle` now takes the bare release tag the `master` branch sits on, and the build counter starts again at `+000` by itself whenever that tag changes (`BUILD_BASE` in `shiroikuma/fork.properties`). The code is that of 10.3.0+001; the version code keeps rising, so it installs over it.
+
+### Upstream Librera Reader 10.3.1
+- No new upstream changes: the same base as 10.3.0+000 and 10.3.0+001.
+
 ## 10.3.0+001 — 2026-12-20
 
 Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.0+000.
