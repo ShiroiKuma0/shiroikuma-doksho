@@ -3,6 +3,20 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## 10.3.0+001 — 2026-12-20
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.0+000.
+
+### 白い熊 読書
+- **Library: the filter look** of the black-yellow skill (the comparison picture of 2026-12-20, 1.2 and 1.3). The search field shows the count “**found** / total” inside it, a ✕ beside the count that clears every filter, and a ⋮ that now holds the view modes (list, compact, grid, cover, by author, genre, series, keywords, language, tags, publisher, year) and “Update library” — the sync and list/grid buttons beside the field are gone. The field’s own ✕ empties the words and keeps what the search looks in.
+- Under the field, a **share bar** of the library by format (EPUB green, PDF heavy blue, DjVu orange, FB2 light blue, MOBI / AZW rose, CBZ / CBR violet, the rest yellow): a tap on a segment shows only that format, a tap on the chosen one shows them all again; held, a segment says its format and how many books it has.
+- The **filter row**: what is on as tokens with a ✕ (the chosen format, what the search looks in, a sort order other than newest first); while nothing is on, the pinned filters as thin chips. At the right, the fold button with the number of things that are on.
+- The **fold-under** opens in place under the row: Format (with counts), Search in (title and path, author, series, genre, tags, keywords, language, year, publisher — Librera’s `@author …` prefixes as chips) and Sort by (tap the chosen order again to turn it round). One line per group or every chip in view (“All” / “Less”), “Clear”, a line of help. It stays open until folded, also after the app is closed, and scrolls away with the list. Chips are held and carried to reorder them in their line, up into the row to pin them, back down to unpin them; the drag starts with a short vibration. Held and let go, a chip says what it does.
+- UI page: a new section **Filters** (green) — 20 colour roles and 16 measures of the look, with a live preview; **Reset filter order** in Maintenance. The chosen format, the order and the pins travel in the export’s “ui” category. Every new string in English and Japanese.
+
+### Upstream Librera Reader 10.3.1
+- No new upstream changes: the same base as 10.3.0+000.
+
 ## 10.3.0+000 — 2026-12-20
 
 Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`; upstream's version literal in the tree is

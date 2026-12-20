@@ -13,7 +13,7 @@ black-yellow skin, category Export / Import, and headless backup automation — 
 
 Installs **side-by-side** with Librera, Librera PRO and Librera F-Droid (app id `shiroikuma.doksho`).
 
-**📥 Latest release: [`10.3.0+000`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
+**📥 Latest release: [`10.3.0+001`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
 
 </div>
 
@@ -59,6 +59,17 @@ long flick rolls through page after page without stopping. Black around and betw
 of Librera's light grey. Zoomed in, a sideways swipe pans only as far as the page's own edges. Prefer
 Paged? There, up / down scrolls to the page's edge and pulling on turns the page, and a zoomed page
 pans sideways instead of flipping.
+
+---
+
+## 🔎 A library you narrow at a glance
+
+The Library tab counts as you type — “**3** / 412” inside the search field — and a thin bar under it
+shows the whole library by format, EPUB green, PDF blue, DjVu orange: tap a segment and only that
+format remains. What is on stands in one row as tokens with a ✕; the fold button opens the filters in
+place under it — format with counts, what the search looks in (author, series, genre, tags, …) and the
+sort order — while the list stays usable beneath. Hold a chip and carry it to reorder it, or up into
+the row to keep it at hand.
 
 ---
 
