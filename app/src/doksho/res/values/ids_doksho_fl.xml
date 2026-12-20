@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: the filter look of the Library tab (shiroikuma.doksho.filter). -->
+<resources>
+    <item name="doksho_fl_head" type="id" />
+    <item name="doksho_fl_tag_pin" type="id" />
+    <item name="doksho_fl_tag_chip" type="id" />
+    <item name="doksho_fl_tag_group" type="id" />
+</resources>

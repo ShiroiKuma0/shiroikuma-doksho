@@ -119,6 +119,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
             new Sec("dialogs", R.string.doksho_ui_sec_dialogs, R.drawable.glyphicons_151_square_edit, DokshoTheme.Sec.REACH),
             new Sec("switches", R.string.doksho_ui_sec_switches, R.drawable.glyphicons_194_circle_empty_check, DokshoTheme.Sec.CONTROLS),
             new Sec("menus", R.string.doksho_ui_sec_menus, R.drawable.glyphicons_600_menu, DokshoTheme.Sec.REACH),
+            new Sec("filters", R.string.doksho_ui_sec_filters, R.drawable.doksho_fl_filter, DokshoTheme.Sec.CONTROLS),
             new Sec("reading", R.string.doksho_ui_sec_reading, R.drawable.glyphicons_589_book_open, DokshoTheme.Sec.BASE),
             new Sec("toasts", R.string.doksho_ui_sec_toasts, R.drawable.glyphicons_636_circle_info, DokshoTheme.Sec.FLASH),
             new Sec("page", R.string.doksho_ui_sec_page, R.drawable.glyphicons_137_cogwheel, DokshoTheme.Sec.BASE),
@@ -169,6 +170,16 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
                 {DokshoUi.C_SEC_FLASH, R.string.doksho_ui_c_sec_flash},
                 {DokshoUi.C_PAGE_SURROUND, R.string.doksho_ui_c_page_surround}, {DokshoUi.C_SEL_HANDLE, R.string.doksho_ui_c_sel_handle},
                 {DokshoUi.C_NIGHT_TEXT, R.string.doksho_ui_c_night_text}, {DokshoUi.C_NIGHT_BG, R.string.doksho_ui_c_night_bg},
+                {DokshoUi.C_FL_FIELD_FRAME, R.string.doksho_fl_c_field_frame}, {DokshoUi.C_FL_FIELD_TEXT, R.string.doksho_fl_c_field_text},
+                {DokshoUi.C_FL_FIELD_HINT, R.string.doksho_fl_c_field_hint}, {DokshoUi.C_FL_COUNT_FOUND, R.string.doksho_fl_c_count_found},
+                {DokshoUi.C_FL_COUNT_TOTAL, R.string.doksho_fl_c_count_total}, {DokshoUi.C_FL_CLEAR_ALL, R.string.doksho_fl_c_clear_all},
+                {DokshoUi.C_FL_BASE, R.string.doksho_fl_c_base}, {DokshoUi.C_FL_BADGE_GROUND, R.string.doksho_fl_c_badge_ground},
+                {DokshoUi.C_FL_BADGE_TEXT, R.string.doksho_fl_c_badge_text}, {DokshoUi.C_FL_PANEL_FRAME, R.string.doksho_fl_c_panel_frame},
+                {DokshoUi.C_FL_PANEL_GROUND, R.string.doksho_fl_c_panel_ground}, {DokshoUi.C_FL_HELP, R.string.doksho_fl_c_help},
+                {DokshoUi.C_FL_DROP_MARK, R.string.doksho_fl_c_drop_mark}, {DokshoUi.C_FL_GREEN, R.string.doksho_fl_c_green},
+                {DokshoUi.C_FL_RED, R.string.doksho_fl_c_red}, {DokshoUi.C_FL_ORANGE, R.string.doksho_fl_c_orange},
+                {DokshoUi.C_FL_BLUE, R.string.doksho_fl_c_blue}, {DokshoUi.C_FL_LIGHT_BLUE, R.string.doksho_fl_c_light_blue},
+                {DokshoUi.C_FL_ROSE, R.string.doksho_fl_c_rose}, {DokshoUi.C_FL_VIOLET, R.string.doksho_fl_c_violet},
         };
         for (Object[] row : t) ROLE_TITLES.put((String) row[0], (Integer) row[1]);
     }
@@ -434,6 +445,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
             case "dialogs": sectionDialogs(); break;
             case "switches": sectionSwitches(); break;
             case "menus": sectionMenus(); break;
+            case "filters": sectionFilters(); break;
             case "reading": sectionReading(); break;
             case "toasts": sectionToasts(); break;
             case "page": sectionPage(); break;
@@ -659,6 +671,66 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
                 DokshoUi.C_ROLE_SHARE, DokshoUi.C_ROLE_BLOCK, DokshoUi.C_ROLE_DELETE);
     }
 
+    // ---- Filters (the filter look, shiroikuma.doksho.filter) ---------------------------------------
+
+    private void sectionFilters() {
+        sub(getString(R.string.doksho_fl_sub_colours));
+        roles(DokshoUi.C_FL_FIELD_FRAME, DokshoUi.C_FL_FIELD_TEXT, DokshoUi.C_FL_FIELD_HINT, DokshoUi.C_FL_COUNT_FOUND,
+                DokshoUi.C_FL_COUNT_TOTAL, DokshoUi.C_FL_CLEAR_ALL, DokshoUi.C_FL_BASE, DokshoUi.C_FL_BADGE_GROUND,
+                DokshoUi.C_FL_BADGE_TEXT, DokshoUi.C_FL_PANEL_FRAME, DokshoUi.C_FL_PANEL_GROUND, DokshoUi.C_FL_HELP,
+                DokshoUi.C_FL_DROP_MARK);
+        sub(getString(R.string.doksho_fl_sub_meaning));
+        roles(DokshoUi.C_FL_GREEN, DokshoUi.C_FL_RED, DokshoUi.C_FL_ORANGE, DokshoUi.C_FL_BLUE, DokshoUi.C_FL_LIGHT_BLUE,
+                DokshoUi.C_FL_ROSE, DokshoUi.C_FL_VIOLET);
+        sub(getString(R.string.doksho_fl_sub_measures));
+        for (final shiroikuma.doksho.filter.FilterStyle.Measure m : shiroikuma.doksho.filter.FilterStyle.MEASURES) {
+            slider(m.labelRes, m.key, Math.round(m.min * 100), Math.round(m.max * 100), Math.round(m.step * 100),
+                    v -> measureLabel(v, m.unit), null);
+        }
+        preview(filterPreview());
+    }
+
+    private String measureLabel(int hundredths, String unit) {
+        float v = hundredths / 100f;
+        String n = v == Math.round(v) ? String.valueOf(Math.round(v))
+                : String.format(Locale.ROOT, "%.2f", v).replaceAll("0+$", "");
+        return "%".equals(unit) ? n + " %" : n + " " + unit;
+    }
+
+    /** The head as the Library tab draws it, with a few made-up formats: EPUB chosen, sorted by title. */
+    private View filterPreview() {
+        shiroikuma.doksho.filter.FilterHead head = new shiroikuma.doksho.filter.FilterHead(this, "preview");
+        head.setTag(DokshoViews.NO_SKIN);
+        head.useOwnField(R.string.doksho_fl_preview_hint);
+        shiroikuma.doksho.filter.FilterModel m = new shiroikuma.doksho.filter.FilterModel();
+        m.states.add(new shiroikuma.doksho.filter.FilterModel.State("epub", "EPUB", R.drawable.doksho_fl_book,
+                DokshoUi.i(DokshoUi.C_FL_GREEN), 210));
+        m.states.add(new shiroikuma.doksho.filter.FilterModel.State("pdf", "PDF", R.drawable.doksho_fl_book,
+                DokshoUi.i(DokshoUi.C_FL_BLUE), 140));
+        m.states.add(new shiroikuma.doksho.filter.FilterModel.State("djvu", "DJVU", R.drawable.doksho_fl_book,
+                DokshoUi.i(DokshoUi.C_FL_ORANGE), 30));
+        m.chosenState = "epub";
+        m.allColor = DokshoUi.i(DokshoUi.C_FL_BASE);
+        m.found = 3;
+        m.total = 380;
+        m.queryOn = true;
+        shiroikuma.doksho.filter.FilterModel.Group sort = new shiroikuma.doksho.filter.FilterModel.Group("sort",
+                getString(R.string.doksho_fl_group_sort), R.drawable.glyphicons_476_sort_attributes,
+                DokshoUi.i(DokshoUi.C_FL_BASE));
+        sort.sort = true;
+        sort.defaultChip = "data";
+        sort.add(new shiroikuma.doksho.filter.FilterModel.Chip("data", getString(R.string.by_date),
+                R.drawable.glyphicons_476_sort_attributes, DokshoUi.i(DokshoUi.C_FL_BASE)));
+        shiroikuma.doksho.filter.FilterModel.Chip title = new shiroikuma.doksho.filter.FilterModel.Chip("title",
+                getString(R.string.by_title), R.drawable.glyphicons_476_sort_attributes, DokshoUi.i(DokshoUi.C_FL_BASE)).on(true);
+        title.tokenLabel = getString(R.string.by_title) + " ↑";
+        title.chipLabel = title.tokenLabel;
+        sort.add(title);
+        m.groups.add(sort);
+        head.setModel(m);
+        return head;
+    }
+
     // ---- Toasts -------------------------------------------------------------------------------------
 
     private void sectionToasts() {
@@ -698,6 +770,13 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
                 getString(R.string.doksho_ui_reset_order), getString(R.string.doksho_ui_reset_order_desc), false, false,
                 v -> {
                     DokshoUi.set(DokshoUi.PAGE_ORDER, "");
+                    rebuild();
+                });
+        actionRow(IND_L1, R.drawable.doksho_fl_filter, DokshoTheme.Role.VIEW,
+                getString(R.string.doksho_fl_reset_order), getString(R.string.doksho_fl_reset_order_desc), false, false,
+                v -> {
+                    shiroikuma.doksho.filter.FilterLookPrefs.resetOrder(this);
+                    DokshoViews.toast(this, getString(R.string.doksho_fl_reset_order_done));
                     rebuild();
                 });
         actionRow(IND_L1, R.drawable.glyphicons_809_drop_plus, DokshoTheme.Role.DELETE,

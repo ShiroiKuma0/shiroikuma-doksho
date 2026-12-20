@@ -138,6 +138,10 @@ Keep it a **small, legible layer** so rebases stay cheap:
   - `pdf/info/view/MyPopupMenu.java` — upstream 10.2's rows with choices / a slider on them go through
     `DokshoMenus.decorateChoices` / `decorateSeek` / `seekTint` (outlined chips, thick frame on the chosen
     one); a label row is decorated as a title.
+  - `ui2/fragment/SearchFragment2.java` — the filter look of the Library tab (`shiroikuma/doksho/filter/`,
+    black-yellow skill “Filters”, 白い熊 2026-12-20): four one-line hooks to `LibraryFilters` — `install`
+    (end of `onCreateView`), `restyle` (end of `onTintChanged`), `narrow` (in `prepareLibrary`, after
+    `removeUnreadable`: format counts and the chosen format), `shown` (end of `populateDataInUI`).
   - `README.md` — ours (upstream edits theirs every release: on a rebase conflict keep ours).
   - `.gitignore` — our block at the end.
 

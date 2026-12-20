@@ -111,6 +111,29 @@ public final class DokshoUi {
     public static final String C_ROLE_BLOCK = "c_role_block";
     public static final String C_ROLE_DELETE = "c_role_delete";
 
+    /** The filter look (shiroikuma.doksho.filter.FilterStyle): the field, count, row, badge, fold-under and the meaning colours. */
+    public static final String C_FL_FIELD_FRAME = "c_fl_field_frame";
+    public static final String C_FL_FIELD_TEXT = "c_fl_field_text";
+    public static final String C_FL_FIELD_HINT = "c_fl_field_hint";
+    public static final String C_FL_COUNT_FOUND = "c_fl_count_found";
+    public static final String C_FL_COUNT_TOTAL = "c_fl_count_total";
+    public static final String C_FL_CLEAR_ALL = "c_fl_clear_all";
+    public static final String C_FL_BASE = "c_fl_base";
+    public static final String C_FL_BADGE_GROUND = "c_fl_badge_ground";
+    public static final String C_FL_BADGE_TEXT = "c_fl_badge_text";
+    public static final String C_FL_PANEL_FRAME = "c_fl_panel_frame";
+    public static final String C_FL_PANEL_GROUND = "c_fl_panel_ground";
+    public static final String C_FL_HELP = "c_fl_help";
+    public static final String C_FL_DROP_MARK = "c_fl_drop_mark";
+    public static final String C_FL_GREEN = "c_fl_green";
+    public static final String C_FL_RED = "c_fl_red";
+    public static final String C_FL_ORANGE = "c_fl_orange";
+    public static final String C_FL_BLUE = "c_fl_blue";
+    public static final String C_FL_LIGHT_BLUE = "c_fl_light_blue";
+    public static final String C_FL_ROSE = "c_fl_rose";
+    public static final String C_FL_VIOLET = "c_fl_violet";
+    public static final int VIOLET = 0xFFB070FF;
+
     /** The UI page's section order and the sections left open (comma lists of section keys). */
     public static final String PAGE_ORDER = "page_order";
     public static final String PAGE_OPEN = "page_open";
@@ -294,6 +317,30 @@ public final class DokshoUi {
         ALL.add(new Setting(C_SEC_WARNING, RED));
         ALL.add(new Setting(C_SEC_FLASH, ROSE));
         ALL.add(new Setting(C_SEL_HANDLE, HANDLE_DEFAULT));
+        // the filter look — each follows the role it is drawn like until it is set by itself
+        ALL.add(new Setting(C_FL_FIELD_FRAME, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_FIELD_TEXT, of(C_FIELD_TEXT)));
+        ALL.add(new Setting(C_FL_FIELD_HINT, of(C_FIELD_HINT)));
+        ALL.add(new Setting(C_FL_COUNT_FOUND, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_COUNT_TOTAL, of(C_TEXT2)));
+        ALL.add(new Setting(C_FL_CLEAR_ALL, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_BASE, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_BADGE_GROUND, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_BADGE_TEXT, of(C_BG)));
+        ALL.add(new Setting(C_FL_PANEL_FRAME, of(C_BOX_BORDER)));
+        ALL.add(new Setting(C_FL_PANEL_GROUND, of(C_BG)));
+        ALL.add(new Setting(C_FL_HELP, of(C_TEXT2)));
+        ALL.add(new Setting(C_FL_DROP_MARK, of(C_ACCENT)));
+        ALL.add(new Setting(C_FL_GREEN, GREEN));
+        ALL.add(new Setting(C_FL_RED, RED));
+        ALL.add(new Setting(C_FL_ORANGE, ORANGE));
+        ALL.add(new Setting(C_FL_BLUE, BLUE_DEEP));
+        ALL.add(new Setting(C_FL_LIGHT_BLUE, BLUE_SKY));
+        ALL.add(new Setting(C_FL_ROSE, ROSE));
+        ALL.add(new Setting(C_FL_VIOLET, VIOLET));
+        for (shiroikuma.doksho.filter.FilterStyle.Measure m : shiroikuma.doksho.filter.FilterStyle.MEASURES) {
+            ALL.add(new Setting(m.key, m.stored()));
+        }
 
         ALL.add(new Setting(PAGE_ORDER, ""));
         ALL.add(new Setting(PAGE_OPEN, ""));
@@ -453,6 +500,7 @@ public final class DokshoUi {
     public static void reset() {
         SharedPreferences.Editor e = sp().edit();
         for (Setting s : ALL) e.remove(s.key);
+        shiroikuma.doksho.filter.FilterLookPrefs.clearAll(e, sp());
         e.commit();
         changed();
     }
