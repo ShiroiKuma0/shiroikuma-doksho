@@ -50,9 +50,13 @@ shiroikuma/build-mupdf.sh             # native lib → app/src/main/jniLibs/arm6
 ./gradlew buildFork < /dev/null       # signed APK → ~/tmp/shiroikuma-doksho_<version>_arm64-v8a.apk, raises the counter and version code
 ```
 
-- **Version:** `versionName = "<FDroidVersionNumber>+<BUILD_NUMBER padded to 3>"`; `versionCode` is the
-  plain `FORK_VERSION_CODE`. Both live in **`shiroikuma/fork.properties`** and are raised by every
-  `buildFork`; the counter starts again at `+000` on a new upstream tag, the code is never reset.
+- **Version:** `versionName = "<upstream release tag on master>+<BUILD_NUMBER padded to 3>"` — the bare
+  `X.Y.Z` tag the fork is built on (`git describe --tags --exact-match --exclude '*+*' master`), **not**
+  upstream's `FDroidVersionNumber` literal, which can lag its tag (at `10.3.1` it said `10.3.0`, and
+  白い熊 確得 saw a false update; 白い熊 2026-12-20). `versionCode` is the plain `FORK_VERSION_CODE`. Both
+  live in **`shiroikuma/fork.properties`** and are raised by every `buildFork`; the counter starts again
+  at `+000` by itself when the tag differs from `BUILD_BASE` (the tag of the last build), the code is
+  never reset.
 - APK: `~/tmp/shiroikuma-doksho_<versionName>_arm64-v8a.apk`.
 
 ## The fork layer — where our changes live
