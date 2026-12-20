@@ -3,7 +3,7 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
-## Unreleased
+## 10.3.0+000 — 2026-12-20
 
 Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`; upstream's version literal in the tree is
 still `10.3.0`, so the build is named `10.3.0+NNN`) — every customization of 10.2.36 carried over.
