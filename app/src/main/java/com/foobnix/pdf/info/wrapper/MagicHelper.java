@@ -179,6 +179,9 @@ public class MagicHelper {
     }
 
     public static boolean isNeedBookBackgroundImage() {
+        if (shiroikuma.doksho.DokshoNight.plainPaper()) {
+            return false; // shiroikuma-doksho: the night paper is its colour alone, no paper picture over it
+        }
         return (!AppState.get().isDayNotInvert && AppState.get().isUseBGImageNight) || (AppState.get().isDayNotInvert && AppState.get().isUseBGImageDay);
     }
 

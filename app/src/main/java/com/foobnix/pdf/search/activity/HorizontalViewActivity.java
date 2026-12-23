@@ -729,6 +729,11 @@ public class HorizontalViewActivity extends AdsFragmentActivity implements OpenB
                 v -> DragingDialogs.dialogContrastAndBrigtness(anchor, dc, reloadDocBrigntness, reloadDoc));
 
         dayNightButton.setImageResource(!AppState.get().isDayNotInvert ? R.drawable.glyphicons_232_sun : R.drawable.glyphicons_231_moon);
+        shiroikuma.doksho.DokshoNightButton.install(dayNightButton, () -> { // 白い熊 読書: black-yellow night mode
+            if (dc == null) return;
+            nullAdapter();
+            dc.restartActivity();
+        });
 
         moveCenter.setOnClickListener(new OnClickListener() {
 

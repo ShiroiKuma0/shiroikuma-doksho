@@ -262,6 +262,9 @@ public class MuPdfPage extends AbstractCodecPage {
 
                 if (AppState.get().isCustomizeBgAndColors || shiroikuma.doksho.DokshoNight.active()) {
                     renderPageSafe(muPdfDocument, pageHandle, mRect, ctm, bufferarray, -1, -1, -1);
+                    if (shiroikuma.doksho.DokshoNight.blackYellow()) {
+                        shiroikuma.doksho.DokshoNight.levels(dokshoLevels()); // shiroikuma-doksho: this page's paper and print
+                    }
                     MagicHelper.udpateColorsMagic(bufferarray);
                 } else {
                     int color = MagicHelper.getBgColor();
@@ -302,6 +305,17 @@ public class MuPdfPage extends AbstractCodecPage {
         } finally {
             TempHolder.lock.unlock();
         }
+    }
+
+    /** shiroikuma-doksho: the page's levels for the black-yellow night mode, measured once on a small render. */
+    private int dokshoLevels() {
+        Integer known = shiroikuma.doksho.DokshoNight.levelsOf(pageNumber);
+        if (known != null) return known;
+        float k = shiroikuma.doksho.DokshoNight.MEASURE_SIDE / Math.max(1f, Math.max(pageBounds.width(), pageBounds.height()));
+        int w = Math.max(1, Math.round(pageBounds.width() * k)), h = Math.max(1, Math.round(pageBounds.height() * k));
+        int[] small = new int[w * h];
+        renderPageSafe(muPdfDocument, pageHandle, new int[]{0, 0, w, h}, calculateFz(w, h, new RectF(0, 0, 1f, 1f)), small, -1, -1, -1);
+        return shiroikuma.doksho.DokshoNight.measured(pageNumber, small);
     }
 
     //private static native boolean renderPageSafeBitmap(long dochandle, long pagehandle, int[] viewboxarray, float[] matrixarray, Bitmap bitmap);

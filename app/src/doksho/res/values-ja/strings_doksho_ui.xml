@@ -157,6 +157,12 @@
     <string name="doksho_ui_c_night_bg">夜の紙（白い紙の色）</string>
     <string name="doksho_ui_night_strength">二色化の強さ</string>
     <string name="doksho_ui_night_off">オフ（Librera 本来の表示）</string>
+    <string name="doksho_night_by">黒と黄の夜間モード</string>
+    <string name="doksho_ui_night_by_desc">ページごとに紙と文字の濃さを測ってから二色化する夜間モードです。灰色の紙も夜の紙の色に、灰色の文字も夜のインクの色になります。読書画面のツールバーにある「月のあるページ」のアイコンでも切り替えられます。</string>
+    <string name="doksho_ui_night_sun_button">ツールバーに Librera の太陽／月のボタンを表示</string>
+    <string name="doksho_ui_night_sun_button_desc">オフ：読書画面のツールバーには黒と黄の夜間モードのアイコンだけがあり、昼とこのモードを切り替えます。オン：Librera のボタンが隣に戻り、昼と夜を切り替えます。アイコンは通常の夜間モードと黒と黄の夜間モードを切り替えます。</string>
+    <string name="doksho_ui_paper_picture">ブックモード：Librera の紙の画像</string>
+    <string name="doksho_ui_paper_picture_desc">Librera はブックモードのすべてのページに、むらのある紙の画像を重ねます。オフ：昼間もページ本来の色で表示します。オン：画像を重ねます。ただし夜間モード（二色化、黒と黄）では夜の紙の色のままです。</string>
 
     <!-- maintenance -->
     <string name="doksho_ui_reset_order">区分の並び順を元に戻す</string>

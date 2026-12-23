@@ -163,6 +163,12 @@
     <string name="doksho_ui_c_night_bg">Night paper (what white paper becomes)</string>
     <string name="doksho_ui_night_strength">Duotone strength</string>
     <string name="doksho_ui_night_off">off — Librera\'s own</string>
+    <string name="doksho_night_by">Black-yellow night mode</string>
+    <string name="doksho_ui_night_by_desc">The night mode with every page\'s own paper and print measured first: grey paper turns into pure night paper, grey print into full night ink. Also switched by the page-with-a-moon icon of the reader\'s toolbar.</string>
+    <string name="doksho_ui_night_sun_button">Librera\'s sun / moon button in the toolbar</string>
+    <string name="doksho_ui_night_sun_button_desc">Off: the reader\'s toolbar has the black-yellow night mode icon alone, which switches between day and that mode. On: Librera\'s button is back beside it and switches day and night; the icon then switches between the plain and the black-yellow night mode.</string>
+    <string name="doksho_ui_paper_picture">Book mode: Librera\'s paper picture</string>
+    <string name="doksho_ui_paper_picture_desc">Librera lays a picture of mottled paper over every page of Book mode. Off: the page has its own colours, by day too. On: the picture is back, except in our night modes, where the night paper stays its colour.</string>
     <string name="doksho_ui_night_sample" translatable="false">吾輩は猫である Aa 123</string>
 
     <!-- maintenance -->

@@ -175,6 +175,17 @@ public class DjvuPage extends AbstractCodecPage {
                 MagicHelper.applyQuickContrastAndBrightness(buffer, width, height);
             }
 
+            if (shiroikuma.doksho.DokshoNight.blackYellow()) { // shiroikuma-doksho: this page's paper and print
+                Integer lv = shiroikuma.doksho.DokshoNight.levelsOf(pageNo);
+                if (lv == null) {
+                    float k = shiroikuma.doksho.DokshoNight.MEASURE_SIDE / Math.max(1f, Math.max(w, h));
+                    int sw = Math.max(1, Math.round(w * k)), sh = Math.max(1, Math.round(h * k));
+                    int[] small = new int[sw * sh];
+                    renderPageWrapper(contextHandle, sw, sh, 0f, 0f, 1f, 1f, small, renderMode);
+                    lv = shiroikuma.doksho.DokshoNight.measured(pageNo, small);
+                }
+                shiroikuma.doksho.DokshoNight.levels(lv);
+            }
             // if (AppState.get().isCustomizeBgAndColors) {
             MagicHelper.udpateColorsMagic(buffer);
             // }
