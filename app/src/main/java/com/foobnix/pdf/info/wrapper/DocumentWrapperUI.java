@@ -1258,6 +1258,7 @@ public class DocumentWrapperUI {
         ImageView brightness = (ImageView) a.findViewById(R.id.brightness);
         brightness.setOnClickListener(onSun);
         brightness.setImageResource(!AppState.get().isDayNotInvert ? R.drawable.glyphicons_232_sun : R.drawable.glyphicons_231_moon);
+        shiroikuma.doksho.DokshoNightButton.install(brightness, dc::restartWithAnnotationsSaved); // 白い熊 読書: black-yellow night mode
 
         // if (Dips.isEInk(dc.getActivity())) {
         // brightness.setVisibility(View.GONE);

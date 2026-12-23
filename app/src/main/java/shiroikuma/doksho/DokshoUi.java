@@ -155,6 +155,9 @@ public final class DokshoUi {
     public static final String C_NIGHT_TEXT = "c_night_text";
     public static final String C_NIGHT_BG = "c_night_bg";
     public static final String NIGHT_STRENGTH = "night_strength"; // percent, 0 = Librera's own
+    public static final String NIGHT_SUN_BUTTON = "night_sun_button"; // Librera's sun / moon button in the reader's toolbar
+    public static final String PAPER_PICTURE = "paper_picture"; // Librera's paper picture over the pages of Book mode
+    public static final String NIGHT_BY = "night_by"; // the black-yellow night mode: full duotone, page levels
 
     /** Reading (DokshoPaging): the colour around the page, and book mode's edge scrolling. */
     public static final String C_PAGE_SURROUND = "c_page_surround";
@@ -361,6 +364,9 @@ public final class DokshoUi {
         ALL.add(new Setting(C_NIGHT_TEXT, YELLOW));
         ALL.add(new Setting(C_NIGHT_BG, BLACK));
         ALL.add(new Setting(NIGHT_STRENGTH, 100));
+        ALL.add(new Setting(NIGHT_BY, false));
+        ALL.add(new Setting(NIGHT_SUN_BUTTON, false));
+        ALL.add(new Setting(PAPER_PICTURE, false));
 
         ALL.add(new Setting(C_PAGE_SURROUND, BLACK));
         ALL.add(new Setting(EDGE_PAGING, true));

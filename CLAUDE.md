@@ -198,6 +198,18 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   `getTextColor`/`getBgColor`), `MuPdfPage.render` (render un-inverted, then recolour),
   `RawBitmap.invert` (no second inversion), `ImageExtractor.proccessOtherPage` (covers exempt via
   `coverBegin/End`). Page section: Reading → Night mode.
+  `MagicHelper.isNeedBookBackgroundImage` answers false (`DokshoNight.plainPaper`) unless
+  `DokshoUi.PAPER_PICTURE` (Reading → Page, off by default; 白い熊 2026-12-23) asks for Librera's paper
+  picture — and still while either night mode of ours is on: it greyed the night paper in Book mode.
+  **Black-yellow night mode** (`DokshoUi.NIGHT_BY`, 白い熊 2026-12-23): the duotone at full strength with
+  each page's own levels first — `DokshoNight.measure` finds the paper (the tallest narrow peak of the
+  brightness histogram → white point) and the darkest print (black point) on a 256 px render of the
+  whole page, cached per book and page; a page without paper takes the book's last good levels. Hooks:
+  `MuPdfPage.render` (`dokshoLevels`), `DjvuPage.renderBitmap`. Its toolbar icon (`DokshoNightButton`,
+  `doksho_night_by.xml`) is added in code right after the sun / moon button: `DocumentWrapperUI`
+  (`brightness`), `HorizontalViewActivity` (`dayNightButton`) — one line each, upstream's layouts untouched. It hides the sun / moon button unless
+  `DokshoUi.NIGHT_SUN_BUTTON` keeps it (off by default, 白い熊 2026-12-23): alone, the icon switches day ↔
+  black-yellow; beside the sun / moon button, plain night ↔ black-yellow.
 - **`DokshoPaging`** — book mode as 白い熊 reads a PDF: the page never leaves the screen (pans
   clamped to its edges, flings too); zoomed wider than the screen, a sideways swipe pans instead of
   flipping (`CustomViewPager.onInterceptTouchEvent` yields); a vertical pull past the top / bottom edge

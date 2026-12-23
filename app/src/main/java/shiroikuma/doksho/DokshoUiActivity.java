@@ -844,11 +844,20 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         Switch scrollEdges = toggle(DokshoUi.b(DokshoUi.SCROLL_EDGES), on -> DokshoUi.set(DokshoUi.SCROLL_EDGES, on));
         itemRow(IND_L2, R.drawable.glyphicons_216_fullscreen, DokshoTheme.Role.VIEW, getString(R.string.doksho_ui_scroll_edges),
                 getString(R.string.doksho_ui_scroll_edges_desc), true, scrollEdges, v -> scrollEdges.toggle());
+        Switch paperPicture = toggle(DokshoUi.b(DokshoUi.PAPER_PICTURE), on -> DokshoUi.set(DokshoUi.PAPER_PICTURE, on));
+        itemRow(IND_L2, R.drawable.glyphicons_37_file, DokshoTheme.Role.VIEW, getString(R.string.doksho_ui_paper_picture),
+                getString(R.string.doksho_ui_paper_picture_desc), true, paperPicture, v -> paperPicture.toggle());
         sub(getString(R.string.doksho_ui_sub_night));
         roles(DokshoUi.C_NIGHT_TEXT, DokshoUi.C_NIGHT_BG);
         final ImageView[] pv = new ImageView[1];
         slider(R.string.doksho_ui_night_strength, DokshoUi.NIGHT_STRENGTH, 0, 100, 5,
                 v -> v == 0 ? getString(R.string.doksho_ui_night_off) : v + " %", () -> nightSample(pv[0]));
+        Switch nightBy = toggle(DokshoUi.b(DokshoUi.NIGHT_BY), on -> DokshoUi.set(DokshoUi.NIGHT_BY, on));
+        itemRow(IND_L2, R.drawable.doksho_night_by, DokshoTheme.Role.VIEW, getString(R.string.doksho_night_by),
+                getString(R.string.doksho_ui_night_by_desc), true, nightBy, v -> nightBy.toggle());
+        Switch sunButton = toggle(DokshoUi.b(DokshoUi.NIGHT_SUN_BUTTON), on -> DokshoUi.set(DokshoUi.NIGHT_SUN_BUTTON, on));
+        itemRow(IND_L2, R.drawable.glyphicons_232_sun, DokshoTheme.Role.VIEW, getString(R.string.doksho_ui_night_sun_button),
+                getString(R.string.doksho_ui_night_sun_button_desc), true, sunButton, v -> sunButton.toggle());
         pv[0] = new ImageView(this);
         pv[0].setTag(DokshoViews.NO_SKIN);
         pv[0].setAdjustViewBounds(true);
@@ -873,7 +882,7 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         c.drawText(getString(R.string.doksho_ui_night_sample), dp(8), h - dp(10), p);
         int[] px = new int[w * h];
         bmp.getPixels(px, 0, w, 0, 0, w, h);
-        if (DokshoUi.i(DokshoUi.NIGHT_STRENGTH) > 0) DokshoNight.apply(px);
+        if (DokshoUi.i(DokshoUi.NIGHT_STRENGTH) > 0) DokshoNight.apply(px, DokshoUi.i(DokshoUi.NIGHT_STRENGTH), DokshoNight.NO_LEVELS);
         else for (int i = 0; i < px.length; i++) px[i] = 0xFF000000 | ~px[i]; // Librera's plain inversion
         bmp.setPixels(px, 0, w, 0, 0, w, h);
         iv.setImageBitmap(bmp);
