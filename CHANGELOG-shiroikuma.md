@@ -3,6 +3,31 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## 10.3.1+003 — 2026-12-23
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.1+002.
+
+### 白い熊 読書
+- **Librera’s paper picture is gone by day too** (白い熊, 2026-12-23): the pages of Book mode have their own colours in every mode. UI page → Reading → Page: the switch **Book mode: Librera’s paper picture** (off by default) brings it back — except in our night modes, where the night paper stays its colour.
+- **Librera’s sun / moon button is out of the reader’s toolbar** (白い熊, 2026-12-23), in Scroll and in Book mode. The black-yellow night mode icon stands alone there and now switches between **day and the black-yellow night mode**. UI page → Reading → Night mode: the switch **Librera’s sun / moon button in the toolbar** (off by default) puts it back; it then switches day and night, and the icon switches between the plain and the black-yellow night mode, as in 10.3.1+001.
+- English and Japanese.
+
+## 10.3.1+002 — 2026-12-23
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.1+001.
+
+### 白い熊 読書
+- **Night paper is fully its colour in Book mode** (白い熊, 2026-12-23). Librera lays a paper picture — a mottled, stained sheet, on by default — over every page of Book mode at about a third of its strength; at night it turned the black ground of the page into a grey-brown one, in the black-yellow night mode as in the night duotone. While either of our night modes is on, that picture is left out: the page’s ground is the night paper colour alone (default `#000000`), for PDF, DjVu and the text formats. Day mode and Librera’s own night mode (duotone strength 0) keep it.
+
+## 10.3.1+001 — 2026-12-23
+
+Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.1+000.
+
+### 白い熊 読書
+- **Black-yellow night mode** (白い熊, 2026-12-23) — a second night mode beside the night duotone, for books whose pages are not black on white. Before a page is recoloured, its own paper and print are measured on a small render of the whole page: the grey of the paper becomes the white point, the darkest print the black point. A scan on grey paper with grey print — which the plain duotone showed as dim yellow print on an olive ground — becomes full night ink on pure night paper. Every tile of a page uses the same levels; a page without paper to measure (a full-page picture) takes those of the last page that had some. PDF (and what else MuPDF draws as pages) and DjVu.
+- **Its icon in the reader’s toolbar**, a page with a moon, right after the sun / moon button, in Scroll and in Book mode; underlined while the mode is on. A tap enters the mode from day or from the plain night mode; a second tap goes back to the plain night mode; the sun / moon button keeps switching between day and night.
+- UI page → Reading → Night mode: the switch **Black-yellow night mode**. The colours are the night ink and night paper of that section. English and Japanese.
+
 ## 10.3.1+000 — 2026-12-20
 
 Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.0+001 — now also named after it.

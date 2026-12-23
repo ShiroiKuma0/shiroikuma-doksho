@@ -13,7 +13,7 @@ black-yellow skin, category Export / Import, and headless backup automation — 
 
 Installs **side-by-side** with Librera, Librera PRO and Librera F-Droid (app id `shiroikuma.doksho`).
 
-**📥 Latest release: [`10.3.1+000`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
+**📥 Latest release: [`10.3.1+003`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
 
 </div>
 
@@ -49,6 +49,10 @@ The reader's night mode is a duotone: every pixel of a PDF or DjVu page is place
 between night paper and night ink — black print becomes full yellow, white paper full black, and
 every grey a smooth step between. A black-and-white book reads as pure yellow on black; a strength
 slider lets colour pictures keep some of their own hues.
+
+The **black-yellow night mode** goes one step further for scans that are not black on white: it
+measures each page's own paper and print first, so grey paper becomes pure black and grey print
+full yellow. One icon in the reader's toolbar — a page with a moon — switches between day and it.
 
 ---
 
