@@ -3,6 +3,26 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## Unreleased
+
+Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as the first build on that base, `10.3.10+000`.
+
+### 白い熊 読書
+- A book another app hands over is still read from a temporary copy and saved, as before, into the app’s own download directory, never `Download/Librera`. Upstream’s Save button keeps the same meaning here.
+
+### Upstream Librera Reader 10.3.10
+- Sync tab: your synced books, sync status and a Sync button; synced books sorted by the latest read on any device; switch profile from the tab.
+- Book opened from another app is read from a temporary copy, deleted on close; Save keeps it with the reading position.
+- The Network tab is now OPDS, with a list of free catalogues; add a catalogue by its address or login page; search in OpenSearch catalogues.
+- The Library shows books while it is scanning; unreadable books are hidden before storage access is allowed.
+- Hyphenation uses the 2026 TeX patterns; Indic scripts and Russian «не» are hyphenated correctly.
+- Drawing: widths 1, 2 and 3, solid or dotted; a tap with the free pen draws a dot.
+- Two-finger zoom and vertical scrolling follow the fingers frame by frame; DjVu pages no longer freeze while rendering; smaller tiles at high zoom.
+- Radio: the playing station stays above the list; music and radio remembered per book.
+- Preferences: the Changelog link opens the changelog page; new option to open books on page 1; “Pause on incoming calls” removed.
+- WebDAV sync rewritten.
+- MuPDF 1.28.6 patches (CSS and HTML layout) and the DjVu bridge updated.
+
 ## 10.3.1+003 — 2026-12-23
 
 Built on **Librera Reader 10.3.1** (upstream tag `10.3.1`), as 10.3.1+002.
