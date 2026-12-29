@@ -3,12 +3,13 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
-## Unreleased
+## 10.3.10+000 — 2026-12-30
 
-Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as the first build on that base, `10.3.10+000`.
+Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as the first build on that base.
 
 ### 白い熊 読書
-- A book another app hands over is still read from a temporary copy and saved, as before, into the app’s own download directory, never `Download/Librera`. Upstream’s Save button keeps the same meaning here.
+- Upstream’s new Google search block in the reader’s dialogs compiles with our black-yellow menu again (the helper takes the menu class the file imports).
+- Book from another app: upstream’s Save writes into the app’s own download directory, never `Download/Librera` (unchanged from 10.3.1).
 
 ### Upstream Librera Reader 10.3.10
 - Sync tab: your synced books, sync status and a Sync button; synced books sorted by the latest read on any device; switch profile from the tab.
