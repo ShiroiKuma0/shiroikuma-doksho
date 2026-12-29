@@ -208,7 +208,7 @@ public class DragingDialogs {
      * dialog, its web view and the reader can go past it: IllegalStateException "window count is
      * over max". The menu is not shown then, rather than the app closing.
      */
-    static void showPopup(android.widget.PopupMenu popupMenu) {
+    static void showPopup(PopupMenu popupMenu) {
         try {
             popupMenu.show();
         } catch (RuntimeException e) {
