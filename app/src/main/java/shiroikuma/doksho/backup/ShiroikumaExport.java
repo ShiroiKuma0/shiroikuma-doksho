@@ -290,11 +290,20 @@ public final class ShiroikumaExport {
         eximportPrefs(context).edit().putString(KEY_DIR_URI, uri == null ? null : uri.toString()).commit();
     }
 
+    /** A directory the 白い熊 読書 file dialog chose is a file Uri; a SAF tree is still a tree Uri. */
+    private static boolean isFileUri(@Nullable Uri uri) {
+        return uri != null && "file".equals(uri.getScheme()) && uri.getPath() != null;
+    }
+
     @Nullable
     public static DocumentFile exportDir(Context context) {
         Uri uri = exportDirUri(context);
         if (uri == null) return null;
         try {
+            if (isFileUri(uri)) {
+                File d = new File(uri.getPath());
+                return d.isDirectory() ? DocumentFile.fromFile(d) : null;
+            }
             DocumentFile dir = DocumentFile.fromTreeUri(context, uri);
             return (dir != null && dir.isDirectory()) ? dir : null;
         } catch (Exception e) {
@@ -302,8 +311,27 @@ public final class ShiroikumaExport {
         }
     }
 
+    /**
+     * A new file in the export directory. Our own directories are plain files: there the file is made
+     * with java.io, because DocumentFile.createFile would add an extension of its own to the name.
+     */
+    @Nullable
+    private static DocumentFile createChild(@NonNull DocumentFile dir, @NonNull String mime, @NonNull String name)
+            throws IOException {
+        if (isFileUri(dir.getUri())) {
+            File f = new File(dir.getUri().getPath(), name);
+            if (!f.exists() && !f.createNewFile()) return null;
+            return DocumentFile.fromFile(f);
+        }
+        return dir.createFile(mime, name);
+    }
+
     @Nullable
     public static String absolutePathOf(@Nullable Uri treeUri, @Nullable String fileName) {
+        if (isFileUri(treeUri)) {
+            String path = treeUri.getPath();
+            return fileName == null ? path : path + "/" + fileName;
+        }
         if (treeUri == null || !EXTERNAL_STORAGE_AUTHORITY.equals(treeUri.getAuthority())) return null;
         String docId;
         try {
@@ -451,7 +479,7 @@ public final class ShiroikumaExport {
     public static Written exportToDirectory(@NonNull Context context, @NonNull DocumentFile dir, @NonNull Set<Cat> cats,
                                             @Nullable Progress progress, @Nullable Cancel cancel) throws IOException {
         String name = exportFileName();
-        DocumentFile partial = dir.createFile("application/octet-stream", name + PART_SUFFIX);
+        DocumentFile partial = createChild(dir, "application/octet-stream", name + PART_SUFFIX);
         if (partial == null) throw new IOException("cannot create " + name + PART_SUFFIX + " in the export directory");
         boolean done = false;
         try {
@@ -484,7 +512,7 @@ public final class ShiroikumaExport {
         if (renamed && name.equals(partial.getName())) {
             return partial;
         }
-        DocumentFile target = dir.createFile("application/zip", name);
+        DocumentFile target = createChild(dir, "application/zip", name);
         if (target == null) throw new IOException("cannot create " + name + " in the export directory");
         boolean copied = false;
         try {

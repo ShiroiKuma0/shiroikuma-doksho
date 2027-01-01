@@ -165,6 +165,8 @@ import java.util.Map;
         }
     };
     private ImageView openAsbookImage;
+    /** shiroikuma-doksho: the tab in the form of our file dialog. */
+    private shiroikuma.doksho.DokshoBrowse doksho;
 
     public BrowseFragment2() {
         super();
@@ -537,6 +539,21 @@ import java.util.Map;
 
                     }
 
+                    // shiroikuma-doksho: the ones chosen in our file dialog, as the real paths they are
+                    for (final String place : shiroikuma.doksho.DokshoPlaces.storages()) {
+                        menu.getMenu()
+                            .add(internalStorageLabel(place))
+                            .setOnMenuItemClickListener(item -> {
+                                displayAnyPath(place);
+                                return false;
+                            })
+                            .setOnMenuItemLongClickListener(item -> {
+                                shiroikuma.doksho.DokshoPlaces.forget(place);
+                                return false;
+                            })
+                            .setIcon(R.drawable.ic_lf_storage);
+                    }
+
                 }
 
                 // stars
@@ -578,6 +595,12 @@ import java.util.Map;
                         .setOnMenuItemClickListener(new OnMenuItemClickListener() {
 
                             @Override public boolean onMenuItemClick(MenuItem item) {
+                                // shiroikuma-doksho: our file dialog; Android's picker only without the access
+                                if (shiroikuma.doksho.DokshoPlaces.addStorage(getActivity(), path -> {
+                                    if (isAdded()) displayAnyPath(path);
+                                })) {
+                                    return true;
+                                }
                                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
 
                                 intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION//
@@ -783,6 +806,8 @@ import java.util.Map;
             }
         });
 
+        doksho = fragmentType == TYPE_DEFAULT && com.foobnix.pdf.info.AppsConfig.IS_DOKSHO
+                ? new shiroikuma.doksho.DokshoBrowse(this, view) : null;
         displayAnyPath(getInitPath());
         onTintChanged();
 
@@ -906,7 +931,22 @@ import java.util.Map;
             }
         });
 
-        return view;
+        return doksho != null ? doksho.view() : view;
+    }
+
+    @Override public void populate() {
+        if (doksho != null && doksho.refresh()) {
+            return;
+        }
+        super.populate();
+    }
+
+    @Override public void onDestroyView() {
+        if (doksho != null) {
+            doksho.close();
+            doksho = null;
+        }
+        super.onDestroyView();
     }
 
     @Override public void onReviceOpenDir(String path) {
@@ -1193,6 +1233,9 @@ import java.util.Map;
         AppState.get().displayPath = path;
         BookCSS.get().dirLastPath = path;
 
+        if (doksho != null && doksho.shows(path)) {
+            return;
+        }
         populate();
         updateOnGrantPanel();
     }
@@ -1528,7 +1571,7 @@ import java.util.Map;
 
     }
 
-    private void deleteFolderPopup(Activity a, String path) {
+    public void deleteFolderPopup(Activity a, String path) {
 
         AlertDialogs.showOkDialog(a, getString(R.string.delete_the_directory_all_the_files_in_the_directory_),
                 new Runnable() {
@@ -1652,6 +1695,9 @@ import java.util.Map;
     }
 
     @Override public boolean isBackPressed() {
+        if (doksho != null && doksho.isShown()) {
+            return doksho.back();
+        }
         return onBackAction();
     }
 
@@ -1664,6 +1710,9 @@ import java.util.Map;
     }
 
     @Override public void notifyFragment() {
+        if (doksho != null && doksho.again()) {
+            return;
+        }
         if (searchAdapter != null) {
             searchAdapter.notifyDataSetChanged();
         }

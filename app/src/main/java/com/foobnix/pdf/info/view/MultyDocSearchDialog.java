@@ -162,7 +162,7 @@ public class MultyDocSearchDialog {
 
             @Override
             public void onClick(View v) {
-                ChooserDialogFragment.chooseFolder(c, Model.get().path).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                ChooserDialogFragment.chooseFolder(c, Model.get().path).purpose(R.string.doksho_fd_for_search).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                     @Override
                     public boolean onResultRecive(String nPath, Dialog dialog) {
                         Model.get().path = nPath;

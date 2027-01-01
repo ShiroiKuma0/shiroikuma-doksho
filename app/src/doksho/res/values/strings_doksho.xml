@@ -11,4 +11,27 @@
     <string name="msg_sync">Synchronize the [白い熊 読書] folder with other devices via Google Drive or third-party apps.</string>
     <string name="update_librerax">Update LibreraX to the latest version to import from 白い熊 読書.</string>
     <string name="librera_reader" translatable="false">白い熊 読書 Reader</string>
+    <string name="folders">Directories</string>
+    <string name="folder">Directory</string>
+    <string name="scan_device_for_new_books">Directories to Scan</string>
+    <string name="library_folders">Library Directories</string>
+    <string name="add_folder">Add directory</string>
+    <string name="search_in_the_subfolders">Include subdirectories</string>
+    <string name="add_all_books_with_permission">Please allow the app to scan your Download directory to automatically add books to your library.</string>
+    <string name="allow_access_to_see_files">Allow access to all files to see the books in this directory. Without it, only its directories are shown.</string>
+    <string name="regrant_folder_title">Allow access to the directory again</string>
+    <string name="regrant_folder_msg">The app can no longer read %1$s: Android forgets the directories you handed over when the app is reinstalled. Choose the directory again on the next screen.</string>
+    <string name="cd_return_to_the_parent_folder">Back to the root directory</string>
+    <string name="favorite_folders_and_books">Favorite Books and Directories</string>
+    <string name="delete_the_directory_all_the_files_in_the_directory_">Delete the directory with everything in it?</string>
+    <string name="ignore_folder_scan_if_nomedia_file_exists">Ignore directories with .nomedia files</string>
+    <string name="record_files_count">Recordings in this directory: %1$d</string>
+    <string name="create_folder">New Directory</string>
+    <string name="go_to_the_folder">Go to Directory</string>
+    <string name="folder_selected">Directory selected</string>
+    <string name="сreate_a_folder_with_the_name_of_the_book">Create a directory with the name of the book</string>
+    <string name="folder_preview">Directory preview</string>
+    <string name="current_folder">Current Directory</string>
+    <string name="search_error_msg1">Search was not complete. Please select a different directory or try again.</string>
+    <string name="remove_library_folder">Remove this directory from the library? The files in it will not be deleted.</string>
 </resources>

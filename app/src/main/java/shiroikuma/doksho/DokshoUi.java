@@ -132,6 +132,30 @@ public final class DokshoUi {
     public static final String C_FL_LIGHT_BLUE = "c_fl_light_blue";
     public static final String C_FL_ROSE = "c_fl_rose";
     public static final String C_FL_VIOLET = "c_fl_violet";
+    // the file dialog (shiroikuma.doksho.files)
+    public static final String C_FD_SAVE = "c_fd_save";
+    public static final String C_FD_DIRECTORY = "c_fd_directory";
+    public static final String C_FD_OPEN = "c_fd_open";
+    public static final String C_FD_NAME = "c_fd_name";
+    public static final String C_FD_TOOL = "c_fd_tool";
+    public static final String C_FD_STAND_BACK = "c_fd_stand_back";
+    public static final String C_FD_MARK = "c_fd_mark";
+    public static final String C_FD_ROW_LINE = "c_fd_row_line";
+    public static final String C_FD_GRIP = "c_fd_grip";
+    public static final String C_FD_TAGS = "c_fd_tags";
+    public static final String C_FD_SIGN_NAME = "c_fd_sign_name";
+    public static final String C_FD_SIGN_REGEX = "c_fd_sign_regex";
+    public static final String C_FD_HELP = "c_fd_help";
+    // the share dialog and the editor of its pills (shiroikuma.doksho.share)
+    public static final String C_SH_FRAME = "c_sh_frame";
+    public static final String C_SH_NAME = "c_sh_name";
+    public static final String C_SH_ADD = "c_sh_add";
+    public static final String C_SH_COUNT = "c_sh_count";
+    public static final String C_SH_COUNT_GROUND = "c_sh_count_ground";
+    public static final String C_SH_GRIP = "c_sh_grip";
+    public static final String C_SH_TILE = "c_sh_tile";
+    public static final String C_SH_CHOSEN = "c_sh_chosen";
+    public static final String C_SH_CAUTION = "c_sh_caution";
     public static final int VIOLET = 0xFFB070FF;
 
     /** The UI page's section order and the sections left open (comma lists of section keys). */
@@ -341,6 +365,30 @@ public final class DokshoUi {
         ALL.add(new Setting(C_FL_LIGHT_BLUE, BLUE_SKY));
         ALL.add(new Setting(C_FL_ROSE, ROSE));
         ALL.add(new Setting(C_FL_VIOLET, VIOLET));
+        // the file dialog — each follows the role it is drawn like until it is set by itself
+        ALL.add(new Setting(C_FD_SAVE, of(C_FL_ORANGE)));
+        ALL.add(new Setting(C_FD_DIRECTORY, of(C_FL_BLUE)));
+        ALL.add(new Setting(C_FD_OPEN, of(C_FL_LIGHT_BLUE)));
+        ALL.add(new Setting(C_FD_NAME, of(C_FL_LIGHT_BLUE)));
+        ALL.add(new Setting(C_FD_TOOL, of(C_ACCENT)));
+        ALL.add(new Setting(C_FD_STAND_BACK, mix(C_DLG_BG, C_DLG_TEXT, 0.5f)));
+        ALL.add(new Setting(C_FD_MARK, of(C_ACCENT)));
+        ALL.add(new Setting(C_FD_ROW_LINE, mix(C_DLG_BG, C_ACCENT, 0.3f)));
+        ALL.add(new Setting(C_FD_GRIP, of(C_ACCENT)));
+        ALL.add(new Setting(C_FD_TAGS, of(C_FL_LIGHT_BLUE)));
+        ALL.add(new Setting(C_FD_SIGN_NAME, of(C_FL_ROSE)));
+        ALL.add(new Setting(C_FD_SIGN_REGEX, of(C_FL_ORANGE)));
+        ALL.add(new Setting(C_FD_HELP, of(C_FL_BLUE)));
+        // the share dialog — the same way
+        ALL.add(new Setting(C_SH_FRAME, of(C_MENU_FRAME)));
+        ALL.add(new Setting(C_SH_NAME, of(C_MENU_TEXT)));
+        ALL.add(new Setting(C_SH_ADD, of(C_ROLE_SHARE)));
+        ALL.add(new Setting(C_SH_COUNT, of(C_TEXT2)));
+        ALL.add(new Setting(C_SH_COUNT_GROUND, of(C_DLG_BG)));
+        ALL.add(new Setting(C_SH_GRIP, of(C_ACCENT)));
+        ALL.add(new Setting(C_SH_TILE, of(C_MENU_DIVIDER)));
+        ALL.add(new Setting(C_SH_CHOSEN, of(C_ACCENT)));
+        ALL.add(new Setting(C_SH_CAUTION, of(C_FL_ORANGE)));
         for (shiroikuma.doksho.filter.FilterStyle.Measure m : shiroikuma.doksho.filter.FilterStyle.MEASURES) {
             ALL.add(new Setting(m.key, m.stored()));
         }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: the share dialog, the editor of its pills and the colour picker. -->
+<resources>
+    <string name="doksho_sh_title">共有</string>
+    <string name="doksho_sh_cancel">キャンセル</string>
+    <string name="doksho_sh_add">追加…</string>
+    <string name="doksho_sh_add_title">共有先を追加</string>
+    <string name="doksho_sh_target_in">%1$s の送信先</string>
+    <string name="doksho_sh_hidden">非表示のアプリ：%1$d件</string>
+    <string name="doksho_sh_hidden_title">タップしたアプリを再び表示します</string>
+    <string name="doksho_sh_nothing_to_add">送信先を選べるアプリがありません。</string>
+    <string name="doksho_sh_unnamed">送信先</string>
+    <string name="doksho_sh_app_gone">この送信先のアプリが見つかりません。</string>
+    <string name="doksho_sh_cannot_open">このアプリを開けません。</string>
+    <string name="doksho_sh_file_failed">送信するファイルを書き込めませんでした。</string>
+    <string name="doksho_sh_edit">編集…</string>
+    <string name="doksho_sh_to_top">先頭へ移動</string>
+    <string name="doksho_sh_to_bottom">末尾へ移動</string>
+    <string name="doksho_sh_reset_order">並び順をリセット</string>
+    <string name="doksho_sh_hide">このアプリを非表示にする</string>
+    <string name="doksho_sh_remove">この送信先を削除</string>
+    <string name="doksho_sh_editor_title">共有先の編集</string>
+    <string name="doksho_sh_editor_add">追加</string>
+    <string name="doksho_sh_editor_save">保存</string>
+    <string name="doksho_sh_editor_reset">リセット</string>
+    <string name="doksho_sh_send_to">送り先</string>
+    <string name="doksho_sh_name">名前</string>
+    <string name="doksho_sh_icon">アイコン</string>
+    <string name="doksho_sh_own_icon">元のアイコン</string>
+    <string name="doksho_sh_color">色</string>
+    <string name="doksho_sh_own_colors">元の色</string>
+    <string name="doksho_sh_any_color">ほかの色</string>
+    <string name="doksho_sh_color_frame">枠にも色を付ける</string>
+    <string name="doksho_sh_color_text">文字にも色を付ける</string>
+    <string name="doksho_sh_protected">保護された連絡先です。名前と画像は共有画面に表示されます。変更しますか？</string>
+    <string name="doksho_sh_link_exists">この送り先はすでに追加されています。</string>
+    <string name="doksho_sh_app_icon">アプリのアイコン…</string>
+    <string name="doksho_sh_app_icon_title">アプリのアイコン</string>
+    <string name="doksho_sh_app_icon_hint">名前またはアプリ ID</string>
+    <string name="doksho_sh_picture">画像…</string>
+    <string name="doksho_sh_picture_unreadable">この画像は読み込めません。</string>
+    <string name="doksho_cp_opacity">不透明度</string>
+    <string name="doksho_cp_red">赤</string>
+    <string name="doksho_cp_green">緑</string>
+    <string name="doksho_cp_blue">青</string>
+    <string name="doksho_cp_code">カラーコード</string>
+</resources>

@@ -452,7 +452,7 @@ public class OpdsFragment2 extends UIFragment<Entry> {
 
                     @Override
                     public void onClick(final View v) {
-                        ChooserDialogFragment.chooseFolder(getActivity(), BookCSS.get().downlodsPath).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                        ChooserDialogFragment.chooseFolder(getActivity(), BookCSS.get().downlodsPath).purpose(R.string.doksho_fd_for_downloads).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                             @Override
                             public boolean onResultRecive(String nPath, Dialog dialog) {
                                 BookCSS.get().downlodsPath = nPath;

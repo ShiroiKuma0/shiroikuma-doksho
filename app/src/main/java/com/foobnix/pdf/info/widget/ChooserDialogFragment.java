@@ -1,5 +1,7 @@
 package com.foobnix.pdf.info.widget;
 
+import com.foobnix.pdf.info.AppsConfig;
+import java.io.File;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.graphics.Color;
@@ -26,6 +28,34 @@ import com.foobnix.pdf.info.TintUtil;
 import com.foobnix.ui2.fragment.BrowseFragment2;
 
 public class ChooserDialogFragment extends DialogFragment {
+
+    // shiroikuma-doksho: with the All files access our own file dialog asks instead, once the
+    // listener is set; this window is never shown then
+    private FragmentActivity asking;
+    private shiroikuma.doksho.files.FileDialog.Mode mode;
+    private String start = "";
+    private String sample = "";
+    private int purpose;
+    private String[] endings = new String[0];
+
+    private static ChooserDialogFragment ours(FragmentActivity a, shiroikuma.doksho.files.FileDialog.Mode mode, String start, String sample) {
+        if (!AppsConfig.IS_DOKSHO || !shiroikuma.doksho.DokshoFileDialog.hasAccess(a)) {
+            return null;
+        }
+        ChooserDialogFragment ch = new ChooserDialogFragment();
+        ch.asking = a;
+        ch.mode = mode;
+        ch.start = start;
+        ch.sample = sample;
+        return ch;
+    }
+
+    /** What the file or directory is for, and the endings that can be taken (none: every file). */
+    public ChooserDialogFragment purpose(int purpose, String... endings) {
+        this.purpose = purpose;
+        this.endings = endings;
+        return this;
+    }
 
     public ChooserDialogFragment() {
 
@@ -55,6 +85,10 @@ public class ChooserDialogFragment extends DialogFragment {
                 initPath = file;
             }
         }
+        ChooserDialogFragment ours = ours(a, shiroikuma.doksho.files.FileDialog.Mode.DIRECTORY, initPath, "");
+        if (ours != null) {
+            return ours;
+        }
         ChooserDialogFragment ch = new ChooserDialogFragment();
         Bundle bundle = new Bundle();
         bundle.putInt(BrowseFragment2.EXTRA_TYPE, BrowseFragment2.TYPE_SELECT_FOLDER);
@@ -69,6 +103,10 @@ public class ChooserDialogFragment extends DialogFragment {
     }
 
     public static ChooserDialogFragment chooseFile(FragmentActivity a, String text) {
+        ChooserDialogFragment ours = ours(a, shiroikuma.doksho.files.FileDialog.Mode.OPEN, null, "");
+        if (ours != null) {
+            return ours;
+        }
         ChooserDialogFragment ch = new ChooserDialogFragment();
         Bundle bundle = new Bundle();
         bundle.putInt(BrowseFragment2.EXTRA_TYPE, BrowseFragment2.TYPE_SELECT_FILE);
@@ -84,6 +122,10 @@ public class ChooserDialogFragment extends DialogFragment {
 
     /** Opens in initPath when it is given, else where the chooser was last. */
     public static ChooserDialogFragment chooseFileorFolder(FragmentActivity a, String text, String initPath) {
+        ChooserDialogFragment ours = ours(a, shiroikuma.doksho.files.FileDialog.Mode.OPEN, initPath, "");
+        if (ours != null) {
+            return ours;
+        }
         ChooserDialogFragment ch = new ChooserDialogFragment();
         Bundle bundle = new Bundle();
         bundle.putInt(BrowseFragment2.EXTRA_TYPE, BrowseFragment2.TYPE_SELECT_FILE_OR_FOLDER);
@@ -97,6 +139,10 @@ public class ChooserDialogFragment extends DialogFragment {
     }
 
     public static ChooserDialogFragment createFile(FragmentActivity a, String text) {
+        ChooserDialogFragment ours = ours(a, shiroikuma.doksho.files.FileDialog.Mode.SAVE, null, text);
+        if (ours != null) {
+            return ours;
+        }
         ChooserDialogFragment ch = new ChooserDialogFragment();
         Bundle bundle = new Bundle();
         bundle.putInt(BrowseFragment2.EXTRA_TYPE, BrowseFragment2.TYPE_CREATE_FILE);
@@ -164,6 +210,18 @@ public class ChooserDialogFragment extends DialogFragment {
 
     public void setOnSelectListener(ResultResponse2<String, Dialog> onSelectListener) {
         this.onSelectListener = onSelectListener;
+        if (asking == null) {
+            return;
+        }
+        String[] exts = endings;
+        if (mode == shiroikuma.doksho.files.FileDialog.Mode.SAVE && exts.length == 0 && sample.contains(".")) {
+            exts = new String[]{sample.substring(sample.lastIndexOf('.') + 1)};
+        }
+        final FragmentActivity a = asking;
+        new shiroikuma.doksho.files.FileDialog(a, mode, purpose == 0 ? "" : a.getString(purpose),
+                start != null && start.startsWith("/") ? new File(start) : null, sample, exts,
+                // the callers close the window they were asked in: here it is closed already
+                file -> onSelectListener.onResultRecive(file.getPath(), new Dialog(a))).show();
     }
 
     private ResultResponse2<String, Dialog> onSelectListener;

@@ -152,6 +152,9 @@ public final class FilterModel {
     /** The chosen state, or null for “All”. */
     @Nullable
     public String chosenState;
+    /** What the exclusive states are, when not “State” (the file dialog: “Kind”). */
+    @Nullable
+    public CharSequence stateLabel;
     /** The colour and icon of the “All” chip. */
     @ColorInt
     public int allColor;

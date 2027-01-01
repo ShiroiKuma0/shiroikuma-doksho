@@ -85,6 +85,10 @@ public class CheckDeletedBooksWorker extends MessageWorker {
                 continue;
             }
             if (ExtUtils.isExteralSD(path)) {
+                // shiroikuma-doksho: not a second time when a path of the library holds it
+                if (shiroikuma.doksho.DokshoPlaces.isCovered(getApplicationContext(), path, AppProfile.libraryFolders())) {
+                    continue;
+                }
                 LOG.d("Worker", "Search in storage " + path);
                 // Only adds what it finds, so a folder it could not list in full loses nothing here
                 SearchCore.searchSaf(localMeta, getApplicationContext(), path, ExtUtils.seachExts, this::isStopped);

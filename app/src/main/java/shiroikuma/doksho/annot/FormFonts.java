@@ -244,7 +244,7 @@ final class FormFonts {
 
     /** Copies a font file from storage into the app's fonts directory, then picks it. */
     private static void importFont(@NonNull final Activity a, @NonNull final OnPick onPick) {
-        DokshoFileDialog.open(a, a.getString(R.string.doksho_annot_font_import), DokshoFileDialog.downloads(), EXTS, f -> {
+        DokshoFileDialog.open(a, R.string.doksho_fd_for_font, null, EXTS, f -> {
             File target = new File(DokshoFonts.dir(a), f.getName());
             try (InputStream in = new FileInputStream(f); OutputStream out = new FileOutputStream(target)) {
                 byte[] buf = new byte[64 * 1024];

@@ -187,7 +187,7 @@ public final class TTSRecordDialog {
             return;
         }
         ChooserDialogFragment.chooseFolder((FragmentActivity) context, BookCSS.get().ttsSpeakPath)
-                             .setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                             .purpose(R.string.doksho_fd_for_recordings).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                                  @Override public boolean onResultRecive(String folder, Dialog chooser) {
                                      BookCSS.get().ttsSpeakPath = folder;
                                      chooser.dismiss();

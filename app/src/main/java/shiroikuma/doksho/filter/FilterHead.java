@@ -79,6 +79,27 @@ import shiroikuma.doksho.DokshoViews;
  */
 public final class FilterHead extends LinearLayout {
 
+    /** Grows with its content up to a limit, and scrolls beyond it; without one it is just its content. */
+    private static final class BoundedScroll extends android.widget.ScrollView {
+        private int mLimit = Integer.MAX_VALUE;
+
+        BoundedScroll(Context context) {
+            super(context);
+        }
+
+        void setLimit(int limit) {
+            if (mLimit == limit) return;
+            mLimit = limit;
+            requestLayout();
+        }
+
+        @Override
+        protected void onMeasure(int widthSpec, int heightSpec) {
+            super.onMeasure(widthSpec, mLimit == Integer.MAX_VALUE ? heightSpec
+                    : MeasureSpec.makeMeasureSpec(mLimit, MeasureSpec.AT_MOST));
+        }
+    }
+
     public interface Listener {
         /** The own field's text changed (debounced). Not called for a field the screen handed over. */
         default void onQuery(@NonNull String text) {
@@ -133,6 +154,10 @@ public final class FilterHead extends LinearLayout {
     private final LinearLayout mStartSlot;
     private final LinearLayout mSearchRow;
     private boolean mFiltersShown = true;
+    /** Off where the screen has a search field of its own above (the file dialog): the count and “✕ All” stand in the row. */
+    private boolean mFieldShown = true;
+    private final TextView mRowCount;
+    private final TextView mRowClear;
     private final LinearLayout mFieldSlot;
     private final TextView mCount;
     private final ImageView mClearAll;
@@ -152,6 +177,7 @@ public final class FilterHead extends LinearLayout {
     private final TextView mBadge;
     private final LinearLayout mPanel;
     private final LinearLayout mLines;
+    private final BoundedScroll mLinesScroll;
     private final LinearLayout mFoot;
     private final TextView mSizePill;
     private final TextView mHelp;
@@ -240,7 +266,7 @@ public final class FilterHead extends LinearLayout {
             return true;
         });
         mRow.addView(mSister);
-        mTokenScroll = new HorizontalScrollView(context);
+        mTokenScroll = new shiroikuma.doksho.SideScroll(context);
         mTokenScroll.setHorizontalScrollBarEnabled(false);
         mTokenScroll.setFillViewport(false);
         mTokens = new LinearLayout(context);
@@ -252,6 +278,19 @@ public final class FilterHead extends LinearLayout {
         tsLp.leftMargin = dp(2);
         tsLp.rightMargin = dp(2);
         mRow.addView(mTokenScroll, tsLp);
+        mRowCount = new TextView(context);
+        mRowCount.setSingleLine(true);
+        mRowCount.setPadding(dp(4), 0, dp(4), 0);
+        mRowCount.setVisibility(GONE);
+        mRow.addView(mRowCount);
+        mRowClear = new TextView(context);
+        mRowClear.setText(R.string.doksho_fl_all);
+        mRowClear.setContentDescription(context.getString(R.string.doksho_fl_clear_every_filter));
+        mRowClear.setOnClickListener(v -> {
+            if (mListener != null) mListener.onClearAll();
+        });
+        mRowClear.setVisibility(GONE);
+        mRow.addView(mRowClear);
         mFold = new FrameLayout(context);
         mFoldChevron = new ImageView(context);
         mFoldChevron.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -275,7 +314,9 @@ public final class FilterHead extends LinearLayout {
         mPanel.setOrientation(VERTICAL);
         mLines = new LinearLayout(context);
         mLines.setOrientation(VERTICAL);
-        mPanel.addView(mLines, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        mLinesScroll = new BoundedScroll(context);
+        mLinesScroll.addView(mLines);
+        mPanel.addView(mLinesScroll, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         mFoot = new LinearLayout(context);
         mFoot.setOrientation(HORIZONTAL);
         mFoot.setGravity(Gravity.CENTER_VERTICAL);
@@ -566,6 +607,11 @@ public final class FilterHead extends LinearLayout {
         }
         mCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, FilterStyle.px(c, FilterStyle.CHIP_TEXT) * 1.05f);
         int on = m.onCount();
+        mTopLine.setVisibility(mFieldShown ? VISIBLE : GONE);
+        mRowCount.setVisibility(!mFieldShown && m.found >= 0 ? VISIBLE : GONE);
+        mRowCount.setText(mCount.getText());
+        mRowCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, mCount.getTextSize());
+        mRowClear.setVisibility(!mFieldShown && on >= 2 ? VISIBLE : GONE);
         mClearAll.setVisibility(on > 0 || m.queryOn ? VISIBLE : GONE);
         mClearAll.setColorFilter(FilterStyle.color(c, FilterStyle.CLEAR_ALL));
         mMore.setColorFilter(FilterStyle.color(c, FilterStyle.FIELD_TEXT));
@@ -586,6 +632,8 @@ public final class FilterHead extends LinearLayout {
         mSister.setSelected(m.sisterOn);
         renderTokens(m);
         mFold.setLayoutParams(new LayoutParams(round, round));
+        // with nothing but 族 to choose there is nothing to fold open
+        mFold.setVisibility(m.states.isEmpty() && m.groups.isEmpty() ? GONE : VISIBLE);
         mFoldChevron.setImageResource(mOpen ? R.drawable.doksho_fl_less : R.drawable.doksho_fl_more);
         mFoldChevron.setColorFilter(base);
         mFoldChevron.setLayoutParams(new FrameLayout.LayoutParams(round, round));
@@ -609,6 +657,9 @@ public final class FilterHead extends LinearLayout {
         // 4. The fold-under.
         mPanel.setVisibility(mOpen && !mScrolledAway && mFiltersShown ? VISIBLE : GONE);
         mRow.setVisibility(mFiltersShown ? VISIBLE : GONE);
+        // where the head does not scroll away with a list (the file dialog), all chips at once keep room for it
+        mLinesScroll.setLimit(!mFieldShown && mWide
+                ? Math.round(getResources().getDisplayMetrics().heightPixels * 0.42f) : Integer.MAX_VALUE);
         float panelW = FilterStyle.px(c, FilterStyle.PANEL_FRAME_W);
         mPanel.setBackground(new GlowFrame(FilterStyle.color(c, FilterStyle.PANEL_FRAME), panelW,
                 FilterStyle.px(c, FilterStyle.PANEL_RADIUS), 0, 0, 0,
@@ -629,6 +680,7 @@ public final class FilterHead extends LinearLayout {
         mHelp.setTextColor(FilterStyle.color(c, FilterStyle.HELP));
         mHelp.setTextSize(TypedValue.COMPLEX_UNIT_PX, FilterStyle.px(c, FilterStyle.CHIP_TEXT) * 0.85f);
         plainPill(mClearPill);
+        plainPill(mRowClear);
         Drawable x = ContextCompat.getDrawable(c, R.drawable.doksho_fl_close);
         if (x != null) {
             x = x.mutate();
@@ -637,6 +689,10 @@ public final class FilterHead extends LinearLayout {
             x.setBounds(0, 0, s, s);
             mClearPill.setCompoundDrawablesRelative(x, null, null, null);
             mClearPill.setCompoundDrawablePadding(dp(4));
+            Drawable rx = x.getConstantState() == null ? x : x.getConstantState().newDrawable().mutate();
+            rx.setTint(base);
+            rx.setBounds(0, 0, s, s);
+            mRowClear.setCompoundDrawablesRelative(rx, null, null, null);
         }
     }
 
@@ -908,7 +964,7 @@ public final class FilterHead extends LinearLayout {
                 t.setOnLongClickListener(v -> startChipDrag(v, GROUP_STATE, s.id, true));
                 chips.add(t);
             }
-            addLine(GROUP_STATE, c.getString(R.string.doksho_fl_group_state), R.drawable.doksho_fl_layers, base, chips, false,
+            addLine(GROUP_STATE, m.stateLabel != null ? m.stateLabel : c.getString(R.string.doksho_fl_group_state), R.drawable.doksho_fl_layers, base, chips, false,
                     scrolls);
         }
         for (FilterModel.Group g : orderedGroups(m)) {
@@ -986,7 +1042,7 @@ public final class FilterHead extends LinearLayout {
             line.setOrientation(HORIZONTAL);
             line.setGravity(Gravity.CENTER_VERTICAL);
             line.addView(head, new LayoutParams(dp(92), ViewGroup.LayoutParams.WRAP_CONTENT));
-            HorizontalScrollView hs = new HorizontalScrollView(c);
+            HorizontalScrollView hs = new shiroikuma.doksho.SideScroll(c);
             hs.setHorizontalScrollBarEnabled(false);
             LinearLayout box = new LinearLayout(c);
             box.setOrientation(HORIZONTAL);
@@ -1341,6 +1397,12 @@ public final class FilterHead extends LinearLayout {
     }
 
     /** Show or hide the share bar, the row and the fold-under together (a screen in a mode without filters). */
+    /** Without the field line: the screen has a search field of its own above the head. */
+    public void setFieldShown(boolean shown) {
+        mFieldShown = shown;
+        render();
+    }
+
     public void setFiltersShown(boolean shown) {
         mFiltersShown = shown;
         render();

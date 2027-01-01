@@ -376,6 +376,7 @@ public class VerticalViewActivity extends AbstractActionActivity<VerticalViewAct
     @Override
     public void onConfigurationChanged(final Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        if (shiroikuma.doksho.DokshoFold.reopened(this, newConfig)) return; // shiroikuma-doksho: folded or unfolded
         // The bottom panel's rows side by side on its side, one above the other upright
         LandscapeSplit.footer(this);
         // The reading controls are always there on its side, upright only while speech runs

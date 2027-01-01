@@ -57,8 +57,6 @@
     <string name="doksho_annot_font_sample" translatable="false">Aa Žž 123 白い熊</string>
     <string name="doksho_annot_font_missing">This font has no glyph for %1$d of the characters — they show as empty boxes.</string>
 
-    <string name="doksho_file_empty">Nothing here.</string>
-    <string name="doksho_file_save">Save</string>
     <string name="doksho_file_bad_name">Type a file name.</string>
 
     <string name="doksho_save_title">Save the changes?</string>
@@ -68,11 +66,8 @@
     <string name="doksho_save">Save</string>
     <string name="doksho_save_as">Save as…</string>
     <string name="doksho_save_discard">Don’t save</string>
-    <string name="doksho_save_as_title">Save as</string>
     <string name="doksho_save_saving">Saving…</string>
     <string name="doksho_save_done">Saved — %1$s</string>
     <string name="doksho_save_failed">Could not save into %1$s.</string>
     <string name="doksho_save_read_only">%1$s lent the file read-only, so it cannot be overwritten. Choose where to save it.</string>
-    <string name="doksho_save_overwrite">%1$s already exists. Overwrite it?</string>
-    <string name="doksho_save_overwrite_yes">Overwrite</string>
 </resources>

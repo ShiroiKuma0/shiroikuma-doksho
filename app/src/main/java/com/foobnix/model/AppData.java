@@ -427,6 +427,16 @@ public class AppData {
         return res;
     }
 
+    /** shiroikuma-doksho: the paths of all favourites, without touching the database. */
+    public java.util.Set<String> getFavoritePaths() {
+        java.util.Set<String> res = new java.util.HashSet<>();
+        for (SimpleMeta s : getAll(AppProfile.APP_FAVORITE_JSON)) {
+            res.add(s.getPath());
+            res.add(SimpleMeta.SyncSimpleMeta(s).getPath());
+        }
+        return res;
+    }
+
     public List<FileMeta> getAllFavoriteFolders() {
         List<SimpleMeta> favorites = getAll(AppProfile.APP_FAVORITE_JSON);
 

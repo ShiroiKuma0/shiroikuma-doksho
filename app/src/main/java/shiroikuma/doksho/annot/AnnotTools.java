@@ -390,7 +390,7 @@ public final class AnnotTools implements AnnotLayer.Actions {
             more.setTextColor(custom ? contrast(selected[0]) : DokshoViews.ink());
         };
         paint[0].run();
-        HorizontalScrollView scroll = new HorizontalScrollView(a);
+        HorizontalScrollView scroll = new shiroikuma.doksho.SideScroll(a);
         scroll.setTag(DokshoViews.NO_SKIN);
         scroll.setHorizontalScrollBarEnabled(false);
         scroll.addView(row);

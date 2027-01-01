@@ -74,6 +74,7 @@ Keep it a **small, legible layer** so rebases stay cheap:
     naming Librera, in all locales, with `白い熊 読書`; LibreraX kept) and
     `app/src/doksho/assets/licenses.html` (our header on top, crediting Librera Reader). **Re-run it
     after every upstream sync** and commit the output.
+    The same script says “directory” for “folder” in the strings of its table `DIRECTORIES` (en + ja).
   - `shiroikuma/icon/gen-icons.py` writes the icon overrides: `mipmap-anydpi-v26/icon_pdf_pro.xml`
     (launcher, splash, TTS notification layouts, file info, popups all use it),
     `mipmap-xxhdpi/icon_pdf_pro.png`, `drawable-xxhdpi/icon_pro_square.png`,
@@ -94,11 +95,19 @@ Keep it a **small, legible layer** so rebases stay cheap:
     block hidden; `librerax/LibreraX.java` — `showCannotOpen` keeps the notice without the LibreraX offer.
   - `model/LibreraSafSync.java` — `isActive` / `mergeDownloadLibrera` off: the profile never syncs
     with a Librera directory nor merges `Download/Librera` (Librera's own settings) into ours.
-  - `LibreraApp.java` (`DokshoStorage.register`), `OpenerActivity.java` — All files access asked
-    for on every open (`shiroikuma/doksho/DokshoStorage.java`): whenever the app comes to the
-    foreground without it, the system's All files access page opens (coming back from it is not a
-    new open); a book sent by another app waits for that answer before it is resolved — without the
-    access a PDF in shared storage is visible but unreadable and the opener gave up (白い熊 2026-10-05).
+  - `LibreraApp.java` (`DokshoStorage.register`), `OpenerActivity.java`, `MainTabs2.onAccessGranted` — All files
+    access (`shiroikuma/doksho/DokshoStorage.java`; black-yellow skill, “All files access is requested at the start”,
+    白い熊 2026-12-31): once per start by hand, where it is missing, a dialog of ours over the first free screen
+    (“Grant” → Android's page, “Not now” → Android's picker as the fallback until the next start). A book sent by
+    another app gets no dialog: the opener goes to Android's page itself and waits for the answer before it resolves
+    the book — without the access a PDF in shared storage is visible but unreadable and the opener gave up (白い熊
+    2026-10-05). UI page → Dialogs → File dialog has the row with the present state.
+  - Sharing: every `startActivity(Intent.createChooser(…))` is `shiroikuma.doksho.DokshoShare.start(…)` —
+    `android/utils/Apps.java`, `pdf/info/DialogSpeedRead.java`, `pdf/info/ExtUtils.java` (five),
+    `pdf/info/view/DragingDialogs.java` (three), `ui2/fragment/PrefFragment2.java`. After a sync,
+    `grep -rn createChooser app/src/main/java/com app/src/main/java/org` must print nothing.
+  - Folding: `org/ebookdroid/ui/viewer/VerticalViewActivity.java` — one line in `onConfigurationChanged`
+    (`DokshoFold.reopened`).
   - PDF tools (`shiroikuma/doksho/annot`): `pdf/info/wrapper/DocumentWrapperUI.java`,
     `sys/VerticalModeController.java`, `org/ebookdroid/core/DecodeServiceBase.java`,
     `org/ebookdroid/droids/mupdf/codec/MuPdfDocument.java`; `pdf/info/ExtUtils.java` (`filmPdf`);
@@ -176,9 +185,10 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   referenced by resource id. `DokshoLanguage.wrap` gives our own activities the chosen language.
 - **Long-press hints** — `DokshoSkin.tooltip` (Android 11+) moves a view's platform tooltip text to
   `DokshoViews.tip`, a panel in the toast roles; a view with a long-press action of its own shows none.
-- **`ColorPickerDialog`** — kxkb's picker: one-click swatches of the colours chosen before (newest
-  first, topped up with the house colours), a preview labelled `#AARRGGBB`, A/R/G/B sliders; live,
-  Cancel reverts, OK remembers. **`FontPickerDialog`** + **`DokshoFonts`** — every font drawn in its own
+- **`ColorPickerDialog`** — the house picker in `share/Panel`: at the top, always in sight, what is coloured
+  (`show`: a plate with `#AARRGGBB`; `choose`: what the caller draws, the share pill), then one-click swatches of
+  the colours chosen before (newest first, topped up with the house colours), R/G/B sliders and the code field, all
+  following each other. `show` has A too and is live, Cancel reverts; `choose` changes nothing before OK. **`FontPickerDialog`** + **`DokshoFonts`** — every font drawn in its own
   glyphs; import copies a .ttf/.otf/.ttc into `files/fonts` (travels in the export).
 - **`DokshoSkin`** + **`SkinDrawable`** — the app-wide skin. Librera paints in code, so a theme cannot
   reach it: every window is walked after each layout pass and repainted by role (neutral ink → text /
@@ -224,8 +234,57 @@ All in `app/src/main/java/shiroikuma/doksho/` (fork-only files):
   tools are) unless the open is the reader's own mode switch — the same file reopened from inside a
   reader activity. The UI page link is also the first row of the Preferences page / sidebar
   (`PrefFragment2` → `DokshoUiActivity.addLink`).
+- **`DokshoFileDialog`** + **`files/*`** — the ONE file dialog for every save / open / choose-directory of the
+  fork (black-yellow skill, “File dialog — one for every disk operation”, 白い熊 2026-12-31), ported from
+  白い熊 書類管理 (`filelist/SkSaveDialog.kt` and its neighbours; a change of the form is made there first).
+  `DokshoFileDialog` is the front every caller uses (`open` / `save` / `directory` / `pickTagList`, with the
+  line under the title as a string id); `FileDialog` the shell (insets, menus and panels inside the frame,
+  what steps aside when room is short); `ListView` the five looks, thin lines and grip; `SearchView` field,
+  pills, info, tag panel; `SearchFilters` the model for the house `FilterHead` (`setFieldShown(false)`: the
+  dialog has its own field); `SearchSession` walks the tree once off the main thread and filters in memory;
+  `TagNames` the rules of names, tags and queries — plain Java, **ported from `SkTagNames.kt`, never changed
+  here alone**; `TagStore` what is remembered (order, looks, hidden ones in `doksho_ui` as `fd_*`, exported;
+  directories used last and the tag list's path in `doksho_file_dialog`, not exported); `Places`, `Thumbs`.
+  `SystemPicker` is Android's own picker for when the All files access is missing. Colours: roles `C_FD_*`
+  (UI page → Dialogs → File dialog). Strings: `strings_doksho_files.xml`, en + ja. The library's
+  directories and the Directories tab's storages: see `DokshoPlaces`.
+- **`DokshoBrowse`** — the Directories tab in the form of the file dialog (白い熊, 2027-01-01): `FileDialog` in
+  `Mode.BROWSE` (no head, frame or foot; hearts on the rows, covers of books in the tiles, a directory's menu by a
+  long press, a ⋮ menu; `FileDialog.Browser` is what the tab does) laid over upstream's list, which comes forward only
+  without the access and for a provider's address without a path. Hooks: `BrowseFragment2` (`onCreateView`, `populate`,
+  `displayAnyPath`, `isBackPressed`, `notifyFragment`, `onDestroyView`; `deleteFolderPopup` public),
+  `AppData.getFavoritePaths`. Each page keeps clear of the bars itself (`keepClear`), not through `UIFragment`'s
+  floating header.
+- **Librera's chooser** (`pdf/info/widget/ChooserDialogFragment.java`) asks through our file dialog with the access:
+  its four starters give a fragment that is never shown, and `setOnSelectListener` opens the dialog. Every caller names
+  what it is for and the endings it takes with `.purpose(…)`; after a sync,
+  `grep -rn -A4 "ChooserDialogFragment.c" app/src/main/java/com` must show one at each.
+- **`DokshoShare`** + **`share/*`** — the ONE share dialog in place of the system's sheet (black-yellow skill,
+  “Share dialog” and “The editor of a share pill”, 白い熊 2026-12-31), ported from 白い熊 記事 (`sk/SkShare*.java`,
+  `SkShareEditor.kt`). `DokshoShare.start(context, intent, title)` takes what upstream gave to `createChooser`;
+  `SharePanel` the dialog (pills, order, hidden apps, menus, sending), `ScrollMarks` the fades, grip and floating
+  count, `ShareEditor` the editor of a pill, `AppPicker` the installed apps
+  and `SharePicture` the PNG of 96 × 96 px made of an app's icon or a picture (both kept with the pill), `SharePill` its look and the 25 glyphs (**their keys are the same in
+  every app and never change**), `ShareStore` what is kept (`share_*` in `doksho_ui`, exported), `ShareTargets`
+  the contract for direct targets, `PickDestination` the activity that asks the other app, `Panel` / `PillMenu`
+  the frame and menus. Colours: roles `C_SH_*` (UI page → Dialogs → Share dialog). Strings:
+  `strings_doksho_share.xml`, en + ja. `DictsHelper`'s `ACTION_SEND` is a dictionary look-up, not a share.
+- **`DokshoPlaces`** — the library's directories and the storages of the Directories tab chosen in our file dialog (白い熊,
+  2026-12-31): new ones are real paths, kept in `BookCSS.dokshoPlaces` (JSON) beside upstream's `pathSAF`, whose SAF
+  addresses and grants stay untouched. Upstream itself turns a SAF address of the library into its path when the settings
+  are read with the All files access (`withSafFoldersAsPaths`, widening one inside Download to Download); a path on our
+  list is exempt from that. The same directory is recognised in both forms (`isSame`) and scanned once (`isCovered`).
+  Android's picker remains: without the access, for giving a lost grant again (`askToRegrantLibraryStorage`), and in
+  `LibreraSafSync.startPick`, which is reached only without the access. Hooks: `MainTabs2` (`startAddLibraryStorage`,
+  `onLibraryDirectoryAdded`), `BrowseFragment2` (menu, *Add storage*), `BookCSS` (field, `load1`), `AppProfile.resetSettings`,
+  `PrefDialogs.addSearchPath`, `SearchAllBooksWorker`, `CheckDeletedBooksWorker`.
+- **`SideScroll`** — every line of ours that scrolls sideways (never a bare `HorizontalScrollView`): clipped at its
+  own edge.
+- **`DokshoFold`** — folding and unfolding in Scroll mode: the flavour manifest gives `VerticalViewActivity` the
+  missing `configChanges` (upstream names only the turn), so that Android no longer closes the reader with an open
+  Save as; a PDF is laid out in place, a text book is recreated as before. Book mode is as upstream.
 - **`ExportImportPanel`** + **`backup/ShiroikumaExport`** — the family Export / Import (ported from
-  termux-api): SAF export directory (device-local `doksho_eximport`), ZIP
+  termux-api): export directory chosen with the file dialog (a file Uri; device-local `doksho_eximport`), ZIP
   `shiroikuma-doksho_<yyyy-MM-dd_HH-mm-ss>.zip` written as `.part` and renamed, categories **ui**
   (page prefs + imported fonts), **settings** (`app-State/CSS/WebDict/WebSearch/TextReplacement.json`
   + `AppTemp` prefs minus device keys), **library** (bookmarks, progress, recent, favourites, exclude,

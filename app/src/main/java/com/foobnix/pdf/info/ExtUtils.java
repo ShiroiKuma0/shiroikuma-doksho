@@ -1448,7 +1448,7 @@ public class ExtUtils {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            a.startActivity(Intent.createChooser(intent, a.getString(R.string.send_file_to)));
+            shiroikuma.doksho.DokshoShare.start(a, intent, a.getString(R.string.send_file_to));
         } catch (Exception e) {
             LOG.e(e);
             Toast.makeText(a, "" + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -1525,7 +1525,7 @@ public class ExtUtils {
                     shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     shareIntent.putExtra(Intent.EXTRA_STREAM, getUriProvider(a, oFile));
                     shareIntent.setType("image/jpeg");
-                    a.startActivity(Intent.createChooser(shareIntent, a.getString(R.string.send_snapshot_of_the_page)));
+                    shiroikuma.doksho.DokshoShare.start(a, shareIntent, a.getString(R.string.send_snapshot_of_the_page));
                 } catch (Exception e) {
                     Toast.makeText(a, R.string.msg_unexpected_error, Toast.LENGTH_LONG).show();
                     LOG.e(e);
@@ -1561,7 +1561,7 @@ public class ExtUtils {
             intent.putExtra(Intent.EXTRA_TEXT, result.toString());
         }
 
-        a.startActivity(Intent.createChooser(intent, a.getString(R.string.export_bookmarks)));
+        shiroikuma.doksho.DokshoShare.start(a, intent, a.getString(R.string.export_bookmarks));
     }
 
     public static void sendAllBookmarksTo(final Activity a) {
@@ -1587,13 +1587,13 @@ public class ExtUtils {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, result.toString());
-        a.startActivity(Intent.createChooser(intent, a.getString(R.string.export_bookmarks)));
+        shiroikuma.doksho.DokshoShare.start(a, intent, a.getString(R.string.export_bookmarks));
     }
 
     public static void exportAllBookmarksToFile(final FragmentActivity a) {
         String sampleName = "Bookmarks-All-" + ExportSettingsManager.getSampleJsonConfigName(a, ".TXT.txt");
 
-        ChooserDialogFragment.createFile(a, sampleName).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+        ChooserDialogFragment.createFile(a, sampleName).purpose(R.string.doksho_fd_for_bookmarks_save).setOnSelectListener(new ResultResponse2<String, Dialog>() {
             @Override public boolean onResultRecive(String nPath, Dialog dialog) {
                 File toFile = new File(nPath);
                 LOG.d("exportAllBookmarksToFile 1", toFile);
@@ -1624,7 +1624,7 @@ public class ExtUtils {
         }
 
         String sampleName = "Bookmarks-All-" + ExportSettingsManager.getSampleJsonConfigName(a, ".JSON.txt");
-        ChooserDialogFragment.chooseFile(a, sampleName).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+        ChooserDialogFragment.chooseFile(a, sampleName).purpose(R.string.doksho_fd_for_bookmarks_open, "txt", "json").setOnSelectListener(new ResultResponse2<String, Dialog>() {
             @Override public boolean onResultRecive(String nPath, Dialog dialog) {
                 File toFile = new File(nPath);
                 LOG.d("importAllBookmarksFromJson", toFile);
@@ -1664,7 +1664,7 @@ public class ExtUtils {
         }
         sampleName = TxtUtils.fixFileName(sampleName);
 
-        ChooserDialogFragment.chooseFile(a, sampleName).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+        ChooserDialogFragment.chooseFile(a, sampleName).purpose(R.string.doksho_fd_for_bookmarks_save).setOnSelectListener(new ResultResponse2<String, Dialog>() {
             @Override public boolean onResultRecive(String nPath, Dialog dialog) {
                 File toFile = new File(nPath);
                 if (toFile == null || toFile.getName().trim().length() == 0) {
@@ -1718,7 +1718,7 @@ public class ExtUtils {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, getAllExportString(a, BookmarksData.get()));
-        a.startActivity(Intent.createChooser(intent, a.getString(R.string.export_bookmarks)));
+        shiroikuma.doksho.DokshoShare.start(a, intent, a.getString(R.string.export_bookmarks));
     }
 
     public static void openPDFInTextReflow(final Activity a,

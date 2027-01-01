@@ -201,6 +201,10 @@ public class SearchAllBooksWorker extends MessageWorker {
                     continue;
                 }
                 if (ExtUtils.isExteralSD(path)) {
+                    // shiroikuma-doksho: not a second time when a path of the library holds it
+                    if (shiroikuma.doksho.DokshoPlaces.isCovered(getApplicationContext(), path, AppProfile.libraryFolders())) {
+                        continue;
+                    }
                     LOG.d("Search in storage: " + path);
                     if (!SearchCore.searchSaf(itemsMeta, getApplicationContext(), path, ExtUtils.seachExts, this::isStopped)) {
                         LOG.d("SearchAllBooksWorker", "not listed in full, its books are kept", path);

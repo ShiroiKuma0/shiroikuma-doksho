@@ -109,7 +109,7 @@ public class PrefDialogs {
             return false;
         }
         for (String str : JsonDB.get(BookCSS.get().searchPathsJson)) {
-            if (str != null && str.trim().length() != 0 && nPath.equals(str)) {
+            if (str != null && str.trim().length() != 0 && shiroikuma.doksho.DokshoPlaces.isSame(nPath, str)) {
                 Toast.makeText(a, String.format("[ %s == %s ] %s", nPath, str,
                         a.getString(R.string.this_directory_is_already_in_the_list)), Toast.LENGTH_LONG).show();
                 return false;
@@ -167,7 +167,7 @@ public class PrefDialogs {
                 Android6.checkPermissions(a, false);
                 return;
             }
-            ChooserDialogFragment.chooseFolder(a, BookCSS.get().dirLastPath).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+            ChooserDialogFragment.chooseFolder(a, BookCSS.get().dirLastPath).purpose(R.string.doksho_fd_for_library).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                 @Override
                 public boolean onResultRecive(String nPath, Dialog dialog) {
                     if (addSearchPath(a, nPath)) {
@@ -350,7 +350,7 @@ public class PrefDialogs {
     public static void importDialog(final FragmentActivity activity) {
         String sampleName = ExportSettingsManager.getSampleJsonConfigName(activity, EXPORT_BACKUP_ZIP);
 
-        ChooserDialogFragment.chooseFile(activity, sampleName).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+        ChooserDialogFragment.chooseFile(activity, sampleName).purpose(R.string.doksho_fd_for_import, "zip", "json", "txt").setOnSelectListener(new ResultResponse2<String, Dialog>() {
 
             @Override
             public boolean onResultRecive(String result1, Dialog result2) {
@@ -583,7 +583,7 @@ public class PrefDialogs {
 
     public static void exportDialog(final FragmentActivity activity) {
         String sampleName = ExportSettingsManager.getSampleJsonConfigName(activity, EXPORT_BACKUP_ZIP);
-        ChooserDialogFragment.createFile(activity, sampleName).setOnSelectListener(new ResultResponse2<String, Dialog>() {
+        ChooserDialogFragment.createFile(activity, sampleName).purpose(R.string.doksho_fd_for_settings_save).setOnSelectListener(new ResultResponse2<String, Dialog>() {
 
             @Override
             public boolean onResultRecive(String result1, Dialog result2) {

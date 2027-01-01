@@ -115,7 +115,7 @@ public class Apps {
         emailIntent.putExtra(android.content.Intent.EXTRA_TEXT, msg);
 
         try {
-            c.startActivity(Intent.createChooser(emailIntent, title));
+            shiroikuma.doksho.DokshoShare.start(c, emailIntent, title);
         } catch (android.content.ActivityNotFoundException ex) {
             Toast.makeText(c, R.string.there_are_no_email_applications_installed_, Toast.LENGTH_SHORT)
                  .show();

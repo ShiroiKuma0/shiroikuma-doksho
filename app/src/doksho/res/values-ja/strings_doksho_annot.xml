@@ -56,8 +56,6 @@
     <string name="doksho_annot_font_embed_note">フォントファイルは、入力欄で使う文字だけに絞って PDF に埋め込まれます。</string>
     <string name="doksho_annot_font_missing">このフォントには %1$d 文字分の字形がありません。その文字は空の四角で表示されます。</string>
 
-    <string name="doksho_file_empty">何もありません。</string>
-    <string name="doksho_file_save">保存</string>
     <string name="doksho_file_bad_name">ファイル名を入力してください。</string>
 
     <string name="doksho_save_title">変更を保存しますか？</string>
@@ -67,11 +65,8 @@
     <string name="doksho_save">保存</string>
     <string name="doksho_save_as">名前を付けて保存…</string>
     <string name="doksho_save_discard">保存しない</string>
-    <string name="doksho_save_as_title">名前を付けて保存</string>
     <string name="doksho_save_saving">保存中…</string>
     <string name="doksho_save_done">保存しました — %1$s</string>
     <string name="doksho_save_failed">%1$s に保存できませんでした。</string>
     <string name="doksho_save_read_only">このファイルは %1$s から読み取り専用で渡されたため、上書きできません。保存先を選んでください。</string>
-    <string name="doksho_save_overwrite">%1$s は既に存在します。上書きしますか？</string>
-    <string name="doksho_save_overwrite_yes">上書き</string>
 </resources>

@@ -1976,7 +1976,7 @@ public class PrefFragment2 extends UIFragment {
             }
             ChooserDialogFragment.chooseFolder(getActivity(),
                                                                         AppSP.get().getRootPath(getActivity()))
-                                                                .setOnSelectListener(
+                                                                .purpose(R.string.doksho_fd_for_settings_dir).setOnSelectListener(
                                                                         new ResultResponse2<String, Dialog>() {
                                                                             @Override
                                                                             public boolean onResultRecive(String nPath,
@@ -2009,7 +2009,7 @@ public class PrefFragment2 extends UIFragment {
                                                   @Override public void onClick(View v) {
                                                       ChooserDialogFragment.chooseFolder(getActivity(),
                                                                                    BookCSS.get().fontFolder)
-                                                                           .setOnSelectListener(
+                                                                           .purpose(R.string.doksho_fd_for_fonts).setOnSelectListener(
                                                                                    new ResultResponse2<String, Dialog>() {
                                                                                        @Override
                                                                                        public boolean onResultRecive(
@@ -2037,7 +2037,7 @@ public class PrefFragment2 extends UIFragment {
                                                       @Override public void onClick(View v) {
                                                           ChooserDialogFragment.chooseFolder(getActivity(),
                                                                                        BookCSS.get().downlodsPath)
-                                                                               .setOnSelectListener(
+                                                                               .purpose(R.string.doksho_fd_for_downloads).setOnSelectListener(
                                                                                        new ResultResponse2<String, Dialog>() {
                                                                                            @Override
                                                                                            public boolean onResultRecive(
@@ -2065,7 +2065,7 @@ public class PrefFragment2 extends UIFragment {
                                                 @Override public void onClick(View v) {
                                                     ChooserDialogFragment.chooseFolder(getActivity(),
                                                                                  BookCSS.get().syncDropboxPath)
-                                                                         .setOnSelectListener(
+                                                                         .purpose(R.string.doksho_fd_for_sync).setOnSelectListener(
                                                                                  new ResultResponse2<String, Dialog>() {
                                                                                      @Override
                                                                                      public boolean onResultRecive(
@@ -2093,7 +2093,7 @@ public class PrefFragment2 extends UIFragment {
                                                  @Override public void onClick(View v) {
                                                      ChooserDialogFragment.chooseFolder(getActivity(),
                                                                                   BookCSS.get().ttsSpeakPath)
-                                                                          .setOnSelectListener(
+                                                                          .purpose(R.string.doksho_fd_for_recordings).setOnSelectListener(
                                                                                   new ResultResponse2<String, Dialog>() {
                                                                                       @Override
                                                                                       public boolean onResultRecive(
@@ -2120,7 +2120,7 @@ public class PrefFragment2 extends UIFragment {
                                                   @Override public void onClick(View v) {
                                                       ChooserDialogFragment.chooseFolder(getActivity(),
                                                                                    BookCSS.get().backupPath)
-                                                                           .setOnSelectListener(
+                                                                           .purpose(R.string.doksho_fd_for_backups).setOnSelectListener(
                                                                                    new ResultResponse2<String, Dialog>() {
                                                                                        @Override
                                                                                        public boolean onResultRecive(
@@ -3336,7 +3336,7 @@ public class PrefFragment2 extends UIFragment {
             return;
         }
         ChooserDialogFragment.chooseFolder(getActivity(), BookCSS.get().dirLastPath)
-                             .setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                             .purpose(R.string.doksho_fd_for_library).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                                  @Override public boolean onResultRecive(String nPath, Dialog dialog) {
                                      if (PrefDialogs.addSearchPath(getActivity(), nPath)) {
                                          showSearchPaths();
@@ -3439,7 +3439,7 @@ public class PrefFragment2 extends UIFragment {
         emailIntent.putExtra(android.content.Intent.EXTRA_TEXT, "Hi Support, ");
 
         try {
-            startActivity(Intent.createChooser(emailIntent, getActivity().getString(R.string.send_mail)));
+            shiroikuma.doksho.DokshoShare.start(getActivity(), emailIntent, getActivity().getString(R.string.send_mail));
         } catch (android.content.ActivityNotFoundException ex) {
             Toast.makeText(getContext(), R.string.there_are_no_email_applications_installed_, Toast.LENGTH_SHORT)
                  .show();

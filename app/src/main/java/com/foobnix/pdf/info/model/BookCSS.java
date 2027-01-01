@@ -199,6 +199,7 @@ public class BookCSS {
     public String radioJson;
     public String dirLastPath;
     public String pathSAF = "";
+    public String dokshoPlaces = ""; // shiroikuma-doksho: directories chosen in our file dialog, DokshoPlaces
     public boolean isSyncWifiOnly;
     public boolean isSyncPullToRefresh = false; // the Sync tab has its own button
     public boolean isSyncAnimation = true;
@@ -588,6 +589,7 @@ public class BookCSS {
         resetToDefault(c);
         // the folders are the profile's own: a profile without any must not keep the last one's
         instance.searchPathsJson = null;
+        instance.dokshoPlaces = "";
 
         IO.readObj(AppProfile.syncCSS, instance);
 
@@ -606,12 +608,16 @@ public class BookCSS {
             // No list at all is a profile that has never had one; an empty one, a user who took
             // every folder out
             final boolean neverSet = TxtUtils.isEmpty(instance.searchPathsJson);
-            List<String> filtered = filtered(JsonDB.get(instance.searchPathsJson));
+            // shiroikuma-doksho: a directory chosen in our file dialog stays the path it is
+            final List<String> library = JsonDB.get(instance.searchPathsJson);
+            final List<String> chosen = shiroikuma.doksho.DokshoPlaces.chosen(library, instance.dokshoPlaces);
+            List<String> filtered = filtered(shiroikuma.doksho.DokshoPlaces.without(library, chosen));
             if (Android6.canWrite(c)) {
                 filtered = withSafFoldersAsPaths(filtered, instance.pathSAF);
             } else {
                 filtered = readableWithoutPermission(c, filtered);
             }
+            filtered = shiroikuma.doksho.DokshoPlaces.with(filtered, chosen);
             // Without the permission a clean install has no folder - but the list is left unset
             // rather than saved empty. The settings kept then are carried over once the
             // permission is given (LibreraSafSync.mergeDownloadLibrera), and an empty list among

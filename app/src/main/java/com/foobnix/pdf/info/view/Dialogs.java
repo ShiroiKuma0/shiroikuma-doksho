@@ -304,7 +304,7 @@ public class Dialogs {
             if (save.run()) {
 
             }
-            ChooserDialogFragment.createFile((FragmentActivity) activity, "TTS-RegEx.txt").setOnSelectListener((result1, result2) -> {
+            ChooserDialogFragment.createFile((FragmentActivity) activity, "TTS-RegEx.txt").purpose(R.string.doksho_fd_for_rules_save).setOnSelectListener((result1, result2) -> {
 
                 //errors
                 try {
@@ -339,7 +339,7 @@ public class Dialogs {
         importFile.setPadding(Dips.DP_2, Dips.DP_2, Dips.DP_2, Dips.DP_2);
         importFile.setOnClickListener(v -> {
 
-            ChooserDialogFragment.chooseFile((FragmentActivity) activity, "TTS-RegEx.txt").setOnSelectListener((result1, result2) -> {
+            ChooserDialogFragment.chooseFile((FragmentActivity) activity, "TTS-RegEx.txt").purpose(R.string.doksho_fd_for_rules_open, "txt").setOnSelectListener((result1, result2) -> {
 
                 try {
                     LinkedJSONObject linkedJsonObject = new LinkedJSONObject();
@@ -421,7 +421,7 @@ public class Dialogs {
         addDict.setText(activity.getString(R.string.add_dictionary) + " (.txt RegEx @Voice)");
         addDict.setPadding(Dips.DP_2, Dips.DP_2, Dips.DP_2, Dips.DP_2);
         addDict.setOnClickListener(v -> {
-            ChooserDialogFragment.chooseFile((FragmentActivity) activity, ".txt").setOnSelectListener((result1, result2) -> {
+            ChooserDialogFragment.chooseFile((FragmentActivity) activity, ".txt").purpose(R.string.doksho_fd_for_dictionary, "txt").setOnSelectListener((result1, result2) -> {
                 if (!StringDB.contains(BookCSS.get().dictPath, result1)) {
                     StringDB.add(BookCSS.get().dictPath, result1, result ->
                             BookCSS.get().dictPath = result);

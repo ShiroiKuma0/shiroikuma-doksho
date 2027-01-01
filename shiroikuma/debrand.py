@@ -34,6 +34,56 @@ JA_FILL = {
     "close_book_and_application": "白い熊 読書 を終了",
 }
 
+# A directory is a directory (白い熊, 2027-01-01): the tab, the library's directories, the choosers and what
+# belongs to them, English and Japanese. key: (English, Japanese). Upstream's sync and cloud texts are not here.
+DIRECTORIES = {
+    "folders": ("Directories", "ディレクトリ"),
+    "folder": ("Directory", "ディレクトリ"),
+    "scan_device_for_new_books": ("Directories to Scan", None),
+    "library_folders": ("Library Directories", "ライブラリのディレクトリ"),
+    "add_folder": ("Add directory", "ディレクトリを追加"),
+    "add_resource": (None, "ストレージを追加"),
+    "display_all_file_types_in_folders": (None, "すべての種類のファイルを表示する"),
+    "search_in_the_subfolders": ("Include subdirectories", "サブディレクトリを含める"),
+    "folder_with_fonts": (None, "フォントのディレクトリ"),
+    "folder_for_downloaded_books": (None, "ダウンロードした本のディレクトリ"),
+    "backup_folder": (None, "バックアップのディレクトリ"),
+    "audio_books_folder": (None, "音声ファイルのディレクトリ"),
+    "add_all_books_with_permission": (
+        "Please allow the app to scan your Download directory to automatically add books to your library.",
+        "本を自動的にライブラリに追加するため、ダウンロードのディレクトリを読み取ることを許可してください。"),
+    "allow_access_to_see_files": (
+        "Allow access to all files to see the books in this directory. Without it, only its directories are shown.",
+        "このディレクトリの本を表示するには、すべてのファイルへのアクセスを許可してください。許可がないと、ディレクトリだけが表示されます。"),
+    "regrant_folder_title": ("Allow access to the directory again", "ディレクトリへのアクセスを再度許可"),
+    "regrant_folder_msg": (
+        "The app can no longer read %1$s: Android forgets the directories you handed over when the app is "
+        "reinstalled. Choose the directory again on the next screen.",
+        "アプリは %1$s を読み取れなくなりました。アプリを再インストールすると、Android はディレクトリへのアクセス権を"
+        "削除します。次の画面でもう一度ディレクトリを選択してください。"),
+    "cd_return_to_the_parent_folder": ("Back to the root directory", "親ディレクトリに戻る"),
+    "favorite_folders_and_books": ("Favorite Books and Directories", "お気に入りの本とディレクトリ"),
+    "open_folder_as_a_book": (None, "画像を一冊の本として開く"),
+    "delete_the_directory_all_the_files_in_the_directory_": (
+        "Delete the directory with everything in it?", "ディレクトリを中身ごと削除しますか？"),
+    "ignore_folder_scan_if_nomedia_file_exists": (
+        "Ignore directories with .nomedia files", ".nomedia ファイルのあるディレクトリを無視する"),
+    "record_files_count": ("Recordings in this directory: %1$d", "このディレクトリの録音: %1$d"),
+    "create_folder": ("New Directory", "ディレクトリを作成"),
+    "go_to_the_folder": ("Go to Directory", "ディレクトリに移動"),
+    "folder_selected": ("Directory selected", "選択したディレクトリ"),
+    "сreate_a_folder_with_the_name_of_the_book": (
+        "Create a directory with the name of the book", "本の名前でディレクトリを作成する"),
+    "folder_preview": ("Directory preview", "ディレクトリのプレビュー"),
+    "current_folder": ("Current Directory", "現在のディレクトリ"),
+    "search_error_msg1": (
+        "Search was not complete. Please select a different directory or try again.",
+        "検索が完了しませんでした。別のディレクトリを選択するか、もう一度お試しください。"),
+    "remove_library_folder": (
+        "Remove this directory from the library? The files in it will not be deleted.",
+        "このディレクトリをライブラリから外しますか？中のファイルは削除されません。"),
+}
+
 STRING = re.compile(r'(<string\b[^>]*>)(.*?)(</string>)', re.S)
 # "Librera" as a word (not "LibreraX"), plus the Arabic transliteration one locale uses.
 BRAND = re.compile(r'Librera(?!X)|ليبريرا')
@@ -77,6 +127,15 @@ def main():
             for key, value in JA_FILL.items():
                 if f'name="{key}"' in ours and f'name="{key}"' not in have:
                     f.write(f'    <string name="{key}">{value}</string>\n')
+                    total += 1
+    for i, values_dir in enumerate(("values", "values-ja")):
+        theirs = open(os.path.join(MAIN, "values", "strings.xml"), encoding="utf-8").read()
+        with open(os.path.join(OUT, values_dir, OUT_FILE), "a", encoding="utf-8") as f:
+            for key, words in DIRECTORIES.items():
+                if f'name="{key}"' not in theirs:
+                    raise SystemExit(f"{key}: upstream has no such string any more — update DIRECTORIES")
+                if words[i]:
+                    f.write(f'    <string name="{key}">{words[i]}</string>\n')
                     total += 1
     for dest in glob.glob(os.path.join(OUT, "values*", OUT_FILE)):
         with open(dest, "a", encoding="utf-8") as f:

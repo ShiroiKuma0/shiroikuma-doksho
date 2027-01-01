@@ -520,7 +520,7 @@ public final class DokshoDiag {
                 .putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                 .putExtra(Intent.EXTRA_SUBJECT, Doksho.NAME + " diagnostics")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        return Intent.createChooser(send, null);
+        return send;
     }
 
     /**
@@ -528,13 +528,29 @@ public final class DokshoDiag {
      * chosen directory; returns its name.
      */
     @NonNull
-    public static String export(@NonNull Context c, @NonNull Uri tree) throws Exception {
-        DocumentFile root = DocumentFile.fromTreeUri(c, tree);
-        if (root == null || !root.canWrite()) throw new IllegalStateException(c.getString(R.string.doksho_diag_export_not_writable));
+    public static String export(@NonNull Context c, @NonNull Uri chosen) throws Exception {
         String name = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date()) + "_doksho-diag";
-        DocumentFile sub = root.createDirectory(name);
-        if (sub == null) throw new IllegalStateException(c.getString(R.string.doksho_diag_export_not_writable));
         byte[] buf = new byte[256 * 1024];
+        if (!"file".equals(chosen.getScheme()) || chosen.getPath() == null) return exportToTree(c, chosen, name, buf);
+        File root = new File(chosen.getPath());
+        if (!root.isDirectory() || !root.canWrite()) throw new IllegalStateException(c.getString(R.string.doksho_diag_export_not_writable));
+        File sub = new File(root, name);
+        if (!sub.mkdirs()) throw new IllegalStateException(c.getString(R.string.doksho_diag_export_not_writable));
+        for (File f : files(c)) {
+            try (InputStream in = new FileInputStream(f);
+                 OutputStream os = new FileOutputStream(new File(sub, f.getName()))) {
+                int n;
+                while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+            }
+        }
+        return name;
+    }
+
+    /** The same into a directory of Android's own picker, which answers when the All files access is missing. */
+    private static String exportToTree(Context c, Uri tree, String name, byte[] buf) throws Exception {
+        DocumentFile root = DocumentFile.fromTreeUri(c, tree);
+        DocumentFile sub = root == null || !root.canWrite() ? null : root.createDirectory(name);
+        if (sub == null) throw new IllegalStateException(c.getString(R.string.doksho_diag_export_not_writable));
         for (File f : files(c)) {
             DocumentFile out = sub.createFile("application/octet-stream", f.getName());
             if (out == null) throw new IllegalStateException(f.getName());

@@ -1,34 +1,47 @@
 package shiroikuma.doksho;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.foobnix.pdf.info.R;
 
+import java.util.LinkedHashSet;
 import java.util.Locale;
+
+import shiroikuma.doksho.files.Look;
+import shiroikuma.doksho.share.Panel;
 
 import static shiroikuma.doksho.DokshoViews.dp;
 
 /**
- * The house colour picker (kxkb's {@code ColorPicker}, ported): above everything a row of one-click
- * swatches — the colours chosen before, newest first, topped up with the house colours; then a
- * preview filled with the colour and labelled with its {@code #AARRGGBB}; then the four A / R / G /
- * B sliders with their values.
+ * The house colour picker. At the top, always in sight, what is being coloured as it will look — the
+ * colour itself with its code, or the thing the caller draws; under it, scrolling when there is no room,
+ * a row of one-click swatches (the colours chosen before, newest first, topped up with the house
+ * colours), a slider for each of red, green and blue with its value, and the code to type. Swatches,
+ * sliders and code follow each other.
  *
- * <p>Every move applies live through {@code onColor}, so the page and its previews show the colour
- * at once; Cancel (or dismissing) puts the starting colour back, OK keeps it and remembers it.
+ * <p>{@link #show} has a slider for the opacity too and applies every move live, so that the page behind
+ * shows the colour at once; Cancel puts the starting colour back. {@link #choose} changes nothing before OK.
  */
 public final class ColorPickerDialog {
 
@@ -36,148 +49,220 @@ public final class ColorPickerDialog {
         void onColor(int color);
     }
 
-    private ColorPickerDialog() {
+    /** What is coloured, drawn in a colour. */
+    public interface Preview {
+        View of(int color);
     }
 
-    public static void show(@NonNull Activity activity, @NonNull String title, final int initial, @NonNull OnColor onColor) {
+    private static final int[] SHIFT = {24, 16, 8, 0};
+    private static final String[] LABEL = {"A", "R", "G", "B"};
+    private static final int[] SAID = {R.string.doksho_cp_opacity, R.string.doksho_cp_red, R.string.doksho_cp_green, R.string.doksho_cp_blue};
+
+    private final Activity a;
+    private final boolean opacity;
+    private final OnColor live;
+    private final SeekBar[] bars = new SeekBar[4];
+    private final TextView[] values = new TextView[4];
+    private final EditText code;
+    private final FrameLayout sample;
+    private final Preview preview;
+    private int color;
+    /** While one control is being followed, the others do not answer. */
+    private boolean following;
+
+    public static void show(@NonNull Activity a, @NonNull String title, int initial, @NonNull OnColor onColor) {
+        new ColorPickerDialog(a, title, initial, null, onColor);
+    }
+
+    /** One of the colours without opacity, shown on the thing itself. */
+    public static void choose(@NonNull Activity a, @NonNull String title, int initial, @NonNull Preview preview, @NonNull OnColor onColor) {
+        new ColorPickerDialog(a, title, initial | 0xFF000000, preview, onColor);
+    }
+
+    private ColorPickerDialog(Activity a, String title, int initial, @Nullable Preview preview, OnColor onColor) {
+        this.a = a;
+        opacity = preview == null;
+        live = opacity ? onColor : null;
+        this.preview = preview != null ? preview : this::plate;
         final int ink = DokshoViews.ink();
-        final int[] argb = {Color.alpha(initial), Color.red(initial), Color.green(initial), Color.blue(initial)};
-        final SeekBar[] bars = new SeekBar[4];
-        final TextView[] values = new TextView[4];
 
-        LinearLayout box = new LinearLayout(activity);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(activity, 20), dp(activity, 16), dp(activity, 20), dp(activity, 16));
-        box.setBackground(DokshoViews.panelBackground(activity));
-        box.setTag(DokshoViews.NO_SKIN);
+        Panel panel = new Panel(a, title, R.drawable.doksho_ic_palette, DokshoUi.i(DokshoUi.C_DLG_ICON));
+        int side = dp(a, 20) - panel.frame;
+        sample = new FrameLayout(a);
+        sample.setPadding(side, dp(a, 8), side, dp(a, 14));
+        panel.body.addView(sample, new LinearLayout.LayoutParams(Panel.MATCH, Panel.WRAP));
 
-        TextView head = DokshoViews.text(activity, title, 18, ink, true);
-        head.setPadding(0, 0, 0, dp(activity, 10));
-        box.addView(head);
-
-        final TextView preview = DokshoViews.text(activity, "", 16, ink, false);
-        preview.setGravity(Gravity.CENTER);
-        preview.setMinHeight(dp(activity, 52));
-
-        final boolean[] applying = {false};
-        final Runnable refresh = () -> {
-            int c = Color.argb(argb[0], argb[1], argb[2], argb[3]);
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(c);
-            bg.setStroke(Math.max(1, dp(activity, 1.5f)), ink);
-            bg.setCornerRadius(dp(activity, 6));
-            preview.setBackground(bg);
-            preview.setText(String.format(Locale.ROOT, "#%08X", c));
-            preview.setTextColor(readableOn(c));
-            for (int i = 0; i < 4; i++) values[i].setText(String.valueOf(argb[i]));
-            onColor.onColor(c);
-        };
-        final Runnable setBars = () -> {
-            applying[0] = true;
-            for (int i = 0; i < 4; i++) bars[i].setProgress(argb[i]);
-            applying[0] = false;
-        };
-
-        // one-click swatches: the colours picked before
-        LinearLayout swatches = new LinearLayout(activity);
-        swatches.setOrientation(LinearLayout.HORIZONTAL);
-        swatches.setTag(DokshoViews.NO_SKIN);
-        for (final int sw : DokshoUi.recentColors()) {
-            View v = new View(activity);
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(sw);
-            bg.setStroke(Math.max(1, dp(activity, 1.5f)), ink);
-            bg.setCornerRadius(dp(activity, 4));
-            v.setBackground(bg);
-            v.setTag(DokshoViews.NO_SKIN);
-            v.setContentDescription(String.format(Locale.ROOT, "#%08X", sw));
-            v.setOnClickListener(x -> {
-                argb[0] = Color.alpha(sw);
-                argb[1] = Color.red(sw);
-                argb[2] = Color.green(sw);
-                argb[3] = Color.blue(sw);
-                setBars.run();
-                refresh.run();
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(activity, 32), dp(activity, 32));
-            lp.rightMargin = dp(activity, 6);
-            swatches.addView(v, lp);
+        LinearLayout controls = new LinearLayout(a);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.setPadding(side, 0, side, 0);
+        controls.setFocusableInTouchMode(true); // the code is not to open the keyboard by itself
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(Panel.MATCH, Panel.WRAP);
+        sp.bottomMargin = dp(a, 14);
+        controls.addView(swatches(), sp);
+        for (int i = opacity ? 0 : 1; i < 4; i++) {
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(Panel.MATCH, Panel.WRAP);
+            rp.bottomMargin = dp(a, 6);
+            controls.addView(slider(i, ink), rp);
         }
-        HorizontalScrollView swatchScroll = new HorizontalScrollView(activity);
-        swatchScroll.setTag(DokshoViews.NO_SKIN);
-        swatchScroll.addView(swatches);
-        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        swLp.bottomMargin = dp(activity, 14);
-        box.addView(swatchScroll, swLp);
+        code = new EditText(a);
+        codeField();
+        controls.addView(code, new LinearLayout.LayoutParams(Panel.MATCH, Panel.WRAP));
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(controls);
+        panel.body.addView(scroll, new LinearLayout.LayoutParams(Panel.MATCH, 0, 1f));
 
-        LinearLayout.LayoutParams pvLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        pvLp.bottomMargin = dp(activity, 14);
-        box.addView(preview, pvLp);
-
-        String[] labels = {"A", "R", "G", "B"};
-        for (int i = 0; i < 4; i++) {
-            final int idx = i;
-            LinearLayout row = new LinearLayout(activity);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setTag(DokshoViews.NO_SKIN);
-            TextView label = DokshoViews.text(activity, labels[i], 15, ink, true);
-            row.addView(label, new LinearLayout.LayoutParams(dp(activity, 22), ViewGroup.LayoutParams.WRAP_CONTENT));
-            SeekBar bar = new SeekBar(activity);
-            bar.setMax(255);
-            bar.setProgress(argb[i]);
-            tint(bar, ink);
-            bar.setTag(DokshoViews.NO_SKIN);
-            bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                @Override
-                public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                    if (applying[0]) return;
-                    argb[idx] = progress;
-                    refresh.run();
-                }
-
-                @Override
-                public void onStartTrackingTouch(SeekBar seekBar) {
-                }
-
-                @Override
-                public void onStopTrackingTouch(SeekBar seekBar) {
-                }
-            });
-            bars[i] = bar;
-            row.addView(bar, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView value = DokshoViews.text(activity, "", 15, ink, false);
-            value.setGravity(Gravity.END);
-            values[i] = value;
-            row.addView(value, new LinearLayout.LayoutParams(dp(activity, 40), ViewGroup.LayoutParams.WRAP_CONTENT));
-            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rowLp.bottomMargin = dp(activity, 6);
-            box.addView(row, rowLp);
-        }
-
-        final AlertDialog dialog = DokshoViews.boxDialog(activity, box, true);
         final boolean[] kept = {false};
-        LinearLayout buttons = DokshoViews.buttonRow(activity);
+        LinearLayout buttons = DokshoViews.buttonRow(a);
         buttons.setGravity(Gravity.CENTER_VERTICAL);
-        buttons.addView(DokshoViews.pill(activity, activity.getString(R.string.doksho_eim_cancel), v -> dialog.dismiss()));
-        buttons.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1f));
-        buttons.addView(DokshoViews.mainPill(activity, activity.getString(R.string.doksho_eim_ok), false, v -> {
+        buttons.setPadding(side, dp(a, 16), side, dp(a, 16) - panel.frame);
+        buttons.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_cancel), v -> panel.dialog.dismiss()));
+        buttons.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1f));
+        buttons.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_eim_ok), false, v -> {
             kept[0] = true;
-            int c = Color.argb(argb[0], argb[1], argb[2], argb[3]);
-            DokshoUi.rememberColor(c);
-            onColor.onColor(c);
-            dialog.dismiss();
+            DokshoUi.rememberColor(color);
+            onColor.onColor(color);
+            panel.dialog.dismiss();
         }));
-        box.addView(buttons);
-        dialog.setOnDismissListener(d -> {
-            if (!kept[0]) onColor.onColor(initial);
+        panel.body.addView(buttons, new LinearLayout.LayoutParams(Panel.MATCH, Panel.WRAP));
+        panel.dialog.setOnDismissListener(d -> {
+            if (!kept[0] && live != null) live.onColor(initial);
         });
-        refresh.run();
-        dialog.show();
-        DokshoViews.transparentWindow(dialog);
+        follow(initial, false);
+        panel.show();
+    }
+
+    private void follow(int next, boolean typed) {
+        color = next;
+        following = true;
+        if (!typed) { // not under the hand that is typing
+            code.setText(code(next));
+            code.setSelection(code.length());
+        }
+        for (int i = opacity ? 0 : 1; i < 4; i++) {
+            int part = next >>> SHIFT[i] & 0xFF;
+            bars[i].setProgress(part);
+            values[i].setText(String.valueOf(part));
+        }
+        following = false;
+        sample.removeAllViews();
+        sample.addView(preview.of(next), new FrameLayout.LayoutParams(opacity ? Panel.MATCH : Panel.WRAP, Panel.WRAP));
+        if (live != null) live.onColor(next);
+    }
+
+    private String code(int c) {
+        return opacity ? String.format(Locale.ROOT, "#%08X", c) : String.format(Locale.ROOT, "#%06X", c & 0xFFFFFF);
+    }
+
+    /** Null while the code is not whole. Six digits are a colour that is not see-through. */
+    @Nullable
+    static Integer parse(@NonNull String text, boolean opacity) {
+        String t = text.trim();
+        if (t.startsWith("#")) t = t.substring(1);
+        if (t.length() != 6 && !(opacity && t.length() == 8)) return null;
+        for (int i = 0; i < t.length(); i++) if (Character.digit(t.charAt(i), 16) < 0) return null;
+        int c = (int) Long.parseLong(t, 16);
+        return t.length() == 6 ? c | 0xFF000000 : c;
+    }
+
+    // ---- parts -----------------------------------------------------------------------------------
+
+    private View plate(int c) {
+        TextView t = DokshoViews.text(a, code(c), 16, readableOn(c), false);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(dp(a, 52));
+        t.setBackground(box(c, 6));
+        return t;
+    }
+
+    private GradientDrawable box(int fill, float radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(fill);
+        d.setStroke(Math.max(1, dp(a, 1.5f)), DokshoViews.ink());
+        d.setCornerRadius(dp(a, radius));
+        return d;
+    }
+
+    private View swatches() {
+        LinearLayout row = new LinearLayout(a);
+        LinkedHashSet<Integer> offered = new LinkedHashSet<>();
+        for (int c : DokshoUi.recentColors()) offered.add(opacity ? c : c | 0xFF000000);
+        for (final int c : offered) {
+            View v = new View(a);
+            v.setBackground(box(c, 4));
+            v.setContentDescription(code(c));
+            v.setOnClickListener(x -> follow(c, false));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(a, 32), dp(a, 32));
+            lp.setMarginEnd(dp(a, 6));
+            row.addView(v, lp);
+        }
+        HorizontalScrollView scroll = new SideScroll(a);
+        scroll.addView(row);
+        return scroll;
+    }
+
+    private View slider(final int i, int ink) {
+        LinearLayout row = new LinearLayout(a);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(DokshoViews.text(a, LABEL[i], 15, ink, true), new LinearLayout.LayoutParams(dp(a, 22), Panel.WRAP));
+        SeekBar bar = new SeekBar(a);
+        bar.setMax(255);
+        bar.setContentDescription(a.getString(SAID[i]));
+        tint(bar, ink);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar b, int progress, boolean fromUser) {
+                if (!following) follow(color & ~(0xFF << SHIFT[i]) | progress << SHIFT[i], false);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar b) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar b) {
+            }
+        });
+        bars[i] = bar;
+        row.addView(bar, new LinearLayout.LayoutParams(0, Panel.WRAP, 1f));
+        TextView value = DokshoViews.text(a, "", 15, ink, false);
+        value.setGravity(Gravity.END);
+        values[i] = value;
+        row.addView(value, new LinearLayout.LayoutParams(dp(a, 40), Panel.WRAP));
+        return row;
+    }
+
+    private void codeField() {
+        code.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        code.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(opacity ? 9 : 7)});
+        code.setSingleLine();
+        code.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        code.setTextColor(DokshoUi.i(DokshoUi.C_DLG_TEXT));
+        code.setHintTextColor(DokshoUi.i(DokshoUi.C_DLG_TEXT2));
+        code.setHint(opacity ? "#AARRGGBB" : "#RRGGBB");
+        code.setContentDescription(a.getString(R.string.doksho_cp_code));
+        code.setPadding(dp(a, 12), dp(a, 9), dp(a, 12), dp(a, 9));
+        Look.weight(code, false);
+        Look.cursor(code);
+        code.setBackground(Look.box(a, Color.TRANSPARENT, DokshoUi.i(DokshoUi.C_DLG_BORDER), 1.25f, 14));
+        code.setOnFocusChangeListener((v, on) ->
+                code.setBackground(Look.box(a, Color.TRANSPARENT, DokshoUi.i(DokshoUi.C_DLG_BORDER), on ? 2 : 1.25f, 14)));
+        code.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (following) return;
+                Integer c = parse(s.toString(), opacity); // half a code is no colour yet: the last whole one stays
+                if (c != null) follow(c, true);
+            }
+        });
     }
 
     static void tint(@NonNull SeekBar bar, int color) {

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-doksho: the share dialog, the editor of its pills and the colour picker. -->
+<resources>
+    <string name="doksho_sh_title">Share</string>
+    <string name="doksho_sh_cancel">Cancel</string>
+    <string name="doksho_sh_add">Add…</string>
+    <string name="doksho_sh_add_title">Add to this dialog</string>
+    <string name="doksho_sh_target_in">A direct target in %1$s</string>
+    <string name="doksho_sh_hidden">Hidden apps: %1$d</string>
+    <string name="doksho_sh_hidden_title">Tap an app to show it again</string>
+    <string name="doksho_sh_nothing_to_add">No installed app offers direct targets.</string>
+    <string name="doksho_sh_unnamed">Direct target</string>
+    <string name="doksho_sh_app_gone">The app of this target is no longer there.</string>
+    <string name="doksho_sh_cannot_open">This app cannot be opened.</string>
+    <string name="doksho_sh_file_failed">The file to send could not be written.</string>
+    <string name="doksho_sh_edit">Edit…</string>
+    <string name="doksho_sh_to_top">Move to the top</string>
+    <string name="doksho_sh_to_bottom">Move to the bottom</string>
+    <string name="doksho_sh_reset_order">Reset the order</string>
+    <string name="doksho_sh_hide">Hide this app here</string>
+    <string name="doksho_sh_remove">Remove this target</string>
+    <string name="doksho_sh_editor_title">Edit share target</string>
+    <string name="doksho_sh_editor_add">Add</string>
+    <string name="doksho_sh_editor_save">Save</string>
+    <string name="doksho_sh_editor_reset">Reset</string>
+    <string name="doksho_sh_send_to">Send to</string>
+    <string name="doksho_sh_name">Name</string>
+    <string name="doksho_sh_icon">Icon</string>
+    <string name="doksho_sh_own_icon">Its own icon</string>
+    <string name="doksho_sh_color">Colour</string>
+    <string name="doksho_sh_own_colors">Own colours</string>
+    <string name="doksho_sh_any_color">Any colour</string>
+    <string name="doksho_sh_color_frame">Colour the frame too</string>
+    <string name="doksho_sh_color_text">Colour the text too</string>
+    <string name="doksho_sh_protected">This contact is protected. Its name and picture will show in the share dialog. Change them?</string>
+    <string name="doksho_sh_link_exists">This destination has a pill already.</string>
+    <string name="doksho_sh_app_icon">App icon…</string>
+    <string name="doksho_sh_app_icon_title">App icon</string>
+    <string name="doksho_sh_app_icon_hint">Name or app ID</string>
+    <string name="doksho_sh_picture">Picture…</string>
+    <string name="doksho_sh_picture_unreadable">This picture cannot be read.</string>
+    <string name="doksho_cp_opacity">Opacity</string>
+    <string name="doksho_cp_red">Red</string>
+    <string name="doksho_cp_green">Green</string>
+    <string name="doksho_cp_blue">Blue</string>
+    <string name="doksho_cp_code">Colour code</string>
+</resources>

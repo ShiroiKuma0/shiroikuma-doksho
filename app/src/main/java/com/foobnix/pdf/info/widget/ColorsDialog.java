@@ -221,7 +221,7 @@ public class ColorsDialog {
             @Override
             public void onClick(View v) {
 
-                ChooserDialogFragment.chooseFile(c, "").setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                ChooserDialogFragment.chooseFile(c, "").purpose(R.string.doksho_fd_for_paper, "png", "jpg", "jpeg", "gif", "webp").setOnSelectListener(new ResultResponse2<String, Dialog>() {
                     @Override
                     public boolean onResultRecive(String nPath, Dialog dialog) {
                         if (!ExtUtils.isImagePath(nPath)) {

@@ -1,203 +1,99 @@
 package shiroikuma.doksho;
 
+import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
-import android.text.InputType;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import com.foobnix.pdf.info.R;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
+
+import shiroikuma.doksho.files.FileDialog;
+import shiroikuma.doksho.files.SystemPicker;
+import shiroikuma.doksho.files.TagStore;
 
 /**
- * Our directory browser, in the house dialog style, on real paths (the app has All files access):
- * the directory in yellow at the top, its subdirectories and matching files beneath, “..” to go up.
- *
- * <ul>
- *   <li>{@link #open} — tap a file to choose it (importing a font);</li>
- *   <li>{@link #save} — walk to a directory, type the name, Save (saving a PDF under a new name;
- *       it starts in the original's directory).</li>
- * </ul>
+ * Saving, opening, choosing a directory: every place of the fork that asks for a file goes through
+ * here to the one file dialog ({@link FileDialog}, package {@code files}). Without the All files access
+ * Android's own picker answers instead, so that no action fails for want of it.
  */
 public final class DokshoFileDialog {
-
-    public interface OnFile {
-        void on(@NonNull File file);
-    }
 
     private DokshoFileDialog() {
     }
 
-    /** Where browsing starts when there is nothing better: the shared storage's Download. */
+    /** Where the dialog begins when the place that asks knows nothing better. */
     @NonNull
     public static File downloads() {
-        File d = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-        return d != null && d.isDirectory() ? d : Environment.getExternalStorageDirectory();
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
     }
 
-    public static void open(@NonNull Activity a, @NonNull String title, @Nullable File start, @NonNull String[] exts,
-                            @NonNull OnFile onFile) {
-        show(a, title, start, exts, null, onFile);
+    public static boolean hasAccess(@NonNull Context c) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) return DokshoStorage.granted();
+        return c.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
 
-    public static void save(@NonNull Activity a, @NonNull String title, @Nullable File start, @NonNull String name,
-                            @NonNull String ext, @NonNull OnFile onFile) {
-        show(a, title, start, new String[]{ext}, name, onFile);
-    }
-
-    private static int dp(Activity a, float v) {
-        return DokshoViews.dp(a, v);
-    }
-
-    private static void show(final Activity a, String title, @Nullable File start, final String[] exts,
-                             @Nullable String name, final OnFile onFile) {
-        final boolean saving = name != null;
-        final int ink = DokshoViews.ink();
-        final File[] dir = {start != null && start.isDirectory() ? start : downloads()};
-
-        LinearLayout box = new LinearLayout(a);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(a, 20), dp(a, 16), dp(a, 20), dp(a, 14));
-        box.setBackground(DokshoViews.panelBackground(a));
-        box.setTag(DokshoViews.NO_SKIN);
-        box.addView(DokshoViews.text(a, title, 18, ink, true));
-
-        final TextView where = DokshoViews.text(a, "", 14, DokshoUi.i(DokshoUi.C_ACCENT), false);
-        where.setPadding(0, dp(a, 8), 0, dp(a, 6));
-        box.addView(where);
-
-        final LinearLayout list = new LinearLayout(a);
-        list.setOrientation(LinearLayout.VERTICAL);
-        list.setTag(DokshoViews.NO_SKIN);
-        final ScrollView scroll = new ScrollView(a);
-        scroll.setTag(DokshoViews.NO_SKIN);
-        scroll.addView(list);
-        int h = Math.round(a.getResources().getDisplayMetrics().heightPixels * (saving ? 0.42f : 0.55f));
-        box.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
-
-        final EditText nameEdit;
-        if (saving) {
-            nameEdit = new EditText(a);
-            nameEdit.setText(name);
-            nameEdit.setSingleLine(true);
-            nameEdit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-            nameEdit.setTextColor(ink);
-            nameEdit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            nameEdit.setBackground(DokshoViews.boxBackground(a, DokshoViews.border()));
-            nameEdit.setPadding(dp(a, 12), dp(a, 9), dp(a, 12), dp(a, 9));
-            nameEdit.setTag(DokshoViews.NO_SKIN);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = dp(a, 10);
-            box.addView(nameEdit, lp);
-            // the name without its extension selected, ready to be typed over
-            int dot = name.toLowerCase(Locale.ROOT).lastIndexOf('.');
-            nameEdit.setSelection(0, dot > 0 ? dot : name.length());
+    /** Opens a file with one of the endings; from Android's picker it comes as a copy in the cache. */
+    public static void open(@NonNull Activity a, @StringRes int purpose, @Nullable File start, @NonNull String[] exts,
+                            @NonNull FileDialog.OnFile onFile) {
+        if (hasAccess(a)) {
+            new FileDialog(a, FileDialog.Mode.OPEN, a.getString(purpose), start, null, exts, onFile).show();
         } else {
-            nameEdit = null;
+            SystemPicker.open(a, uri -> SystemPicker.copy(a, uri, new File(a.getCacheDir(), "picked"), onFile));
         }
+    }
 
-        final AlertDialog dialog = DokshoViews.boxDialog(a, box, true);
-        final Runnable[] fill = new Runnable[1];
-        fill[0] = () -> {
-            where.setText(dir[0].getAbsolutePath());
-            list.removeAllViews();
-            File parent = dir[0].getParentFile();
-            if (parent != null && parent.canRead() && parent.listFiles() != null) {
-                list.addView(row(a, "↑  ..", true, v -> {
-                    dir[0] = parent;
-                    fill[0].run();
-                }));
-            }
-            File[] all = dir[0].listFiles();
-            List<File> dirs = new ArrayList<>();
-            List<File> files = new ArrayList<>();
-            if (all != null) {
-                for (File f : all) {
-                    if (f.getName().startsWith(".")) continue;
-                    if (f.isDirectory()) dirs.add(f);
-                    else if (matches(f, exts)) files.add(f);
-                }
-            }
-            dirs.sort((x, y) -> x.getName().compareToIgnoreCase(y.getName()));
-            files.sort((x, y) -> x.getName().compareToIgnoreCase(y.getName()));
-            for (final File d : dirs) {
-                list.addView(row(a, d.getName() + "/", true, v -> {
-                    dir[0] = d;
-                    fill[0].run();
-                }));
-            }
-            for (final File f : files) {
-                list.addView(row(a, f.getName(), false, v -> {
-                    if (saving) {
-                        nameEdit.setText(f.getName());
-                    } else {
-                        dialog.dismiss();
-                        onFile.on(f);
-                    }
-                }));
-            }
-            if (dirs.isEmpty() && files.isEmpty()) {
-                TextView none = DokshoViews.text(a, a.getString(R.string.doksho_file_empty), 14,
-                        DokshoUi.i(DokshoUi.C_TEXT2), false);
-                none.setPadding(dp(a, 6), dp(a, 10), dp(a, 6), dp(a, 10));
-                list.addView(none);
-            }
-            scroll.scrollTo(0, 0);
+    /** A file to save into: a file Uri; from Android's picker the Uri of the document it has made. */
+    public static void save(@NonNull Activity a, @StringRes int purpose, @Nullable File start, @NonNull String name,
+                            @NonNull String ext, @NonNull String mime, @NonNull SystemPicker.OnUri onUri) {
+        if (hasAccess(a)) {
+            new FileDialog(a, FileDialog.Mode.SAVE, a.getString(purpose), start, name, new String[]{ext},
+                    f -> onUri.on(Uri.fromFile(f))).show();
+        } else {
+            SystemPicker.create(a, mime, name, onUri);
+        }
+    }
+
+    /** A directory: a file Uri; from Android's picker a tree Uri. */
+    public static void directory(@NonNull Activity a, @StringRes int purpose, @Nullable File start,
+                                 @NonNull SystemPicker.OnUri onUri) {
+        if (hasAccess(a)) {
+            new FileDialog(a, FileDialog.Mode.DIRECTORY, a.getString(purpose), start, null, new String[0],
+                    f -> onUri.on(Uri.fromFile(f))).show();
+        } else {
+            SystemPicker.directory(a, onUri);
+        }
+    }
+
+    // ---- the tag list ----------------------------------------------------------------------------
+
+    /** The tag list's file as the UI page shows it: the path, or “not set”. */
+    @NonNull
+    public static String tagListSummary(@NonNull Context c) {
+        String path = TagStore.path(c);
+        return path == null ? c.getString(R.string.doksho_tags_none) : path;
+    }
+
+    /** Chooses the tag list (an Org file); {@code done} runs after it is set. */
+    public static void pickTagList(@NonNull final Activity a, @NonNull final Runnable done) {
+        final FileDialog.OnFile set = f -> {
+            TagStore.setPath(a, f.getAbsolutePath());
+            done.run();
         };
-        fill[0].run();
-
-        LinearLayout buttons = DokshoViews.buttonRow(a);
-        buttons.setGravity(Gravity.CENTER_VERTICAL);
-        buttons.addView(new View(a), new LinearLayout.LayoutParams(0, 0, 1f));
-        buttons.addView(DokshoViews.pill(a, a.getString(R.string.doksho_eim_cancel), v -> dialog.dismiss()));
-        if (saving) {
-            View gap = new View(a);
-            buttons.addView(gap, new LinearLayout.LayoutParams(dp(a, 10), 0));
-            buttons.addView(DokshoViews.mainPill(a, a.getString(R.string.doksho_file_save), false, v -> {
-                String n = nameEdit.getText().toString().trim();
-                if (n.isEmpty() || n.contains("/")) {
-                    DokshoViews.toast(a, a.getString(R.string.doksho_file_bad_name));
-                    return;
-                }
-                if (!matches(new File(n), exts)) n = n + exts[0];
-                dialog.dismiss();
-                onFile.on(new File(dir[0], n));
-            }));
+        if (hasAccess(a)) {
+            String now = TagStore.path(a);
+            open(a, R.string.doksho_fd_for_tags, now == null ? null : new File(now).getParentFile(), new String[]{"org"}, set);
+        } else {
+            // the path is kept, so the copy goes where it is not cleared away
+            SystemPicker.open(a, uri -> SystemPicker.copy(a, uri, new File(a.getFilesDir(), "tag-list"), set));
         }
-        box.addView(buttons);
-        dialog.show();
-        DokshoViews.transparentWindow(dialog);
-        if (saving && dialog.getWindow() != null) {
-            dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
-        }
-    }
-
-    private static boolean matches(File f, String[] exts) {
-        String n = f.getName().toLowerCase(Locale.ROOT);
-        return Arrays.stream(exts).anyMatch(e -> n.endsWith(e.toLowerCase(Locale.ROOT)));
-    }
-
-    private static TextView row(Activity a, String label, boolean isDir, View.OnClickListener onClick) {
-        TextView t = DokshoViews.text(a, label, 16, isDir ? DokshoUi.i(DokshoUi.C_ACCENT) : DokshoViews.ink(), isDir);
-        t.setPadding(dp(a, 6), dp(a, 10), dp(a, 6), dp(a, 10));
-        t.setOnClickListener(onClick);
-        return t;
     }
 }

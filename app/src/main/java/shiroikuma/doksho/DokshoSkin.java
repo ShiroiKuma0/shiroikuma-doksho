@@ -86,6 +86,7 @@ public final class DokshoSkin {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
+                DokshoFold.created(activity);
             }
 
             @Override

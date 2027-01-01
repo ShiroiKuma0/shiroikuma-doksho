@@ -102,7 +102,7 @@ public class DialogSpeedRead {
                     final Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/plain");
                     intent.putExtra(Intent.EXTRA_TEXT, textWord.getText().toString().trim());
-                    a.startActivity(Intent.createChooser(intent, a.getString(R.string.share)));
+                    shiroikuma.doksho.DokshoShare.start(a, intent, a.getString(R.string.share));
                     return true;
                 });
                 menu.getMenu().add(R.string.copy).setIcon(R.drawable.glyphicons_614_copy).setOnMenuItemClickListener((it) -> {

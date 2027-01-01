@@ -66,10 +66,6 @@ import shiroikuma.doksho.backup.ShiroikumaExport;
  */
 public class DokshoUiActivity extends Activity implements ExportImportPanel.Host {
 
-    private static final int REQ_DIR = 41;
-    private static final int REQ_IMPORT = 42;
-    private static final int REQ_FONT = 43;
-    private static final int REQ_DIAG_EXPORT = 44;
 
     private static final int IND_HEAD = 36;
     private static final int IND_SUB = 54;
@@ -131,6 +127,8 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
 
     /** A colour role's label on this page. */
     private static final Map<String, Integer> ROLE_TITLES = new HashMap<>();
+    /** What a role paints, under its label, where the label alone does not say it. */
+    private static final Map<String, Integer> ROLE_NOTES = new HashMap<>();
 
     static {
         for (int i = 0; i < SECS.length; i++) SECTIONS[i] = SECS[i].key;
@@ -180,8 +178,55 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
                 {DokshoUi.C_FL_RED, R.string.doksho_fl_c_red}, {DokshoUi.C_FL_ORANGE, R.string.doksho_fl_c_orange},
                 {DokshoUi.C_FL_BLUE, R.string.doksho_fl_c_blue}, {DokshoUi.C_FL_LIGHT_BLUE, R.string.doksho_fl_c_light_blue},
                 {DokshoUi.C_FL_ROSE, R.string.doksho_fl_c_rose}, {DokshoUi.C_FL_VIOLET, R.string.doksho_fl_c_violet},
+                {DokshoUi.C_FD_SAVE, R.string.doksho_ui_c_fd_save},
+                {DokshoUi.C_FD_DIRECTORY, R.string.doksho_ui_c_fd_directory},
+                {DokshoUi.C_FD_OPEN, R.string.doksho_ui_c_fd_open},
+                {DokshoUi.C_FD_NAME, R.string.doksho_ui_c_fd_name},
+                {DokshoUi.C_FD_TOOL, R.string.doksho_ui_c_fd_tool},
+                {DokshoUi.C_FD_STAND_BACK, R.string.doksho_ui_c_fd_stand_back},
+                {DokshoUi.C_FD_MARK, R.string.doksho_ui_c_fd_mark},
+                {DokshoUi.C_FD_ROW_LINE, R.string.doksho_ui_c_fd_row_line},
+                {DokshoUi.C_FD_GRIP, R.string.doksho_ui_c_fd_grip},
+                {DokshoUi.C_FD_TAGS, R.string.doksho_ui_c_fd_tags},
+                {DokshoUi.C_FD_SIGN_NAME, R.string.doksho_ui_c_fd_sign_name},
+                {DokshoUi.C_FD_SIGN_REGEX, R.string.doksho_ui_c_fd_sign_regex},
+                {DokshoUi.C_FD_HELP, R.string.doksho_ui_c_fd_help},
+                {DokshoUi.C_SH_FRAME, R.string.doksho_ui_c_sh_frame},
+                {DokshoUi.C_SH_NAME, R.string.doksho_ui_c_sh_name},
+                {DokshoUi.C_SH_ADD, R.string.doksho_ui_c_sh_add},
+                {DokshoUi.C_SH_COUNT, R.string.doksho_ui_c_sh_count},
+                {DokshoUi.C_SH_COUNT_GROUND, R.string.doksho_ui_c_sh_count_ground},
+                {DokshoUi.C_SH_GRIP, R.string.doksho_ui_c_sh_grip},
+                {DokshoUi.C_SH_TILE, R.string.doksho_ui_c_sh_tile},
+                {DokshoUi.C_SH_CHOSEN, R.string.doksho_ui_c_sh_chosen},
+                {DokshoUi.C_SH_CAUTION, R.string.doksho_ui_c_sh_caution},
         };
         for (Object[] row : t) ROLE_TITLES.put((String) row[0], (Integer) row[1]);
+        Object[][] n = {
+                {DokshoUi.C_FD_SAVE, R.string.doksho_ui_n_fd_save},
+                {DokshoUi.C_FD_DIRECTORY, R.string.doksho_ui_n_fd_directory},
+                {DokshoUi.C_FD_OPEN, R.string.doksho_ui_n_fd_open},
+                {DokshoUi.C_FD_NAME, R.string.doksho_ui_n_fd_name},
+                {DokshoUi.C_FD_TOOL, R.string.doksho_ui_n_fd_tool},
+                {DokshoUi.C_FD_STAND_BACK, R.string.doksho_ui_n_fd_stand_back},
+                {DokshoUi.C_FD_MARK, R.string.doksho_ui_n_fd_mark},
+                {DokshoUi.C_FD_ROW_LINE, R.string.doksho_ui_n_fd_row_line},
+                {DokshoUi.C_FD_GRIP, R.string.doksho_ui_n_fd_grip},
+                {DokshoUi.C_FD_TAGS, R.string.doksho_ui_n_fd_tags},
+                {DokshoUi.C_FD_SIGN_NAME, R.string.doksho_ui_n_fd_sign_name},
+                {DokshoUi.C_FD_SIGN_REGEX, R.string.doksho_ui_n_fd_sign_regex},
+                {DokshoUi.C_FD_HELP, R.string.doksho_ui_n_fd_help},
+                {DokshoUi.C_SH_FRAME, R.string.doksho_ui_n_sh_frame},
+                {DokshoUi.C_SH_NAME, R.string.doksho_ui_n_sh_name},
+                {DokshoUi.C_SH_ADD, R.string.doksho_ui_n_sh_add},
+                {DokshoUi.C_SH_COUNT, R.string.doksho_ui_n_sh_count},
+                {DokshoUi.C_SH_COUNT_GROUND, R.string.doksho_ui_n_sh_count_ground},
+                {DokshoUi.C_SH_GRIP, R.string.doksho_ui_n_sh_grip},
+                {DokshoUi.C_SH_TILE, R.string.doksho_ui_n_sh_tile},
+                {DokshoUi.C_SH_CHOSEN, R.string.doksho_ui_n_sh_chosen},
+                {DokshoUi.C_SH_CAUTION, R.string.doksho_ui_n_sh_caution},
+        };
+        for (Object[] row : n) ROLE_NOTES.put((String) row[0], (Integer) row[1]);
     }
 
     private static Sec sec(String key) {
@@ -492,6 +537,9 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         View row = actionRow(IND_L1, R.drawable.glyphicons_487_exchange, DokshoTheme.Role.SHARE,
                 getString(R.string.doksho_eim_entry), eximportSummary(null), true, true,
                 v -> panel.show());
+        actionRow(IND_L1, R.drawable.glyphicons_66_tag, DokshoTheme.Role.VIEW,
+                getString(R.string.doksho_tags_row), DokshoFileDialog.tagListSummary(this), false, true,
+                v -> DokshoFileDialog.pickTagList(this, this::rebuild));
         if (ShiroikumaExport.exportDir(this) != null) {
             // The last-export lookup lists the directory: off the main thread, filled in when known.
             final TextView summary = lastSummary;
@@ -652,6 +700,16 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         slider(R.string.doksho_ui_radius, DokshoUi.DLG_RADIUS, 0, 40, 1, v -> v + " dp", () -> refreshDialog(dlgPv[0]));
         dlgPv[0] = dialogPreview();
         preview(dlgPv[0]);
+
+        sub(getString(R.string.doksho_ui_sub_file_dialog));
+        actionRow(IND_L1, R.drawable.doksho_sh_lock, DokshoTheme.Role.VIEW, getString(R.string.doksho_access_title),
+                getString(DokshoStorage.granted() ? R.string.doksho_access_on : R.string.doksho_access_off), false, true,
+                v -> DokshoStorage.openPage(this, false));
+        roles(DokshoUi.C_FD_SAVE, DokshoUi.C_FD_DIRECTORY, DokshoUi.C_FD_OPEN, DokshoUi.C_FD_NAME, DokshoUi.C_FD_TOOL, DokshoUi.C_FD_STAND_BACK, DokshoUi.C_FD_MARK, DokshoUi.C_FD_ROW_LINE, DokshoUi.C_FD_GRIP, DokshoUi.C_FD_TAGS, DokshoUi.C_FD_SIGN_NAME, DokshoUi.C_FD_SIGN_REGEX, DokshoUi.C_FD_HELP);
+
+        sub(getString(R.string.doksho_ui_sub_share_dialog));
+        roles(DokshoUi.C_SH_FRAME, DokshoUi.C_SH_NAME, DokshoUi.C_SH_ADD, DokshoUi.C_SH_COUNT, DokshoUi.C_SH_COUNT_GROUND,
+                DokshoUi.C_SH_GRIP, DokshoUi.C_SH_TILE, DokshoUi.C_SH_CHOSEN, DokshoUi.C_SH_CAUTION);
     }
 
     // ---- Switches & marks ---------------------------------------------------------------------------
@@ -937,16 +995,13 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
 
         actionRow(IND_L1, R.drawable.glyphicons_301_square_upload, DokshoTheme.Role.SHARE,
                 getString(R.string.doksho_diag_export), getString(R.string.doksho_diag_export_desc), false, true, v -> {
-            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-            i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
-                    "com.android.externalstorage.documents", "primary:tmp"));
-            startActivityForResult(i, REQ_DIAG_EXPORT);
+            DokshoFileDialog.directory(this, R.string.doksho_fd_for_diag, null, this::exportDiag);
         });
         actionRow(IND_L1, R.drawable.glyphicons_578_share, DokshoTheme.Role.SHARE,
                 getString(R.string.doksho_diag_share), getString(R.string.doksho_diag_share_desc), false, true, v -> {
             Intent share = DokshoDiag.shareIntent(this);
             if (share == null) DokshoViews.toast(this, getString(R.string.doksho_diag_nothing));
-            else startActivity(share);
+            else DokshoShare.start(this, share, null);
         });
         actionRow(IND_L1, R.drawable.glyphicons_17_bin, DokshoTheme.Role.DELETE,
                 getString(R.string.doksho_diag_purge), getString(R.string.doksho_diag_purge_desc), false, false,
@@ -1043,12 +1098,12 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         }, "doksho-diag-purge").start();
     }
 
-    private void exportDiag(@NonNull final Uri tree) {
+    private void exportDiag(@NonNull final Uri dir) {
         final Context app = getApplicationContext();
         new Thread(() -> {
             String msg;
             try {
-                msg = getString(R.string.doksho_diag_export_done, DokshoDiag.export(app, tree));
+                msg = getString(R.string.doksho_diag_export_done, DokshoDiag.export(app, dir));
             } catch (Exception e) {
                 msg = getString(R.string.doksho_diag_export_failed, String.valueOf(e.getMessage()));
             }
@@ -1368,8 +1423,10 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
         final String title = getString(titleRes);
         final boolean wasSet = DokshoUi.isSet(key);
         final int before = c;
+        final Integer note = ROLE_NOTES.get(key);
+        final String value = String.format(Locale.ROOT, "#%08X", c);
         itemRow(IND_L2, R.drawable.glyphicons_809_drop_plus, DokshoTheme.Role.VIEW, title,
-                String.format(Locale.ROOT, "#%08X", c), false, holder,
+                note == null ? value : getString(note) + "\n" + value, note != null, holder,
                 v -> ColorPickerDialog.show(this, title, DokshoUi.i(key), color -> {
                     if (color == DokshoUi.i(key)) return;
                     if (color == before && !wasSet) {
@@ -1580,26 +1637,21 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
     }
 
     // ---------------------------------------------------------------------------------------------
-    // pickers (SAF) — the Export / Import panel's host side, and font import
+    // pickers — the Export / Import panel's host side, and font import
     // ---------------------------------------------------------------------------------------------
 
     @Override
     public void pickExportDir(@Nullable Uri initial) {
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        if (initial != null) i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initial);
-        startActivityForResult(i, REQ_DIR);
+        DokshoFileDialog.directory(this, R.string.doksho_fd_for_export, startFor(initial), dir -> {
+            panel.onDirPicked(dir);
+            rebuild();
+        });
     }
 
     @Override
     public void pickImportFile(@Nullable Uri initial) {
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("*/*");
-        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/octet-stream", "*/*"});
-        if (initial != null) i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initial);
-        startActivityForResult(i, REQ_IMPORT);
+        DokshoFileDialog.open(this, R.string.doksho_fd_for_import, startFor(initial),
+                new String[]{"zip"}, f -> panel.onImportFilePicked(Uri.fromFile(f)));
     }
 
     @Override
@@ -1609,33 +1661,25 @@ public class DokshoUiActivity extends Activity implements ExportImportPanel.Host
 
     private void importFont(@Nullable String familyKey) {
         pendingFontKey = familyKey;
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("*/*");
-        startActivityForResult(i, REQ_FONT);
+        DokshoFileDialog.open(this, R.string.doksho_fd_for_font, null,
+                new String[]{"ttf", "otf", "ttc"}, this::finishFontImport);
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        Uri uri = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
-        if (requestCode == REQ_DIAG_EXPORT) {
-            if (uri != null) exportDiag(uri);
-        } else if (requestCode == REQ_DIR) {
-            panel.onDirPicked(uri);
+    private void finishFontImport(@NonNull File file) {
+        try {
+            String id = DokshoFonts.importFont(this, Uri.fromFile(file));
+            if (pendingFontKey != null) DokshoUi.set(pendingFontKey, id);
+            DokshoViews.toast(this, getString(R.string.doksho_font_imported, DokshoFonts.displayName(this, id)));
             rebuild();
-        } else if (requestCode == REQ_IMPORT) {
-            panel.onImportFilePicked(uri);
-        } else if (requestCode == REQ_FONT && uri != null) {
-            try {
-                String id = DokshoFonts.importFont(this, uri);
-                if (pendingFontKey != null) DokshoUi.set(pendingFontKey, id);
-                DokshoViews.toast(this, getString(R.string.doksho_font_imported, DokshoFonts.displayName(this, id)));
-                rebuild();
-            } catch (Exception e) {
-                DokshoViews.showInfo(this, getString(R.string.doksho_font_import_fail_title),
-                        String.valueOf(e.getMessage()), true, null);
-            }
+        } catch (Exception e) {
+            DokshoViews.showInfo(this, getString(R.string.doksho_font_import_fail_title),
+                    String.valueOf(e.getMessage()), true, null);
         }
+    }
+
+    /** The start directory of the file dialog: the one a file Uri stands for, else the dialog's own. */
+    @Nullable
+    private static File startFor(@Nullable Uri uri) {
+        return uri != null && "file".equals(uri.getScheme()) && uri.getPath() != null ? new File(uri.getPath()) : null;
     }
 }

@@ -1272,7 +1272,7 @@ public class DragingDialogs {
                                                                  controller.getString(R.string.open_file),
                                                                  bookMp3Folder != null && bookMp3Folder.isDirectory()
                                                                  ? bookMp3Folder.getPath() : null)
-                                             .setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                                             .purpose(R.string.doksho_fd_for_music, "mp3", "mp4", "wav", "ogg", "m4a", "m4b", "flac").setOnSelectListener(new ResultResponse2<String, Dialog>() {
                                                  @Override
                                                  public boolean onResultRecive(String result1, Dialog result2) {
                                                      LOG.d("onResultRecive", result1);
@@ -1994,10 +1994,7 @@ public class DragingDialogs {
                                                                            res = res.replace("Quote", trimText);
                                                                            intent.putExtra(Intent.EXTRA_TEXT, res);
 
-                                                                           controller.getActivity()
-                                                                                     .startActivity(Intent.createChooser(
-                                                                                             intent,
-                                                                                             controller.getString(R.string.share)));
+                                                                           shiroikuma.doksho.DokshoShare.start(controller.getActivity(), intent, controller.getString(R.string.share));
                                                                            controller.clearSelectedText();
                                                                            closeDialog();
                                                                            return false;
@@ -2463,9 +2460,7 @@ public class DragingDialogs {
                                 final Intent intent = new Intent(Intent.ACTION_SEND);
                                 intent.setType("text/plain");
                                 intent.putExtra(Intent.EXTRA_TEXT, dc.getTextForPage(position));
-                                dc.getActivity().startActivity(Intent.createChooser(intent,
-                                                                                    dc.getActivity()
-                                                                                      .getString(R.string.share)));
+                                shiroikuma.doksho.DokshoShare.start(dc.getActivity(), intent, dc.getActivity().getString(R.string.share));
                                 return true;
                             });
                         menu.getMenu()
@@ -3007,8 +3002,7 @@ public class DragingDialogs {
                     final Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/plain");
                     intent.putExtra(Intent.EXTRA_TEXT, bookmarksAdapter.selectedAsText(title));
-                    controller.getActivity()
-                              .startActivity(Intent.createChooser(intent, controller.getString(R.string.share)));
+                    shiroikuma.doksho.DokshoShare.start(controller.getActivity(), intent, controller.getString(R.string.share));
                     bookmarksAdapter.startSelecting(null);
                 });
 
@@ -5300,7 +5294,7 @@ public class DragingDialogs {
                     @Override public void onClick(View v) {
                         ChooserDialogFragment.chooseFolder((FragmentActivity) controller.getActivity(),
                                                            BookCSS.get().fontFolder)
-                                             .setOnSelectListener(new ResultResponse2<String, Dialog>() {
+                                             .purpose(R.string.doksho_fd_for_fonts).setOnSelectListener(new ResultResponse2<String, Dialog>() {
                                                  @Override public boolean onResultRecive(String nPath, Dialog dialog) {
                                                      File result = new File(nPath);
                                                      BookCSS.get().fontFolder = result.getPath();

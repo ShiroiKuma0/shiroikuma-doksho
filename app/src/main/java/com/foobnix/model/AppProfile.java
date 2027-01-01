@@ -364,6 +364,7 @@ public class AppProfile {
         css.resetToDefault(c);
         css.searchPathsJson = BookCSS.get().searchPathsJson;
         css.pathSAF = BookCSS.get().pathSAF;
+        css.dokshoPlaces = BookCSS.get().dokshoPlaces; // shiroikuma-doksho
         IO.writeObjSync(syncCSS, css);
 
         final AppState state = new AppState();

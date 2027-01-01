@@ -444,7 +444,33 @@ public class MainTabs2 extends AdsFragmentActivity {
         if (activity == null) {
             return;
         }
+        // shiroikuma-doksho: our file dialog; Android's picker only without the All files access
+        if (shiroikuma.doksho.DokshoPlaces.addToLibrary(activity)) {
+            return;
+        }
         openLibraryStoragePicker(activity);
+    }
+
+    /** shiroikuma-doksho: the All files access was granted from the question at the start. An empty library gets Download. */
+    public void onAccessGranted() {
+        final boolean empty = JsonDB.isEmpty(BookCSS.get().searchPathsJson);
+        onStoragePermissionGranted();
+        updateOnGrantPanels();
+        if (empty) {
+            SearchAllBooksWorker.run(this);
+        }
+    }
+
+    /** shiroikuma-doksho: a directory chosen in our file dialog is in the library; shown and scanned as one of the picker's. */
+    public void onLibraryDirectoryAdded() {
+        PrefFragment2 prefs = findPrefFragment();
+        if (prefs != null) {
+            prefs.onStorageFolderAdded();
+        } else {
+            AppProfile.save(this);
+            SearchAllBooksWorker.run(this);
+        }
+        updateOnGrantPanels();
     }
 
     /**

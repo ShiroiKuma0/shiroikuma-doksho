@@ -3,6 +3,7 @@ package shiroikuma.doksho.annot;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -189,33 +190,86 @@ public final class SaveOnClose {
     private void saveAs() {
         String name = origin != null ? origin.name : book.getName();
         if (!name.toLowerCase(java.util.Locale.ROOT).endsWith(".pdf")) name = name + ".pdf";
-        DokshoFileDialog.save(a, a.getString(R.string.doksho_save_as_title), startDir(), name, ".pdf", target -> {
-            if (target.getAbsolutePath().equals(book.getAbsolutePath())) {
-                save();
+        final String asked = name;
+        // the dialog itself asks before a file that is there is replaced
+        DokshoFileDialog.save(a, R.string.doksho_fd_for_pdf, startDir(), name, "pdf", "application/pdf", uri -> {
+            if (!"file".equals(uri.getScheme()) || uri.getPath() == null) {
+                saveAs(uri, asked);
                 return;
             }
-            if (target.exists()) {
-                DokshoViews.showConfirm(a, a.getString(R.string.doksho_save_as_title),
-                        a.getString(R.string.doksho_save_overwrite, target.getAbsolutePath()),
-                        a.getString(R.string.doksho_save_overwrite_yes), () -> saveAs(target));
-            } else {
-                saveAs(target);
-            }
+            File target = new File(uri.getPath());
+            if (target.getAbsolutePath().equals(book.getAbsolutePath())) save();
+            else saveAs(target);
         });
+    }
+
+    /** Into a document of Android's own picker (no All files access): written whole in the cache, then copied out. */
+    private void saveAs(final Uri uri, final String name) {
+        final AlertDialog progress = progress();
+        final File staged = new File(a.getCacheDir(), "doksho-save-as.pdf");
+        new Thread(() -> {
+            final boolean copied = copyFile(book, staged);
+            ui.post(() -> {
+                if (!copied) {
+                    progress.dismiss();
+                    failed(a.getString(R.string.doksho_save_failed, name));
+                } else if (inBook || !ds.hasAnnotationChanges()) {
+                    copyOut(staged, uri, name, progress);
+                } else {
+                    saveInto(staged, saved -> {
+                        if (saved) {
+                            copyOut(staged, uri, name, progress);
+                        } else {
+                            progress.dismiss();
+                            failed(a.getString(R.string.doksho_save_failed, name));
+                        }
+                    });
+                }
+            });
+        }, "doksho-save-as").start();
+    }
+
+    private static boolean copyFile(File from, File to) {
+        try (InputStream in = new FileInputStream(from); OutputStream out = new FileOutputStream(to)) {
+            copy(in, out);
+            return true;
+        } catch (IOException e) {
+            LOG.e(e);
+            return false;
+        }
+    }
+
+    private void copyOut(final File staged, final Uri uri, final String name, final AlertDialog progress) {
+        new Thread(() -> {
+            boolean written = false;
+            try (InputStream in = new FileInputStream(staged);
+                 OutputStream out = a.getContentResolver().openOutputStream(uri, "w")) {
+                if (out != null) {
+                    copy(in, out);
+                    written = true;
+                }
+            } catch (Exception e) {
+                LOG.e(e);
+            }
+            //noinspection ResultOfMethodCallIgnored
+            staged.delete();
+            final boolean ok = written;
+            ui.post(() -> {
+                progress.dismiss();
+                if (ok) {
+                    DokshoViews.toast(a, a.getString(R.string.doksho_save_done, name));
+                    close.run();
+                } else {
+                    failed(a.getString(R.string.doksho_save_failed, name));
+                }
+            });
+        }, "doksho-save-out").start();
     }
 
     private void saveAs(final File target) {
         final AlertDialog progress = progress();
         new Thread(() -> {
-            boolean copied;
-            try (InputStream in = new FileInputStream(book); OutputStream out = new FileOutputStream(target)) {
-                copy(in, out);
-                copied = true;
-            } catch (IOException e) {
-                LOG.e(e);
-                copied = false;
-            }
-            final boolean ok = copied;
+            final boolean ok = copyFile(book, target);
             ui.post(() -> {
                 if (!ok) {
                     progress.dismiss();
