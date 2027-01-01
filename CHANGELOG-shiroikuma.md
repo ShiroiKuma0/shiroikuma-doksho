@@ -3,6 +3,16 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## 10.3.10+007 — 2027-01-01
+
+Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as 10.3.10+006.
+
+### 白い熊 読書
+- **“Directory” in place of “folder” in the synchronisation texts too**: “Cloud sync directory”, “Synced directory”, the note on where the settings and the reading progress are kept, and the explanation of the synchronisation. With this no English or Japanese text of the app says “folder” any more.
+
+### Upstream Librera Reader 10.3.10
+- No new upstream changes: the same base as 10.3.10+000.
+
 ## 10.3.10+006 — 2027-01-01
 
 Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as 10.3.10+000. Holds everything since that release (+001 to +006).
