@@ -8,12 +8,12 @@
 
 A fork of [Librera Reader](https://github.com/foobnix/LibreraReader) with **major additions**: PDF
 editing — forms filled in any font, text boxes, pen and eraser, saved into the original file — a
-yellow-on-black night mode for PDFs, one settings page for the whole look of the app, an app-wide
-black-yellow skin, category Export / Import, and headless backup automation — on a Google-free build.
+yellow-on-black night mode for PDFs, one file dialog with a search by names and tags, a share dialog
+of its own, one settings page for the whole look of the app, an app-wide black-yellow skin, category Export / Import, and headless backup automation — on a Google-free build.
 
 Installs **side-by-side** with Librera, Librera PRO and Librera F-Droid (app id `shiroikuma.doksho`).
 
-**📥 Latest release: [`10.3.10+000`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
+**📥 Latest release: [`10.3.10+006`](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-doksho/releases)
 
 </div>
 
@@ -77,6 +77,24 @@ the row to keep it at hand.
 
 ---
 
+## 🗂️ One file dialog, and it finds things
+
+Saving, opening, choosing a directory and browsing in the Directories tab all look the same: a path
+line that leads to every storage and favourite, four orders, five looks from a compact list to large
+tiles with book covers. The search goes through everything below the open directory as you type — by
+name, by regular expression, or by the tags in a file name like
+`Title (Author) -- [code] (year) tag.pdf` — and narrows by kind, code, year and tag.
+
+---
+
+## 📤 A share dialog you arrange yourself
+
+Sharing opens a dialog of our own instead of Android's sheet: each target is a pill you can drag into
+place, hide, rename and give a colour, a glyph or a picture. People and places inside the sister apps
+can stand there as direct targets, one tap away.
+
+---
+
 ## 🎛️ 白い熊 読書 UI — one page for the whole look
 
 Long-press the Preferences cog or either hamburger and the fork's own settings page opens: folding
@@ -113,7 +131,7 @@ recent, favourites, tags, playlists) — pick the categories, restore just those
 No Google services, ads or analytics, and no LibreraX tie-ins; one engine, MuPDF, for every
 PDF and e-book (upstream's PDFium and foliate-js engines are left out); CBR comics still open. Settings, profiles, caches and
 backups live in the app's own directory — nothing is written to `/sdcard/Librera` or
-`Download/Librera`. It asks for *All files access* on every open until it has
+`Download/Librera`. It asks for *All files access* once at each start until it has
 it, so any book on the phone — including ones handed over by a file manager — opens. Full speed (no `vmSafeMode`), arm64.
 
 ---
@@ -123,7 +141,7 @@ it, so any book on the phone — including ones handed over by a file manager �
 A fork of [Librera Reader](https://github.com/foobnix/LibreraReader) by Ivan Ivanenko (app id
 `shiroikuma.doksho`, so it coexists with the official builds). Every reading feature — PDF, EPUB,
 MOBI/AZW, DjVu, FB2, CBZ/CBR, DOC/DOCX, RTF, OPDS, dictionaries, text-to-speech — is Librera's;
-this fork adds to them. Current base: Librera Reader **10.3.1**. The code remains under the GNU GPL v3.0.
+this fork adds to them. Current base: Librera Reader **10.3.10**. The code remains under the GNU GPL v3.0.
 
 ## Building
 
@@ -131,5 +149,5 @@ this fork adds to them. Current base: Librera Reader **10.3.1**. The code remain
 git clone -b custom https://github.com/ShiroiKuma0/shiroikuma-doksho.git && cd shiroikuma-doksho
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/android-sdk
 shiroikuma/build-mupdf.sh            # native libraries (MuPDF & co.), arm64-v8a (needs the Android NDK)
-./gradlew assembleDokshoRelease      # signing: keystore.properties, see .claude/skills/build-apk
+./gradlew assembleDokshoRelease      # signing: your own keystore.properties
 ```

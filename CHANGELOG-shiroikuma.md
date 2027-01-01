@@ -3,6 +3,27 @@
 Releases of [白い熊 読書](https://github.com/ShiroiKuma0/shiroikuma-doksho), newest on top, each built on a
 Librera Reader release. Librera Reader's own changelog is upstream's `CHANGELOG.md`, untouched.
 
+## 10.3.10+006 — 2027-01-01
+
+Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as 10.3.10+000. Holds everything since that release (+001 to +006).
+
+### 白い熊 読書
+- **One file dialog** for saving a file, opening one and choosing a directory, in the form of 白い熊 書類管理: path line with the storages, favourites and directories used last, free space, four orders, five looks (columns, single, compact, tiles, large tiles), hidden files behind an eye, a new directory, a question before a file is replaced. Save as of a PDF, Export / Import, fonts, the diagnostics and the tag list use it.
+- **Search in the dialog**, in the open directory and everything below it: by name, by tags (`title -- [code] (year) tag`, with both, either or without) or by regular expression, with filters by kind, code, year and tag counted from what was found. A tag list (an Org file, UI page) lets one word find the other.
+- **The Directories tab has the same form**: list, path, search, orders and looks, hearts on the rows, covers of books in the tiles; a long press on a directory offers favourite, paste and delete; “⋮” holds favourite, paste, new text file, pictures as one book and hide read books; the eye switches between what the app can open and all files. The tab’s orders are now name, newest, largest and kind, in place of Librera’s nine.
+- **Librera’s own chooser window is replaced by our dialog** wherever it was used: library, settings, fonts, downloads, synchronised books, recordings, backups, bookmarks, replacement rules, dictionaries, paper picture, music; each time it says what the file or directory is for.
+- **Library directories and storages chosen in the dialog are real paths.** Those handed over through Android’s picker stay as they are; the same directory is recognised in both forms and scanned once.
+- **One share dialog** in place of the system’s sheet: every target an outlined pill, moved by dragging, hidden or renamed, with a shape, glyph, app icon, picture or colour of its own, and a live preview while it is edited. **Direct targets** of the sister apps (a person, a place) stand among them. A mail with a fixed receiver shows them too when it carries a file or a text; the target never gets the address, and a file goes with its own type.
+- **Access to all files is requested at the start** in a dialog of ours, once per start, instead of Android’s page at every opening. After “Not now” Android’s picker answers. A book sent by another app still opens Android’s page at once. The UI page shows the present state.
+- **Folding or unfolding in Scroll mode no longer closes the reader**: a PDF and an open Save as stay; a text book is laid out anew.
+- **Colour picker**: what is coloured is always in sight, with the colours chosen before, red, green, blue and opacity sliders and a code field that follow each other.
+- Lines that scroll sideways are cut off at their own edge.
+- UI page → Dialogs: the colours of the file dialog and of the share dialog.
+- “Directory” in place of “folder” in the texts of the tab, the library and the choosers. English and Japanese.
+
+### Upstream Librera Reader 10.3.10
+- No new upstream changes: the same base as 10.3.10+000.
+
 ## 10.3.10+000 — 2026-12-30
 
 Built on **Librera Reader 10.3.10** (upstream tag `10.3.10`), as the first build on that base.
