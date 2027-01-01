@@ -35,7 +35,8 @@ JA_FILL = {
 }
 
 # A directory is a directory (白い熊, 2027-01-01): the tab, the library's directories, the choosers and what
-# belongs to them, English and Japanese. key: (English, Japanese). Upstream's sync and cloud texts are not here.
+# belongs to them, English and Japanese; since the same day the synchronisation too.
+# key: (English, Japanese), None where upstream's wording is right already. These win over the de-branding below.
 DIRECTORIES = {
     "folders": ("Directories", "ディレクトリ"),
     "folder": ("Directory", "ディレクトリ"),
@@ -82,6 +83,14 @@ DIRECTORIES = {
     "remove_library_folder": (
         "Remove this directory from the library? The files in it will not be deleted.",
         "このディレクトリをライブラリから外しますか？中のファイルは削除されません。"),
+    "cloud_sync_folder": ("Cloud sync directory", "クラウド同期のディレクトリ"),
+    "synchronized_folder": ("Synced directory", "同期ディレクトリ"),
+    "save_settings_in_librera_folder": (
+        f"Keep settings and reading progress in the {NAME} directory.",
+        f"設定と読書の進捗を {NAME} のディレクトリに保存します。"),
+    "msg_sync": (
+        f"Synchronize the [{NAME}] directory with other devices via Google Drive or third-party apps.",
+        f"Google ドライブまたはサードパーティ製アプリを使って、[{NAME}] ディレクトリを他のデバイスと同期します。"),
 }
 
 STRING = re.compile(r'(<string\b[^>]*>)(.*?)(</string>)', re.S)
@@ -95,11 +104,15 @@ def main():
     total = files = 0
     for src in sorted(glob.glob(os.path.join(MAIN, "values*", "strings*.xml"))):
         text = open(src, encoding="utf-8").read()
+        lang = {"values": 0, "values-ja": 1}.get(os.path.basename(os.path.dirname(src)))
         out = []
         for m in STRING.finditer(text):
             head, value, tail = m.groups()
             if 'name="librerax' in head or not BRAND.search(value):
                 continue
+            key = re.search(r'name="([^"]+)"', head).group(1)
+            if lang is not None and key in DIRECTORIES and DIRECTORIES[key][lang]:
+                continue  # written from the table
             out.append(f"    {head}{BRAND.sub(NAME, value)}{tail}")
         if not out:
             continue
